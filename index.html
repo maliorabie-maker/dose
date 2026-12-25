@@ -168,7 +168,7 @@ let CGM=null,SYNC={ok:null,at:0,err:''},busy=false;
 const ARW={DoubleUp:'⇈',SingleUp:'↑',FortyFiveUp:'↗',Flat:'→',FortyFiveDown:'↘',SingleDown:'↓',DoubleDown:'⇊'};
 async function sha1(x){const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(x));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 async function api(path,opt={}){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),60000);
- try{const r=await fetch(NS.url.replace(/\/+$/,'')+path,{method:opt.method||'GET',body:opt.body?JSON.stringify(opt.body):undefined,headers:{'api-secret':NS.h,'Content-Type':'application/json','Accept':'application/json'},cache:'no-store',signal:ctl.signal});
+ try{const u=NS.url.replace(/\/+$/,'')+path+(path.includes('?')?'&':'?')+'secret='+NS.h;const r=await fetch(u,{method:opt.method||'GET',body:opt.body?JSON.stringify(opt.body):undefined,headers:opt.body?{'Content-Type':'application/json'}:{},cache:'no-store',signal:ctl.signal});
  if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();return t?JSON.parse(t):null}finally{clearTimeout(tm)}}
 const FZK=['m','fl','pl','it','bg2','u2','t2','u2id','hy','nt'];
 function toTr(l){const fz={};FZK.forEach(k=>{if(l[k]!=null&&l[k]!=='')fz[k]=l[k]});
