@@ -217,6 +217,17 @@ async function sync(){if(!NS.h||busy)return;busy=true;try{
 let bgAuto=false;
 function autoBG(){if(!CGM||(st.flash&&Date.now()<st.flashT))return;const age=(Date.now()-CGM.t)/6e4;if(age<15&&(!$('bg').value||bgAuto)){$('bg').value=CGM.v;bgAuto=true}}
 
+
+const LN=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins?.LocalNotifications:null;
+async function lnInit(){if(!LN)return;try{await LN.requestPermissions();await LN.createChannel({id:'fz',name:'تنبيهات فيروز',importance:5,visibility:1,vibration:true});
+ const tk=load('fz_tresN','');if(tk!=='v1'){await LN.schedule({notifications:[{id:900001,title:'ميعاد التريسيبا',body:'جرعة الليل (٣ وحدات).',channelId:'fz',schedule:{on:{hour:0,minute:25},allowWhileIdle:true}}]});save('fz_tresN','v1')}}catch(e){}}
+async function lnMeal(l){if(!LN)return;try{const base=Math.floor(l.t/1000)%100000*10,nm=MN[l.m]||'الوجبة',n=[];
+ if(l.pl>0){n.push({id:base+1,title:'الجزء التاني من '+nm,body:'عدّى ساعتين: افتح الحاسبة وهتقولك تديها كام حسب الحساس.',at:l.t+2*36e5});
+  if(l.pl>2)n.push({id:base+2,title:'باقي '+nm,body:'عدّى ٣ ساعات: افتح الحاسبة وشوف محتاجة الجزء الأخير ولا لأ.',at:l.t+3*36e5})}
+ else if(l.c>0)n.push({id:base+1,title:'قيسي السكر بعد '+nm,body:'عدّى ساعتين: اكتبي السكر في سجل الوجبات.',at:l.t+2*36e5});
+ if(n.length)await LN.schedule({notifications:n.map(x=>({id:x.id,title:x.title,body:x.body,channelId:'fz',schedule:{at:new Date(x.at),allowWhileIdle:true}}))})}catch(e){}}
+let lastAlert='';
+async function lnNow(key,title,body){if(!LN||key===lastAlert)return;lastAlert=key;try{await LN.schedule({notifications:[{id:800000+Math.floor(Math.random()*9999),title,body,channelId:'fz',schedule:{at:new Date(Date.now()+1000)}}]})}catch(e){}}
 const FALL=['SingleDown','DoubleDown','FortyFiveDown'],RISE=['SingleUp','DoubleUp','FortyFiveUp'];
 let ADV={};
 function advise(){const el=$('adv');if(!el)return;const cards=[];ADV={};
@@ -244,7 +255,8 @@ function advise(){const el=$('adv');if(!el)return;const cards=[];ADV={};
    cards.push(`<div class="c red"><h3>عالي: ${f(v)} ${a}</h3><p>عدّى ٣ ساعات من آخر أنسولين. اعمل كيتون بول أول: لو متوسط أو عالي روح الطوارئ.</p><p class="big">تصحيح ${f(u)}</p><p class="small">(${f(v)} − ${f(tg)}) ÷ ${f(isf)}${I.t>0.05?' ناقص '+f(Math.round(I.t*10)/10)+' شغال':''}${night?'، وبالليل أقصى وحدة':''}. صباع قبل الحقن.</p>${u>0?`<button id="advCor">اتاخدت ✓ (${f(u)})</button>`:''}</div>`)}}
  // 4) tresiba reminder
  const tk=new Date().toDateString();if(hr<2&&load('fz_tres','')!==tk)cards.push(`<div class="c"><h3>ميعاد التريسيبا</h3><p>جرعة الليل المعتادة (٣ وحدات) الساعة ١٢:٣٠.</p><button id="advTres">اتاخدت ✓</button></div>`);
- el.innerHTML=cards.join('')}
+ el.innerHTML=cards.join('');
+ if(v!=null&&v<70)lnNow('lo'+Math.floor(now/9e5),'هبوط: '+v,'اديها '+Math.round(.3*S.wt)+' جم سكر وقيس بعد ١٥ دقيقة.');else if(v!=null&&v>=300)lnNow('hi'+Math.floor(now/36e5),'عالي: '+v,'افتح الحاسبة: كيتون بول، وشوف التصحيح.')}
 function drawCGM(){advise();const el=$('cgm');if(!NS.h){el.innerHTML='';return}
  if(!CGM){el.innerHTML='<span>الحساس: لسه مفيش قراءة</span>';return}
  const age=Math.round((Date.now()-CGM.t)/6e4),a=ARW[CGM.d]||'';
@@ -342,7 +354,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.closest('#snacks')){$('direct').value=b.dataset.g;st.rows=[];drawRows();if(!st.meal)st.meal='s';calc()}
  else if(b.id==='add'){st.rows.push({f:0,q:''});drawRows();calc()}
  else if(b.classList.contains('fx')){st.rows.splice(+b.dataset.i,1);drawRows();calc()}
- else if(b.id==='give'){const k0=st.meal==='s'?'s':autoMeal();LOG.push({t:Date.now(),u:+b.dataset.u,bg:num($('bg').value),c:carbs(),m:k0,fl:fatLevel().lv,pl:+(b.dataset.l||0),it:st.rows.filter(r=>num(r.q)).map(r=>FOODS[r.f][0].replace(/ \(.*\)/,'')+' '+r.q).join('، ')});LOG[LOG.length-1].gt=bgAuto?'Sensor':'Finger';if(NS.h)LOG[LOG.length-1].pend=1;LOG=LOG.slice(-80);save('fz_log',LOG);sync();$('xu').value='';$('xm').value='';$('bg').value='';$('direct').value='';$('hypo').checked=false;bgAuto=false;st.rows=[{f:0,q:''}];st.meal=null;drawRows();drawLog();const tt=new Date(Date.now()+2*36e5).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});st.flash=`<div class="alert">اتسجلت ✓ اعملي منبه الساعة ${tt}: قيسي السكر واكتبيه في سجل الوجبات.</div>`;st.flashT=Date.now()+6e5;calc()}
+ else if(b.id==='give'){const k0=st.meal==='s'?'s':autoMeal();LOG.push({t:Date.now(),u:+b.dataset.u,bg:num($('bg').value),c:carbs(),m:k0,fl:fatLevel().lv,pl:+(b.dataset.l||0),it:st.rows.filter(r=>num(r.q)).map(r=>FOODS[r.f][0].replace(/ \(.*\)/,'')+' '+r.q).join('، ')});LOG[LOG.length-1].gt=bgAuto?'Sensor':'Finger';lnMeal(LOG[LOG.length-1]);if(NS.h)LOG[LOG.length-1].pend=1;LOG=LOG.slice(-80);save('fz_log',LOG);sync();$('xu').value='';$('xm').value='';$('bg').value='';$('direct').value='';$('hypo').checked=false;bgAuto=false;st.rows=[{f:0,q:''}];st.meal=null;drawRows();drawLog();const tt=new Date(Date.now()+2*36e5).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});st.flash=`<div class="alert">اتسجلت ✓ اعملي منبه الساعة ${tt}: قيسي السكر واكتبيه في سجل الوجبات.</div>`;st.flashT=Date.now()+6e5;calc()}
  else if(b.closest('#log .hd')){const l=LOG.find(x=>x.t==b.dataset.t);if(l&&!confirmDel(b))return;LOG=LOG.filter(x=>x!==l);save('fz_log',LOG);drawLog();calc();if(l&&l.id&&NS.h)(async()=>{try{await api('/api/v1/treatments/'+l.id,{method:'DELETE'});if(l.u2id)await api('/api/v1/treatments/'+l.u2id,{method:'DELETE'})}catch(e){}sync()})()}
  else if(b.id==='advP2'&&ADV.p2){const l=LOG.find(x=>x.t==ADV.p2.id);if(l){l.u2=(l.u2||0)+ADV.p2.u;l.t2=Date.now();save('fz_log',LOG);drawLog();calc();(async()=>{await setPart2(l);await putOne(l);save('fz_log',LOG);drawSync()})()}}
  else if(b.id==='advCor'&&ADV.cor){LOG.push({t:Date.now(),u:ADV.cor.u,bg:ADV.cor.bg,gt:'Sensor',c:0,m:'c',it:'تصحيح بين الوجبات',pend:NS.h?1:undefined});save('fz_log',LOG);drawLog();calc();sync()}
@@ -367,7 +379,7 @@ function start(d){
  fillSettings();
  if(d&&d.v){st.meal=d.meal??null;st.rows=d.rows||[];$('hypo').checked=!!d.hypo;ids.forEach((i,j)=>$(i).value=d.v[j]??'')}
  if(!st.rows.length)st.rows=[{f:0,q:''}];
- $('nsUrl').value=NS.url;drawRows();drawLog();drawCGM();drawSync();calc();
+ lnInit();$('nsUrl').value=NS.url;drawRows();drawLog();drawCGM();drawSync();calc();
  if(!window.__fzLoop){window.__fzLoop=1;sync();setInterval(sync,60000);setInterval(drawCGM,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
  window.claude?.hot?.snapshot?.(getState);
 }
