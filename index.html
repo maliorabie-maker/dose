@@ -87,7 +87,7 @@ body{padding-bottom:84px}
 #lc svg{display:block}
 #lpop{margin-top:6px;background:var(--soft);border-radius:16px;padding:10px 12px}
 .pph{display:flex;align-items:center;gap:8px}.pph b{font-size:16px}.pph span{color:var(--mut);font-size:13px;flex:1}.pph button{min-height:34px;width:34px;padding:0;border-color:var(--line);color:var(--mut)}
-.kv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}.kv div{background:var(--card);border-radius:10px;padding:6px 8px}.kv span{display:block;font-size:11px;color:var(--mut)}.kv b{font-size:15px;white-space:nowrap}.kv span{white-space:nowrap}
+.kv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}.kv div{background:var(--card);border-radius:10px;padding:6px 8px}.kv span{display:block;font-size:11px;color:var(--mut)}.kv b{font-size:15px;white-space:nowrap}.kv small{display:block;font-size:11px;color:var(--mut);white-space:nowrap}.kv span{white-space:nowrap}
 #lpImg img,.lth{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:8px}
 .phb{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border:1px dashed var(--blue);border-radius:12px;color:var(--blue);font-size:14px;font-weight:600;margin:8px 0 0;cursor:pointer}
 .mph{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}#mealPhP{width:84px;height:84px;object-fit:cover;border-radius:12px}
@@ -96,6 +96,7 @@ body{padding-bottom:84px}
 <section id="live" aria-live="polite"></section>
 <style>#qa{margin-top:10px;border:2px solid var(--blue);border-radius:14px;padding:12px 14px}#qa:empty{display:none}#qa .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}#qa .acts{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px}#qaBtn{width:100%;margin-top:10px}</style>
 <section id="adv" aria-live="polite"></section>
+<style>.mtd{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px}.mtd>b{display:block;margin-bottom:6px}.mr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.mr small{display:block;font-size:12px;color:var(--mut)}.mr em{font-style:normal;color:var(--ok);font-size:13px;white-space:nowrap}.mr button{min-height:38px;padding:0 14px}.ms{display:grid;grid-template-columns:1.3fr 1fr 1.3fr 1fr 40px;gap:4px;margin-top:6px}.ms input{min-height:40px;font-size:13px;padding:4px 6px}.ms button{padding:0;min-height:40px}@media(max-width:480px){.ms{grid-template-columns:1fr 1fr 40px}.ms input[data-mf=w]{grid-column:1/3}}</style><div id="medsT"></div>
 </div>
 <div class="tab" id="t-log">
 <style>
@@ -153,9 +154,10 @@ body{padding-bottom:84px}
 <p class="small"><b>ويدجت على الشاشة الرئيسية:</b> دوس مطوّل على مكان فاضي في الشاشة الرئيسية ← الأدوات (Widgets) ← "الجرعة" ← اسحب "السكر".</p>
 <button id="fltBtn" style="margin-top:6px">زرار عايم بالسكر: <span id="fltSt"></span></button>
 <p class="small">بيفضل فوق أي تطبيق. اسحبه لأي مكان، ودوسة عليه بتفتح التطبيق. أول مرة الموبايل هيطلب إذن "الظهور فوق التطبيقات".</p>
-<label for="ui_wp">السكر على الساعة</label><select id="ui_wp"><option value="0">مقفول (الإنذارات بس)</option><option value="15">كل 15 دقيقة</option><option value="30">كل 30 دقيقة</option><option value="60">كل ساعة</option></select>
+<label for="ui_wp">السكر على الساعة</label><select id="ui_wp"><option value="0">مقفول (الإنذارات بس)</option><option value="5">كل 5 دقايق</option><option value="15">كل 15 دقيقة</option><option value="30">كل 30 دقيقة</option><option value="60">كل ساعة</option></select>
 <p class="small">الساعة مبتشغلش تطبيقات، بس بتعرض إشعارات الموبايل. الاختيار ده بيبعت إشعار صامت فيه الرقم والسهم كل فترة، والإنذارات بتوصل لوحدها. لازم في تطبيق realme Wear تفعّل الإشعارات لتطبيق "الجرعة".</p>
 </details>
+<details><summary>الأدوية والتذكير</summary><div id="medSet"></div></details>
 <details><summary>التنبيهات</summary><p class="small">زي إعدادات تنبيهات الحساس. التنبيه بيوصل على الموبايلين حتى والتطبيق مقفول (بيبص كل 5 دقايق).</p><div class="iob"><div><label>هبوط شديد</label><input value="55 (ثابت، مينفعش يتقفل)" disabled></div><div><label for="al_lo">تنبيه الهبوط تحت</label><select id="al_lo"><option value="60">60</option><option value="65">65</option><option value="70">70</option><option value="75">75</option><option value="80">80</option></select></div><div><label for="al_soon">هبوط متوقع (من التوقع)</label><select id="al_soon"><option value="0">مقفول</option><option value="10">قبلها بـ10 دقايق</option><option value="20">قبلها بـ20 دقيقة</option><option value="30">قبلها بـ30 دقيقة</option><option value="45">قبلها بـ45 دقيقة</option><option value="60">قبلها بساعة</option></select></div><div><label for="al_hi">تنبيه الارتفاع فوق</label><select id="al_hi"><option value="200">200</option><option value="250">250</option><option value="300">300</option></select></div><div><label for="al_hiD">الارتفاع: نبّه لو استمر</label><select id="al_hiD"><option value="0">فوراً</option><option value="20">بعد 20 دقيقة</option><option value="30">بعد 30 دقيقة</option><option value="60">بعد ساعة</option><option value="120">بعد ساعتين</option></select></div><div><label for="al_fast">طالع / نازل بسرعة</label><select id="al_fast"><option value="0">مقفول</option><option value="2">2 في الدقيقة</option><option value="3">3 في الدقيقة</option></select></div><div><label for="al_stale">الحساس مش باعت من</label><select id="al_stale"><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select></div></div><div class="iob"><div><label for="ui_snd">صوت الإنذار</label><select id="ui_snd"><option value="alarm">صوت المنبه (أعلى، حتى في الصامت)</option><option value="notif">صوت الإشعارات</option><option value="vib">اهتزاز بس</option></select></div></div><p class="small">النغمة نفسها بتتغير من إعدادات الموبايل ← التطبيقات ← الجرعة ← الإشعارات. الإعدادات دي بتتطبق على الموبايل ده بس، فاعملها على الموبايلين.</p></details>
 <details><summary>المعاملات</summary>
 <table class="set"><thead><tr><th></th><th>فطار</th><th>غدا</th><th>عشا</th></tr></thead><tbody>
@@ -284,6 +286,7 @@ body{padding-bottom:84px}
 </style>
 <section id="res" aria-live="polite"><h3>اكتب السكر علشان تطلع الجرعة</h3></section>
 </div></div>
+<div id="mealAn" class="ov" hidden role="dialog" aria-label="تحليل الوجبة"><div class="pn"><div class="ph"><h2>تحليل الوجبة</h2><button id="maX" aria-label="اقفل">✕</button></div><div id="maB"></div></div></div>
 <div id="sheet" class="ov" hidden role="dialog" aria-label="تسجيل"><div class="pn"><div class="ph"><h2 id="shT">سجّل</h2><button id="shX" aria-label="اقفل">✕</button></div>
 <div id="evb">
 <button class="wide" data-sh="meal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 0-4 2.5-4 6s1.5 4 4 4"/></svg>وجبة وجرعة<small>الحاسبة</small></button>
@@ -421,7 +424,7 @@ async function sync(){if(!NS.h||busy)return;busy=true;try{
  const srv=(tr||[]).filter(d=>+d.insulin>0&&!(d.fz&&d.fz.part2)).map(fromTr);
  for(const e of EV.filter(x=>x.pend&&!x.id))await evPush(e);
  const yr=new Date(Date.now()-400*864e5).toISOString();const nt=await api('/api/v1/treatments.json?count=1000&find[enteredBy]=fairouz-calc&find[eventType]=Note&find[created_at][$gte]='+encodeURIComponent(yr));
- const seen=new Set();const evS=(tr||[]).concat(nt||[]).filter(d=>d.enteredBy==='fairouz-calc'&&d.fz&&d.fz.kind&&!seen.has(d._id)&&seen.add(d._id)).map(evFrom);EV=evS.concat(EV.filter(x=>!x.id)).concat(EV.filter(x=>x.id&&x.t<Date.parse(since)&&!seen.has(x.id))).sort((a,b)=>a.t-b.t).slice(-400);save('fz_ev',EV);applyBody();applyPF();runImport();
+ const seen=new Set();const evS=(tr||[]).concat(nt||[]).filter(d=>d.enteredBy==='fairouz-calc'&&d.fz&&d.fz.kind&&!seen.has(d._id)&&seen.add(d._id)).map(evFrom);EV=evS.concat(EV.filter(x=>!x.id)).concat(EV.filter(x=>x.id&&x.t<Date.parse(since)&&!seen.has(x.id))).sort((a,b)=>a.t-b.t).slice(-400);save('fz_ev',EV);applyBody();applyPF();applyMeds();runImport();
  const local=LOG.filter(x=>!x.id);
  LOG=srv.concat(local).sort((a,b)=>a.t-b.t).slice(-80);save('fz_log',LOG);
  for(const l of LOG.filter(x=>x.id&&x.bg2==null&&x.c>0&&Date.now()-x.t>=125*6e4&&Date.now()-x.t<12*36e5).slice(-3)){const a=l.t+115*6e4,b=l.t+125*6e4;
@@ -464,7 +467,7 @@ function evForm(k){$('evb').hidden=true;$('qa').innerHTML='';$('shT').textConten
  if(k==='hypo')b=`<div class="two"><div><label for="e_bg">السكر قبل العلاج</label><input id="e_bg" inputmode="decimal"></div><div><label for="e_g">كام جرام سكر</label><input id="e_g" inputmode="decimal" value="${Math.round(.3*S.wt)}"></div></div><label for="e_w">اتعالجت بإيه</label><input id="e_w" placeholder="سكر في ميه، عصير...">`;
  if(k==='ex')b=`<div class="two"><div><label for="e_w">النوع</label><input id="e_w" placeholder="جري، لعب، سباحة..."></div><div><label for="e_d">المدة (دقايق)</label><input id="e_d" inputmode="decimal"></div></div><label for="e_l">المجهود</label>${sel('e_l',['1','2','3'],['خفيف','متوسط','عالي'],'2')}`;
  if(k==='urine')b=uriForm();
- if(k==='med')b=`<div class="two"><div><label for="e_w">اسم الدوا</label><input id="e_w" list="medl"><datalist id="medl">${[...new Set(EV.filter(e=>e.k==='med').map(e=>e.w))].map(x=>`<option>${esc(x)}</option>`).join('')}</datalist></div><div><label for="e_d">الجرعة</label><input id="e_d" placeholder="5 مل، قرص..."></div></div>`;
+ if(k==='med')b=`${MEDS.length?`<div class="seg" style="margin-bottom:6px">${MEDS.map((m,i)=>`<button type="button" data-medf="${i}">${esc(m.n)}</button>`).join('')}</div>`:''}<div class="two"><div><label for="e_w">اسم الدوا</label><input id="e_w" list="medl"><datalist id="medl">${[...new Set(EV.filter(e=>e.k==='med').map(e=>e.w))].map(x=>`<option>${esc(x)}</option>`).join('')}</datalist></div><div><label for="e_d">الجرعة</label><input id="e_d" placeholder="5 مل، قرص..."></div></div>`;
  if(k==='lab')b=labForm();
  if(k==='body')b=`<div class="two"><div><label for="e_wt">الوزن (كجم)</label><input id="e_wt" inputmode="decimal" value="${S.wt}"></div><div><label for="e_ht">الطول (سم)</label><input id="e_ht" inputmode="decimal" value="${load('fz_ht','')}"></div></div><p class="small">الوزن الجديد بيعدّل جرعة علاج الهبوط لوحده.</p>`;
  if(k==='sick'||k==='note')b=`<label for="e_w">${k==='sick'?'إيه اللي عندها':'الملاحظة'}</label><input id="e_w" placeholder="${k==='sick'?'سخونية، ترجيع، برد...':''}">`;
@@ -571,7 +574,7 @@ function showPop(m){POPM=m;const p=$('lpop');let h='';
  if(m.l){const l=m.l,b0=l.bg??nearRead(l.t),b2=l.bg2??nearRead(l.t+2*36e5),b3=nearRead(l.t+3*36e5);
   h=`<div class="pph"><b>${esc(MN[l.m]||'جرعة')}</b><span>${hm(l.t)}${l.eat&&Math.abs(l.eat-l.t)>3e5?'، الأكل '+hm(l.eat):''}</span><button id="lpX" aria-label="اقفل">✕</button></div>
   <div class="kv">${l.c?`<div><span>الكارب</span><b>${f(Math.round(l.c))}<small>g</small></b></div>`:''}<div><span>الجرعة</span><b>${f(l.u)}${l.u2?'+'+f(l.u2):''}<small> و</small></b></div><div><span>قبل</span><b>${b0==null?'–':f(b0)}</b></div><div><span>بعد 2س</span><b>${b2==null?'–':f(b2)}</b></div><div><span>بعد 3س</span><b>${b3==null?'–':f(b3)}</b></div></div>
-  ${l.it&&l.c?`<p class="small">${esc(l.it)}</p>`:''}${l.nt?`<p class="small">${esc(l.nt)}</p>`:''}<div id="lpImg"></div><label class="phb">صورة الوجبة<input type="file" accept="image/*" data-pht="${l.t}" hidden></label>`;
+  ${l.it&&l.c?`<p class="small">${esc(l.it)}</p>`:''}${l.nt?`<p class="small">${esc(l.nt)}</p>`:''}<div id="lpImg"></div>${l.c>0?`<button data-man="${l.t}" style="margin:8px 0 0 8px">تحليل الوجبة</button>`:''}<label class="phb">صورة الوجبة<input type="file" accept="image/*" data-pht="${l.t}" hidden></label>`;
   p.innerHTML=h;p.hidden=false;phGet(l.t).then(u=>{const d=$('lpImg');if(d&&u)d.innerHTML=`<img src="${u}" alt="صورة الوجبة">`})}
  else{const e=m.e,[ic,c]=MK[e.k];p.innerHTML=`<div class="pph"><b style="color:${c}">${esc(EVN[e.k]||'')}</b><span>${hm(e.t)}</span><button id="lpX" aria-label="اقفل">✕</button></div><p>${esc(evText(e))}</p>`;p.hidden=false}}
 let PHC=load('fz_ph',{}),PHQ=load('fz_phq',[]);
@@ -661,7 +664,44 @@ async function runImport0(){let raw=location.hash.startsWith('#imp=')?location.h
  if(!NS.h)return;
  const add=[];if(d.pf)add.push(Object.assign({t:Date.now()-60000,k:'pf',imp:1},d.pf));
  (d.labs||[]).forEach(l=>{const t=Date.parse(l.d.length===7?l.d+'-15T12:00':l.d+'T12:00');const L=labDef(l.k);if(EV.some(e=>e.k==='lab'&&e.lk===l.k&&Math.abs(e.t-t)<864e5&&String(e.v)===String(l.v)))return;add.push({t,k:'lab',lk:l.k,w:L?L.n:l.k,v:String(l.v),d:L?L.u:'',note:l.note||'',approx:l.d.length===7?1:0,imp:1})});
- for(const e of add){e.pend=1;EV.push(e);await evPush(e)}save('fz_ev',EV);save('fz_imp','');applyPF();drawEv()}
+ if(Array.isArray(d.meds)&&d.meds.length)add.push({t:Date.now()-30000,k:'medlist',list:d.meds,imp:1});
+ for(const e of add){e.pend=1;EV.push(e);await evPush(e)}save('fz_ev',EV);save('fz_imp','');applyPF();applyMeds();drawEv()}
+
+// ===== قايمة الأدوية + التذكير =====
+let MEDS=load('fz_meds',[]);
+function applyMeds(){const m=EV.filter(e=>e.k==='medlist').sort((a,b)=>b.t-a.t)[0];if(m&&Array.isArray(m.list)&&JSON.stringify(m.list)!==JSON.stringify(MEDS)){MEDS=m.list;save('fz_meds',MEDS);medsSched();drawMedSet()}drawMedsToday()}
+async function medsSched(){if(!LN)return;try{const ids=Array.from({length:20},(_,i)=>({id:910000+i}));await LN.cancel({notifications:ids});const n=[];MEDS.forEach((m,i)=>{if(!m.tm)return;const[hh,mm]=m.tm.split(':').map(Number);n.push({id:910000+i,title:'ميعاد '+m.n,body:(m.d?m.d+' ':'')+(m.w||''),channelId:'fz',schedule:{on:{hour:hh,minute:mm},allowWhileIdle:true}})});if(n.length)await LN.schedule({notifications:n})}catch(e){}}
+function medTaken(m){const ds=dayStart(Date.now());return EV.find(e=>e.k==='med'&&e.t>=ds&&e.w===m.n)}
+function drawMedsToday(){const el=$('medsT');if(!el)return;const L=MEDS.filter(m=>m.tm);if(!L.length){el.innerHTML='';return}
+ el.innerHTML=`<div class="mtd"><b>أدوية النهارده</b>${L.map((m,i)=>{const tk=medTaken(m);return `<div class="mr"><span>${esc(m.n)}<small>${esc(m.d||'')} ${m.w?'، '+esc(m.w):''} (${esc(m.tm)})</small></span>${tk?`<em>اتاخد ${hm(tk.t)} ✓</em>`:`<button data-medq="${MEDS.indexOf(m)}">اتاخد</button>`}</div>`}).join('')}</div>`}
+function drawMedSet(){const el=$('medSet');if(!el)return;el.innerHTML=(MEDS.length?MEDS.map((m,i)=>`<div class="ms" data-mi="${i}"><input data-mf="n" value="${esc(m.n)}" placeholder="اسم الدوا"><input data-mf="d" value="${esc(m.d||'')}" placeholder="الجرعة"><input data-mf="w" value="${esc(m.w||'')}" placeholder="إمتى (بعد الفطار...)"><input data-mf="tm" type="time" value="${esc(m.tm||'')}"><button data-mdel="${i}" aria-label="شيل">✕</button></div>`).join(''):'<p class="small">لسه مفيش أدوية.</p>')+'<div class="seg" style="margin-top:8px"><button id="medAdd">+ دوا</button><button id="medSave">احفظ ✓</button></div><p class="small">لو حطيت ساعة، الموبايل هيفكرك كل يوم، والدوا هيظهر في الرئيسية علشان تعلّم إنه اتاخد. من غير ساعة = عند اللزوم.</p>'}
+function medRead(){document.querySelectorAll('#medSet .ms').forEach(r=>{const m=MEDS[+r.dataset.mi];r.querySelectorAll('[data-mf]').forEach(i=>{m[i.dataset.mf]=i.value.trim()})});MEDS=MEDS.filter(m=>m.n)}
+// ===== تحليل الوجبة =====
+async function mealAn(t){const l=LOG.find(x=>x.t==t);if(!l)return;const P=$('mealAn');P.hidden=false;ovOpen('mealAn');const B=$('maB');B.innerHTML='<p>بيحمّل...</p>';
+ const t0=(l.eat||l.t)-30*6e4,t1=(l.eat||l.t)+4*36e5;let E=RECENT.filter(e=>e.t>=t0&&e.t<=t1);
+ if((!E.length||E[0].t>t0+15*6e4)&&NS.h){try{const r=await api('/api/v1/entries/sgv.json?count=80&find[date][$gte]='+t0+'&find[date][$lte]='+t1);E=(r||[]).filter(e=>e.sgv>0).map(e=>({t:e.date,v:e.sgv})).sort((a,b)=>a.t-b.t)}catch(e){}}
+ const m0=l.eat||l.t,near=x=>{let b=null,bd=10*6e4;E.forEach(e=>{const d=Math.abs(e.t-x);if(d<=bd){bd=d;b=e}});return b?b.v:null};
+ const pre=l.bg??near(m0),aft=E.filter(e=>e.t>=m0),pk=aft.length?aft.reduce((a,b)=>b.v>a.v?b:a):null,mn=E.length?Math.min(...E.map(e=>e.v)):null,mx=E.length?Math.max(...E.map(e=>e.v)):null;
+ const ppge=pk&&pre!=null?pk.v-pre:null,lage=mx!=null?mx-mn:null,hs=[1,2,3,4].map(h=>near(m0+h*36e5));
+ const evs=EV.filter(e=>e.t>=t0&&e.t<=t1&&['med','ex','hypo','finger'].includes(e.k));
+ const w=680,h=240,x0=8,x1=w-44,X=x=>x0+(x1-x0)*(x-t0)/(t1-t0),hi=Math.max(300,(mx||0)+20),Yl=v=>12+(h-50)*(1-(Math.max(40,Math.min(hi,v))-40)/(hi-40));
+ let g=`<rect x="${x0}" y="${Yl(180)}" width="${x1-x0}" height="${Yl(70)-Yl(180)}" fill="currentColor" opacity=".06"/><line x1="${x0}" x2="${x1}" y1="${Yl(180)}" y2="${Yl(180)}" stroke="#e0962b"/><line x1="${x0}" x2="${x1}" y1="${Yl(70)}" y2="${Yl(70)}" stroke="#d64545"/>`;
+ [70,180].forEach(v=>g+=`<text x="${x1+6}" y="${Yl(v)+5}" font-size="14" fill="currentColor" opacity=".6">${v}</text>`);
+ [0,1,2,3,4].forEach(k=>{const x=X(m0+k*36e5);g+=`<line x1="${x}" x2="${x}" y1="12" y2="${h-38}" stroke="currentColor" opacity="${k?.1:.4}" stroke-dasharray="${k?'':'4 4'}"/><text x="${x}" y="${h-20}" font-size="14" text-anchor="middle" fill="currentColor" opacity=".7">${k?k+'س':'الأكل'}</text>`});
+ for(let i=1;i<E.length;i++){const a=E[i-1],b=E[i];if(b.t-a.t>16*6e4)continue;const v=(a.v+b.v)/2;g+=`<line x1="${X(a.t)}" y1="${Yl(a.v)}" x2="${X(b.t)}" y2="${Yl(b.v)}" stroke="${v<70?'#d64545':v>180?'#e0962b':'currentColor'}" stroke-width="3" stroke-linecap="round"/>`}
+ if(pk)g+=`<circle cx="${X(pk.t)}" cy="${Yl(pk.v)}" r="6" fill="#e0962b"/><text x="${X(pk.t)}" y="${Yl(pk.v)-10}" font-size="15" font-weight="700" text-anchor="middle" fill="#e0962b">${pk.v}</text>`;
+ const ins=[[l.t,l.u],[l.t2,l.u2]].filter(x=>x[0]&&x[1]);ins.forEach(([tt,u])=>{const x=X(tt);g+=`<polygon points="${x-7},${h-40} ${x+7},${h-40} ${x},${h-53}" fill="#2f4fd8"/><text x="${x}" y="${h-57}" font-size="13" font-weight="700" text-anchor="middle" fill="#2f4fd8">${f(u)}</text>`});
+ evs.forEach(e=>{const x=X(e.t),[ic,c]=MK[e.k]||['note','#64748b'];g+=mark(x,26,ic,c,'')});
+ const cell=(k,v,s)=>`<div><span>${k}</span><b>${v==null?'–':v}</b>${s?`<small>${s}</small>`:''}</div>`;
+ B.innerHTML=`<p class="small">${dname(l.t)} ${hm(l.t)}${l.eat&&Math.abs(l.eat-l.t)>3e5?'، الأكل '+hm(l.eat):''}</p>
+ <div class="kv">${cell('قبل الأكل',pre)}${cell('أعلى رقم',pk?pk.v:null,pk?'بعد '+Math.round((pk.t-m0)/6e4)+' د':'')}${cell('PPGE',ppge,'الارتفاع')}${cell('LAGE',lage,'أعلى − أقل')}${cell('الكارب',l.c?Math.round(l.c)+'g':0)}</div>
+ <svg viewBox="0 0 ${w} ${h}" width="100%" style="color:var(--ink);margin-top:8px">${g}</svg>
+ <div class="kv">${hs.map((v,i)=>cell('بعد '+(i+1)+'س',v)).join('')}${cell('الأنسولين',f((+l.u||0)+(+l.u2||0))+'و',l.u2?f(l.u)+'+'+f(l.u2):'')}</div>
+ ${l.it&&l.c?`<p><b>الأكل:</b> ${esc(l.it)}${l.fl!=null?' ، دهون '+['قليلة','متوسطة','كتير'][l.fl]:''}</p>`:''}
+ ${evs.length?`<p><b>في نفس الفترة:</b> ${evs.map(e=>hm(e.t)+' '+esc(evText(e))).join('، ')}</p>`:''}
+ <p class="small">${ppge==null?'':ppge<=60?'الارتفاع بعد الأكل كويس (60 أو أقل).':ppge<=100?'ارتفاع متوسط بعد الأكل.':'ارتفاع كبير بعد الأكل: ممكن الكارب أكتر من المحسوب، أو الجرعة متأخرة، أو محتاجة وقت أطول قبل الأكل.'} ${hs[3]!=null&&pre!=null?(hs[3]-pre>50?'وبعد 4 ساعات لسه أعلى من قبل الأكل بأكتر من 50: الجرعة كانت قليلة.':hs[3]<pre-50?'وبعد 4 ساعات أقل من قبل الأكل بأكتر من 50: الجرعة كانت كتير.':'ورجع قريب من رقم ما قبل الأكل بعد 4 ساعات.'):''}</p>
+ <div id="maImg"></div>`;
+ phGet(l.t).then(u=>{const d=$('maImg');if(d&&u)d.innerHTML=`<img src="${u}" alt="صورة الوجبة" style="width:100%;border-radius:14px;margin-top:6px">`})}
 
 // ===== التوقع: الإنسولين + الأكل + الرياضة + اتجاه الحساس =====
 function insCurve(tMin,dia){const td=dia*60,tp=75,tau=tp*(1-tp/td)/(1-2*tp/td),a=2*tau/td,Sx=1/(1-a+(1+a)*Math.exp(-td/tau));
@@ -822,21 +862,21 @@ function mealItem(l){const tot=(+l.u||0)+(+l.u2||0),sub=[l.c?f(Math.round(l.c))+
  return `<li><details data-key="l${l.t}">${itemHead(l.c>0?'meal':'cor',`${esc(MN[l.m]||'جرعة')}: ${f(l.u)}${l.u2?' + '+f(l.u2):''} ${tot===1?'وحدة':'وحدات'}`,sub,l.t,l.pend?' ⏳':'')}<div class="inner"><div class="fl"><div><label>الجرعة اللي اتاخدت</label><input data-t="${l.t}" data-k="u" inputmode="decimal" value="${l.u??''}"></div><div><label>الباقي المقترح</label><input data-t="${l.t}" data-k="pl" inputmode="decimal" value="${l.pl||''}" placeholder="0"></div><div><label>السكر بعد ساعتين${l.bg2a?' (من الحساس)':''}</label><input data-t="${l.t}" data-k="bg2" inputmode="decimal" value="${l.bg2??''}"></div>
 <div><label>الجزء التاني (وحدات)${l.pl?' مقترح لحد '+f(l.pl):''}</label><input data-t="${l.t}" data-k="u2" inputmode="decimal" value="${l.u2??''}"></div>
 <div><label>علاج هبوط (إيه وكام)</label><input data-t="${l.t}" data-k="hy" value="${esc(l.hy)}"></div>
-<div><label>ملاحظة</label><input data-t="${l.t}" data-k="nt" value="${esc(l.nt)}" placeholder="تعبانة، أكلت أقل..."></div></div>${PHC[l.t]?`<img class="lth" src="${PHC[l.t]}" alt="صورة الوجبة">`:''}<div class="hd"><label class="phb">${PHC[l.t]?'غيّر الصورة':'ضيف صورة'}<input type="file" accept="image/*" data-pht="${l.t}" hidden></label><button data-t="${l.t}">شيل</button></div></div></details></li>`}
+<div><label>ملاحظة</label><input data-t="${l.t}" data-k="nt" value="${esc(l.nt)}" placeholder="تعبانة، أكلت أقل..."></div></div>${PHC[l.t]?`<img class="lth" src="${PHC[l.t]}" alt="صورة الوجبة">`:''}<div class="hd">${l.c>0?`<button data-man="${l.t}">تحليل الوجبة</button>`:''}<label class="phb">${PHC[l.t]?'غيّر الصورة':'ضيف صورة'}<input type="file" accept="image/*" data-pht="${l.t}" hidden></label><button data-t="${l.t}">شيل</button></div></div></details></li>`}
 function evItem(e){const u=e.k==='urine',title=u?'شريط بول':esc(evText(e)),sub=u?esc(evText(e)):'';
  return `<li><details data-key="e${e.t}${e.k}">${itemHead(e.k,title,sub,e.t,e.pend?' ⏳':'')}<div class="inner"><div class="hd"><button data-et="${e.t}" data-ek="${e.k}">شيل</button></div></div></details></li>`}
 function drawLog(){const el=$('log');if(!el)return;const today=dayStart(Date.now()),ds=LDAY??today,de=ds+D;
  $('dLbl').textContent=ds===today?'النهارده':ds===dayStart(today-12*36e5)?'امبارح':new Date(ds).toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'numeric'});
  const nx=document.querySelector('[data-dd="1"]');if(nx)nx.disabled=ds>=today;
  const open=new Set([...el.querySelectorAll('details[open]')].map(d=>d.dataset.key));
- const items=LOG.filter(l=>l.t>=ds&&l.t<de).map(l=>({t:l.t,l})).concat(EV.filter(e=>e.t>=ds&&e.t<de&&e.k!=='pf'&&!e.imp).map(e=>({t:e.t,e}))).sort((a,b)=>b.t-a.t);
+ const items=LOG.filter(l=>l.t>=ds&&l.t<de).map(l=>({t:l.t,l})).concat(EV.filter(e=>e.t>=ds&&e.t<de&&e.k!=='pf'&&e.k!=='medlist'&&!e.imp).map(e=>({t:e.t,e}))).sort((a,b)=>b.t-a.t);
  const L=LOG.filter(l=>l.t>=ds&&l.t<de),ri=L.reduce((s,l)=>s+(+l.u||0)+(+l.u2||0),0),cb=L.reduce((s,l)=>s+(+l.c||0),0),tb=EV.filter(e=>e.k==='tres'&&e.t>=ds&&e.t<de).reduce((s,e)=>s+(+e.u||0),0),R=RECENT.filter(e=>e.t>=ds&&e.t<de);
  $('dSum').textContent=`سريع ${f(ri)} وحدة، قاعدي ${f(tb)}، كارب ${f(Math.round(cb))} جم${R.length>=12?`، في النطاق ${f(Math.round(100*R.filter(e=>e.v>=70&&e.v<=180).length/R.length))}%`:''}`;
  el.innerHTML=items.length?items.map(it=>it.l?mealItem(it.l):evItem(it.e)).join(''):'<li class="emp">مفيش حاجة متسجلة اليوم ده.<br>دوس + تحت علشان تسجّل.</li>';
  open.forEach(k=>{const d=el.querySelector(`details[data-key="${k}"]`);if(d)d.open=true})}
 function toast(m){const t=$('toast');if(!t)return;t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},5000)}
 function ovOpen(id){$(id).hidden=false;if(!history.state||!history.state.ov)history.pushState({ov:1},'')}
-function ovHide(){PRESET=null;$('sheet').hidden=true;$('mealP').hidden=true;$('qa').innerHTML='';$('evf').innerHTML=''}
+function ovHide(){PRESET=null;if($('mealAn'))$('mealAn').hidden=true;$('sheet').hidden=true;$('mealP').hidden=true;$('qa').innerHTML='';$('evf').innerHTML=''}
 function ovClose(){if(history.state&&history.state.ov)history.back();else ovHide()}
 window.addEventListener('popstate',ovHide);
 function openSheet(){$('evb').hidden=false;$('qa').innerHTML='';$('evf').innerHTML='';$('shT').textContent='سجّل';ovOpen('sheet')}
@@ -853,6 +893,13 @@ document.addEventListener('click',e=>{
 
  const b=e.target.closest('button');if(!b)return;
  if(b.id==='fab'){openSheet();return}
+ if(b.dataset.man){ovHide();mealAn(b.dataset.man);return}
+ if(b.id==='maX'){ovClose();return}
+ if(b.dataset.medf!=null){const m=MEDS[+b.dataset.medf];$('e_w').value=m.n;$('e_d').value=m.d||'';return}
+ if(b.dataset.medq!=null){const m=MEDS[+b.dataset.medq];const e={t:Date.now(),k:'med',w:m.n,d:m.d||''};if(NS.h)e.pend=1;EV.push(e);save('fz_ev',EV);drawMedsToday();drawEv();toast('اتسجل ✓ '+m.n);(async()=>{await evPush(e);save('fz_ev',EV)})();return}
+ if(b.id==='medAdd'){medRead();MEDS.push({n:'',d:'',w:'',tm:''});drawMedSet();return}
+ if(b.dataset.mdel!=null){medRead();MEDS.splice(+b.dataset.mdel,1);drawMedSet();return}
+ if(b.id==='medSave'){medRead();save('fz_meds',MEDS);medsSched();drawMedSet();drawMedsToday();const e={t:Date.now(),k:'medlist',list:MEDS};if(NS.h)e.pend=1;EV.push(e);save('fz_ev',EV);toast('الأدوية اتحفظت ✓');(async()=>{await evPush(e);save('fz_ev',EV)})();return}
  if(b.id==='fltBtn'){const W=window.Capacitor?.Plugins?.FzWatch;if(!W||!window.Capacitor.isNativePlatform()){toast('الزرار العايم شغال في تطبيق الموبايل بس');return}UI.flt=UI.flt?0:1;try{localStorage.setItem('fz_ui',JSON.stringify(UI))}catch(x){}W.floatOn({on:!!UI.flt}).then(r=>{if(r&&r.need)toast('اسمح للتطبيق بالظهور فوق التطبيقات، وارجع دوس تاني')}).catch(()=>{});drawFlt();return}
  if(b.dataset.sh==='meal'){$('sheet').hidden=true;$('evf').innerHTML='';ovOpen('mealP');autoBG();calc();return}
  if(b.dataset.sh==='ins'){qaForm('r');return}
@@ -1060,7 +1107,7 @@ function drawLearn(loading){const el=$('learn');if(!el)return;const last=load('f
 
 function showTab(k){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+k));document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===k?'page':'false'));scrollTo(0,0);$('fab').hidden=k!=='log';if(k==='log'){LDAY=null;drawLog()}if(k==='rep')repLoad();if(k==='set'&&!LEARN.res)learnRun()}
 function start(d){
- fillSettings();if($('skinSel'))$('skinSel').value=document.documentElement.dataset.skin||'a';['ch','acc','snd','wp'].forEach(k=>{const e=$('ui_'+k);if(e)e.value=UI[k]});drawFlt();
+ fillSettings();if($('skinSel'))$('skinSel').value=document.documentElement.dataset.skin||'a';['ch','acc','snd','wp'].forEach(k=>{const e=$('ui_'+k);if(e)e.value=UI[k]});drawFlt();drawMedSet();drawMedsToday();
  if(d&&d.v){st.meal=d.meal??null;st.rows=d.rows||[];$('hypo').checked=!!d.hypo;ids.forEach((i,j)=>$(i).value=d.v[j]??'')}
  if(!st.rows.length)st.rows=[{f:0,q:''}];
  lnInit();bgConfig();applyBody();applyPF();runImport();drawEv();$('nsUrl').value=NS.url;drawRows();drawLog();drawCGM();drawSync();calc();
