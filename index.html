@@ -359,7 +359,7 @@ function trend(){const R=RECENT.filter(e=>Date.now()-e.t<40*6e4).sort((a,b)=>a.t
  const W=R.filter(e=>last.t-e.t<=20*6e4);if(W.length<3)return{v:last.v,t:last.t,rate:null};
  const n=W.length,mx=W.reduce((a,e)=>a+e.t,0)/n,my=W.reduce((a,e)=>a+e.v,0)/n;let num=0,den=0;W.forEach(e=>{num+=(e.t-mx)*(e.v-my);den+=(e.t-mx)**2});
  const rate=den?num/den*6e4:0;const p20=last.v+rate*(20+(Date.now()-last.t)/6e4);return{v:last.v,t:last.t,rate,p20,p30:last.v+rate*(30+(Date.now()-last.t)/6e4)}}
-function liveSVG(tr){const w=680,h=260,x0=48,now=Date.now(),t0=now-LIVEH*36e5,t1=now+25*6e4,X=t=>x0+(w-x0)*(t-t0)/(t1-t0),lo=40,hi=350,Yl=v=>10+(h-40)*(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo));
+function liveSVG(tr,PR){const w=680,h=260,x0=48,now=Date.now(),t0=now-LIVEH*36e5,t1=now+(PR?120:25)*6e4,X=t=>x0+(w-x0)*(t-t0)/(t1-t0),lo=40,hi=350,Yl=v=>10+(h-40)*(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo));
  let g=`<rect x="${x0}" y="${Yl(180)}" width="${w-x0}" height="${Yl(70)-Yl(180)}" fill="#0b7a4b" opacity=".10"/>`;
  for(const v of[70,180,250])g+=`<line x1="${x0}" x2="${w}" y1="${Yl(v)}" y2="${Yl(v)}" stroke="${v===70?'#c2410c':'#b45309'}" stroke-dasharray="4 4" opacity=".6"/><text x="${x0-6}" y="${Yl(v)+6}" font-size="17" text-anchor="end" fill="currentColor" opacity=".75">${v}</text>`;
  const step=LIVEH<=3?36e5/2:LIVEH<=6?36e5:3*36e5;for(let t=Math.ceil(t0/step)*step;t<=now;t+=step)g+=`<line x1="${X(t)}" x2="${X(t)}" y1="10" y2="${h-30}" stroke="currentColor" opacity=".1"/><text x="${X(t)}" y="${h-6}" font-size="16" text-anchor="middle" fill="currentColor" opacity=".7">${new Date(t).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}</text>`;
@@ -367,14 +367,15 @@ function liveSVG(tr){const w=680,h=260,x0=48,now=Date.now(),t0=now-LIVEH*36e5,t1
  const col=v=>v<70?'#b42318':v>250?'#b45309':v>180?'#d97706':'#0b7a4b';
  RECENT.filter(e=>e.t>=t0).forEach(e=>{g+=`<circle cx="${X(e.t).toFixed(1)}" cy="${Yl(e.v).toFixed(1)}" r="4.5" fill="${col(e.v)}"/>`});
  LOG.concat([]).filter(l=>l.t>=t0).forEach(l=>{const x=X(l.t);g+=`<polygon points="${x-8},${h-30} ${x+8},${h-30} ${x},${h-44}" fill="#1f3a93"/><text x="${x}" y="${h-48}" font-size="16" font-weight="700" text-anchor="middle" fill="#1f3a93">${f(l.u)}</text>`;if(l.c>0)g+=`<circle cx="${x}" cy="18" r="7" fill="#e4572e"/><text x="${x}" y="44" font-size="16" font-weight="700" text-anchor="middle" fill="#e4572e">${f(Math.round(l.c))}</text>`});
- if(tr&&tr.rate!=null){const tp=now+20*6e4;g+=`<line x1="${X(tr.t)}" y1="${Yl(tr.v)}" x2="${X(tp)}" y2="${Yl(tr.p20)}" stroke="${col(tr.p20)}" stroke-width="3" stroke-dasharray="6 5"/><circle cx="${X(tp)}" cy="${Yl(tr.p20)}" r="7" fill="none" stroke="${col(tr.p20)}" stroke-width="3"/>`}
+ if(PR){const P=PR.pts.filter(p=>p.t<=t1);g+=`<path d="${P.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(1)+','+Yl(p.v).toFixed(1)).join('')}" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="7 5"/>`;const e=P[P.length-1];g+=`<circle cx="${X(e.t)}" cy="${Yl(e.v)}" r="6" fill="#7c3aed"/><text x="${X(e.t)-8}" y="${Yl(e.v)-10}" font-size="16" font-weight="700" text-anchor="end" fill="#7c3aed">${f(Math.round(e.v))}</text>`}
+ else if(tr&&tr.rate!=null){const tp=now+20*6e4;g+=`<line x1="${X(tr.t)}" y1="${Yl(tr.v)}" x2="${X(tp)}" y2="${Yl(tr.p20)}" stroke="${col(tr.p20)}" stroke-width="3" stroke-dasharray="6 5"/>`}
  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="رسم السكر آخر ${LIVEH} ساعات">${g}</svg>`}
 function drawLive(){const el=$('live');if(!el)return;if(!NS.h||!RECENT.length){el.innerHTML='';return}
- const tr=trend(),last=RECENT[RECENT.length-1],age=Math.round((Date.now()-last.t)/6e4),a=ARW[CGM?.d]||'';
+ const tr=trend(),PR=tr&&tr.rate!=null?predict(180):null,last=RECENT[RECENT.length-1],age=Math.round((Date.now()-last.t)/6e4),a=ARW[CGM?.d]||'';
  let pred='';if(!tr)pred=`<p class="pred" style="color:var(--warn)">آخر قراية من ${f(age)} دقيقة: الحساس مش باعت. قيس صباع.</p>`;
  else if(tr.rate!=null){const r=tr.rate,p=Math.round(tr.p20),c=p<70?'var(--warn)':p>250?'#b45309':'var(--ok)';
   pred=`<p class="pred" style="color:${c}">${Math.abs(r)<0.5?'ثابت تقريباً':(r<0?'نازل ':'طالع ')+f(Math.round(Math.abs(r)*10)/10)+' في الدقيقة'}، بعد ٢٠ دقيقة حوالي ${f(Math.max(40,p))}</p>`}
- el.innerHTML=`<div class="top"><div class="v" style="color:${last.v<70?'var(--warn)':'inherit'}">${f(last.v)} <small>${a}</small></div><div class="meta">من ${f(age)} دقيقة<br>mg/dL</div></div>${pred}${liveSVG(tr)}<div class="rng">${[3,6,12].map(n=>`<button data-lh="${n}" aria-pressed="${LIVEH===n}">${f(n)} ساعات</button>`).join('')}</div><p class="small">النقط: الحساس، الخط المتقطع: التوقع ٢٠ دقيقة، ▲ جرعة، ● كارب</p>`}
+ el.innerHTML=`<div class="top"><div class="v" style="color:${last.v<70?'var(--warn)':'inherit'}">${f(last.v)} <small>${a}</small></div><div class="meta">من ${f(age)} دقيقة<br>mg/dL</div></div>${pred}${PR?`<p class="small" style="margin:4px 0 0">التوقع (إنسولين ${f(Math.round(PR.iob*10)/10)} شغال، أكل ${f(Math.round(PR.cob))} جم لسه بيتهضم${PR.ex?'، ورياضة':''}): بعد ساعة ~<b>${f(Math.round(PR.p60))}</b>، بعد ساعتين ~<b>${f(Math.round(PR.p120))}</b>، بعد ٣ ~<b>${f(Math.round(PR.p180))}</b></p>`:''}${liveSVG(tr,PR)}<div class="rng">${[3,6,12].map(n=>`<button data-lh="${n}" aria-pressed="${LIVEH===n}">${f(n)} ساعات</button>`).join('')}</div><p class="small">النقط: الحساس، البنفسجي المتقطع: التوقع (الإنسولين والأكل والرياضة واتجاه الحساس)، ▲ جرعة، ● كارب</p>`}
 
 function qaForm(type){type=type||'r';$('qa').innerHTML=`<div class="seg"><button data-qt="r" aria-pressed="${type==='r'}">سريع (Truvelog)</button><button data-qt="b" aria-pressed="${type==='b'}">قاعدي / طويل المفعول</button></div>
  <div class="two"><div><label for="qa_u">الوحدات</label><input id="qa_u" inputmode="decimal" value="${type==='b'?3:''}"></div><div><label for="qa_t">الوقت</label><input id="qa_t" type="datetime-local" value="${dtl(Date.now())}"></div></div>
@@ -459,14 +460,36 @@ async function runImport0(){let raw=location.hash.startsWith('#imp=')?location.h
  (d.labs||[]).forEach(l=>{const t=Date.parse(l.d.length===7?l.d+'-15T12:00':l.d+'T12:00');const L=labDef(l.k);if(EV.some(e=>e.k==='lab'&&e.lk===l.k&&Math.abs(e.t-t)<864e5&&String(e.v)===String(l.v)))return;add.push({t,k:'lab',lk:l.k,w:L?L.n:l.k,v:String(l.v),d:L?L.u:'',note:l.note||'',approx:l.d.length===7?1:0,imp:1})});
  for(const e of add){e.pend=1;EV.push(e);await evPush(e)}save('fz_ev',EV);save('fz_imp','');applyPF();drawEv()}
 
+// ===== التوقع: الإنسولين + الأكل + الرياضة + اتجاه الحساس =====
+function insCurve(tMin,dia){const td=dia*60,tp=75,tau=tp*(1-tp/td)/(1-2*tp/td),a=2*tau/td,Sx=1/(1-a+(1+a)*Math.exp(-td/tau));
+ if(tMin<=0)return 1;if(tMin>=td)return 0;return 1-Sx*(1-a)*((tMin*tMin/(tau*td*(1-a))-tMin/tau-1)*Math.exp(-tMin/tau)+1)}
+function blockAt(t){const h=new Date(t).getHours();return h>=5&&h<13?'b':h>=13&&h<19?'l':'d'}
+function predict(H=180){const tr=trend();if(!tr)return null;const now=Date.now(),dia=S.dur||4,k=blockAt(now),isf=S['isf_'+k],icr=S['icr_'+k],csf=isf/icr;
+ const doses=[],carbs=[];
+ LOG.forEach(l=>{if(l.u>0)doses.push({t:l.t,u:l.u});if(l.u2>0)doses.push({t:l.t2||l.t,u:l.u2});if(l.c>0){const A=l.fl===2?270:l.fl===1?180:120;carbs.push({t:l.eat||l.t,g:l.c,A,d:l.fl===2?30:15})}});
+ EV.forEach(e=>{if(e.k==='hypo'&&e.g>0)carbs.push({t:e.t,g:e.g,A:30,d:0})});
+ let exf=t=>1;const ex=EV.filter(e=>e.k==='ex'&&now-e.t<8*36e5);
+ if(ex.length)exf=t=>{let f=1;ex.forEach(e=>{const end=e.t+(e.d||30)*6e4,lv=+e.l||2;if(t>=e.t&&t<=end+2*36e5)f=Math.max(f,1+.15*lv);else if(t>end+2*36e5&&t<end+8*36e5)f=Math.max(f,1.1)});return f};
+ const cf=(c,t)=>{const m=(t-c.t)/6e4-c.d;return Math.max(0,Math.min(1,m/c.A))};
+ const effect=t=>{let ins=0,cb=0;doses.forEach(d=>{const a=(now-d.t)/6e4,b=(t-d.t)/6e4;if(b>0&&a<dia*60)ins+=d.u*(insCurve(Math.max(0,a),dia)-insCurve(b,dia))*isf*exf((now+t)/2)});carbs.forEach(c=>{cb+=c.g*(cf(c,t)-cf(c,now))*csf});return cb-ins};
+ const mRate=effect(now+5*6e4)/5;const dev=tr.rate==null?0:tr.rate-mRate;
+ const iobNow=doses.reduce((s,d)=>{const a=(now-d.t)/6e4;return s+(a>=0&&a<dia*60?d.u*insCurve(a,dia):0)},0);
+ const cobNow=carbs.reduce((s,c)=>s+c.g*(1-cf(c,now)),0);
+ const pts=[];for(let m=0;m<=H;m+=5){const t=now+m*6e4;{const raw=tr.v+effect(t)+dev*Math.min(m,30);pts.push({t,v:Math.max(39,Math.min(400,raw)),raw})}}
+ let min=pts[0],max=pts[0];pts.forEach(p=>{if(p.v<min.v)min=p;if(p.v>max.v)max=p});
+ const at=m=>pts[Math.min(pts.length-1,Math.round(m/5))].v;
+ return{pts,min,max,iob:iobNow,cob:cobNow,csf,isf,ex:ex.length>0,dev,p30:at(30),p60:at(60),p120:at(120),p180:at(180)}}
+
 const FALL=['SingleDown','DoubleDown','FortyFiveDown'],RISE=['SingleUp','DoubleUp','FortyFiveUp'];
 let ADV={};
 function advise(){const el=$('adv');if(!el)return;const cards=[];ADV={};
  const now=Date.now(),hr=new Date().getHours(),night=hr>=21||hr<6,k=autoMeal(),step=S.half?.5:1;
  const age=CGM?(now-CGM.t)/6e4:999,v=CGM&&age<15?CGM.v:null,dir=CGM?CGM.d:'';
  const fall=FALL.includes(dir),rise=RISE.includes(dir),a=ARW[dir]||'';
- const TR=trend();
- if(TR&&TR.rate!=null&&v!=null&&v>=70&&TR.p20<70){const mins=Math.max(1,Math.round((v-70)/Math.abs(TR.rate)));cards.push(`<div class="c red"><h3>هبوط متوقع خلال ~${f(mins)} دقيقة</h3><p>دلوقتي ${f(v)} ${a} ونازل ${f(Math.round(Math.abs(TR.rate)*10)/10)} في الدقيقة، يعني بعد ٢٠ دقيقة حوالي ${f(Math.max(40,Math.round(TR.p20)))}.</p><p><b>صباع دلوقتي.</b> لو أقل من ١٠٠: ${f(Math.round(.3*S.wt))} جم سكر وقيس بعد ١٥ دقيقة. ومتدّيش أنسولين.</p></div>`);lnNow('pl'+Math.floor(now/9e5),'هبوط متوقع: '+v+' ونازل','بعد ٢٠ دقيقة حوالي '+Math.max(40,Math.round(TR.p20))+'. قيس صباع.')}
+ const TR=trend(),PRD=TR&&TR.rate!=null?predict(150):null;
+ const lowSoon=PRD&&PRD.pts.find(p=>p.v<70&&p.t-now<=120*6e4);
+ if(PRD&&lowSoon&&v!=null&&v>=70){const mins=Math.max(5,Math.round((lowSoon.t-now)/6e4)),need=Math.min(Math.round(.6*S.wt),Math.max(3,Math.ceil((95-Math.min(...PRD.pts.map(q=>q.raw)))/PRD.csf)));cards.push(`<div class="c red"><h3>هبوط متوقع خلال ~${f(mins)} دقيقة</h3><p>دلوقتي ${f(v)} ${a}. فيه ${f(Math.round(PRD.iob*10)/10)} وحدة إنسولين لسه شغالة و${f(Math.round(PRD.cob))} جم أكل لسه بيتهضم${PRD.ex?'، ورياضة بتزوّد مفعول الإنسولين':''}. أقل رقم متوقع ~${f(Math.max(40,Math.round(PRD.min.v)))} الساعة ${new Date(PRD.min.t).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}.</p><p><b>صباع دلوقتي.</b> لو تأكد: حوالي <b>${f(need)} جم كارب سريع</b> يمنع الهبوط. ومتدّيش أنسولين.</p></div>`);lnNow('pm'+Math.floor(now/9e5),'هبوط متوقع خلال '+mins+' دقيقة','دلوقتي '+v+'. افتح التطبيق: حوالي '+need+' جم كارب يمنعه.')}
+ else if(TR&&TR.rate!=null&&v!=null&&v>=70&&TR.p20<70){const mins=Math.max(1,Math.round((v-70)/Math.abs(TR.rate)));cards.push(`<div class="c red"><h3>هبوط متوقع خلال ~${f(mins)} دقيقة</h3><p>دلوقتي ${f(v)} ${a} ونازل ${f(Math.round(Math.abs(TR.rate)*10)/10)} في الدقيقة، يعني بعد ٢٠ دقيقة حوالي ${f(Math.max(40,Math.round(TR.p20)))}.</p><p><b>صباع دلوقتي.</b> لو أقل من ١٠٠: ${f(Math.round(.3*S.wt))} جم سكر وقيس بعد ١٥ دقيقة. ومتدّيش أنسولين.</p></div>`);lnNow('pl'+Math.floor(now/9e5),'هبوط متوقع: '+v+' ونازل','بعد ٢٠ دقيقة حوالي '+Math.max(40,Math.round(TR.p20))+'. قيس صباع.')}
  else if(TR&&TR.rate!=null&&v!=null&&TR.rate>=2&&TR.p20>250&&v<300)cards.push(`<div class="c amb"><h3>طالع بسرعة</h3><p>${f(v)} وطالع ${f(Math.round(TR.rate*10)/10)} في الدقيقة، يعني بعد ٢٠ دقيقة حوالي ${f(Math.round(TR.p20))}. راقب، ومتصححش قبل ما يعدّي ٣ ساعات من آخر أنسولين.</p></div>`);
  // 1) hypo / dropping
  if(v!=null&&v<70){const g=Math.round(.3*S.wt);cards.push(`<div class="c red"><h3>هبوط: ${f(v)} ${a}</h3><p class="big">${f(g)} جم سكر</p><p>حوالي معلقة صغيرة ونص في ميه. صباع بعد ١٥ دقيقة، ولو لسه أقل من ٨٠ كرّر. من غير تمر ولا بسكوت ولا عصير كتير. ومن غير أنسولين.</p></div>`)}
