@@ -126,6 +126,29 @@ header p{margin:6px 0 0;opacity:.85}
 <ul id="log"></ul>
 <p id="sync" class="small"></p>
 
+<style>
+#evb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#evb button{min-height:56px;padding:4px;font-size:14px;line-height:1.3}
+#evf{margin-top:12px;border:2px solid var(--blue);border-radius:14px;padding:12px 14px}
+#evf:empty{display:none}
+#evf h3{margin:0 0 6px}
+#evf .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#evf .acts{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px}
+#evl{list-style:none;padding:0;margin:12px 0 0}
+#evl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+#evl li button{min-height:34px;padding:0 10px;border-color:var(--line);color:var(--mut)}
+</style>
+<h2>سجل فيروز</h2>
+<p class="small">كل حاجة غير الوجبات بتتسجل هنا، وبتتزامن وبتدخل في تقرير الدكتورة.</p>
+<div id="evb">
+<button data-ev="tres">تريسيبا</button><button data-ev="finger">صباع</button><button data-ev="hypo">علاج هبوط</button>
+<button data-ev="sleep">نامت</button><button data-ev="wake">صحيت</button><button data-ev="ex">رياضة / مجهود</button>
+<button data-ev="urine">تحليل بول (شريط)</button><button data-ev="med">دوا</button><button data-ev="sick">تعبانة / مرض</button>
+<button data-ev="lab">تحليل دم</button><button data-ev="body">وزن وطول</button><button data-ev="note">ملاحظة</button>
+</div>
+<div id="evf"></div>
+<ul id="evl"></ul>
+
 
 <style>
 details{margin-top:24px;border:1.5px solid var(--line);border-radius:12px;padding:6px 14px}
@@ -209,6 +232,8 @@ async function sync(){if(!NS.h||busy)return;busy=true;try{
  const since=new Date(Date.now()-4*864e5).toISOString();
  const tr=await api('/api/v1/treatments.json?count=200&find[created_at][$gte]='+encodeURIComponent(since));
  const srv=(tr||[]).filter(d=>+d.insulin>0&&!(d.fz&&d.fz.part2)).map(fromTr);
+ for(const e of EV.filter(x=>x.pend&&!x.id))await evPush(e);
+ const evS=(tr||[]).filter(d=>d.enteredBy==='fairouz-calc'&&d.fz&&d.fz.kind).map(evFrom);EV=evS.concat(EV.filter(x=>!x.id)).concat(EV.filter(x=>x.id&&x.t<Date.parse(since))).sort((a,b)=>a.t-b.t).slice(-400);save('fz_ev',EV);applyBody();
  const local=LOG.filter(x=>!x.id);
  LOG=srv.concat(local).sort((a,b)=>a.t-b.t).slice(-80);save('fz_log',LOG);
  for(const l of LOG.filter(x=>x.id&&x.bg2==null&&x.c>0&&Date.now()-x.t>=125*6e4&&Date.now()-x.t<12*36e5).slice(-3)){const a=l.t+115*6e4,b=l.t+125*6e4;
@@ -216,7 +241,7 @@ async function sync(){if(!NS.h||busy)return;busy=true;try{
  const e=await api('/api/v1/entries/sgv.json?count=1');if(e&&e[0])CGM={v:e[0].sgv,t:e[0].date,d:e[0].direction};
  SYNC={ok:true,at:Date.now(),err:''}}
  catch(err){SYNC={ok:false,at:SYNC.at,err:String(err.message||err)}}
- finally{busy=false;save('fz_log',LOG);drawCGM();drawSync();if(!document.activeElement||!document.activeElement.closest('#log'))drawLog();autoBG();calc()}}
+ finally{busy=false;save('fz_log',LOG);drawEv();drawCGM();drawSync();if(!document.activeElement||!document.activeElement.closest('#log'))drawLog();autoBG();calc()}}
 let bgAuto=false;
 function autoBG(){if(!CGM||(st.flash&&Date.now()<st.flashT))return;const age=(Date.now()-CGM.t)/6e4;if(age<15&&(!$('bg').value||bgAuto)){$('bg').value=CGM.v;bgAuto=true}}
 
@@ -231,6 +256,48 @@ async function lnMeal(l){if(!LN)return;try{const base=Math.floor(l.t/1000)%10000
  if(n.length)await LN.schedule({notifications:n.map(x=>({id:x.id,title:x.title,body:x.body,channelId:'fz',schedule:{at:new Date(x.at),allowWhileIdle:true}}))})}catch(e){}}
 let lastAlert='';
 async function lnNow(key,title,body){if(!LN||key===lastAlert)return;lastAlert=key;try{await LN.schedule({notifications:[{id:800000+Math.floor(Math.random()*9999),title,body,channelId:'fz',schedule:{at:new Date(Date.now()+1000)}}]})}catch(e){}}
+
+let EV=load('fz_ev',[]);
+const EVN={tres:'تريسيبا',finger:'صباع',hypo:'علاج هبوط',sleep:'نامت',wake:'صحيت',ex:'رياضة',urine:'بول',med:'دوا',sick:'تعبانة',lab:'تحليل',body:'وزن/طول',note:'ملاحظة'};
+const UK=['neg','+','++','+++'],UKL=['سلبي','+ خفيف','++ متوسط','+++ عالي'],UG=['neg','norm','50','150','500','1000'],UGL=['سلبي','طبيعي','٥٠','١٥٠','٥٠٠','١٠٠٠ أو أكتر'];
+const pad=n=>String(n).padStart(2,'0');
+const dtl=t=>{const d=new Date(t);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const sel=(id,vals,labs,v)=>`<select id="${id}">${vals.map((x,i)=>`<option value="${x}"${x===v?' selected':''}>${labs[i]}</option>`).join('')}</select>`;
+function evForm(k){const t=`<label for="e_t">الوقت</label><input id="e_t" type="datetime-local" value="${dtl(Date.now())}">`;let b='';
+ if(k==='tres')b=`<label for="e_u">الوحدات</label><input id="e_u" inputmode="decimal" value="3">`;
+ if(k==='finger')b=`<label for="e_bg">السكر بالصباع</label><input id="e_bg" inputmode="decimal">${CGM&&(Date.now()-CGM.t)<15*6e4?`<p class="small">الحساس دلوقتي ${f(CGM.v)}: هيتسجل جنبه للمقارنة.</p>`:''}`;
+ if(k==='hypo')b=`<div class="two"><div><label for="e_bg">السكر قبل العلاج</label><input id="e_bg" inputmode="decimal"></div><div><label for="e_g">كام جرام سكر</label><input id="e_g" inputmode="decimal" value="${Math.round(.3*S.wt)}"></div></div><label for="e_w">اتعالجت بإيه</label><input id="e_w" placeholder="سكر في ميه، عصير...">`;
+ if(k==='ex')b=`<div class="two"><div><label for="e_w">النوع</label><input id="e_w" placeholder="جري، لعب، سباحة..."></div><div><label for="e_d">المدة (دقايق)</label><input id="e_d" inputmode="decimal"></div></div><label for="e_l">المجهود</label>${sel('e_l',['1','2','3'],['خفيف','متوسط','عالي'],'2')}`;
+ if(k==='urine')b=`<p class="small">شريط Medi-Test Combi 10: قارن لون كل مربع بالعلبة.</p><div class="two"><div><label for="e_k">الكيتون</label>${sel('e_k',UK,UKL,'neg')}</div><div><label for="e_ug">السكر في البول</label>${sel('e_ug',UG,UGL,'neg')}</div></div><label for="e_w">أي حاجة تانية في الشريط (اختياري)</label><input id="e_w" placeholder="بروتين، كرات بيضا...">`;
+ if(k==='med')b=`<div class="two"><div><label for="e_w">اسم الدوا</label><input id="e_w"></div><div><label for="e_d">الجرعة</label><input id="e_d" placeholder="٥ مل، قرص..."></div></div>`;
+ if(k==='lab')b=`<label for="e_w">التحليل</label><input id="e_w" list="labs" placeholder="التراكمي، TSH..."><datalist id="labs"><option>التراكمي HbA1c</option><option>TSH</option><option>Free T4</option><option>C-peptide</option><option>Anti-GAD</option><option>tTG IgA</option><option>Total IgA</option><option>فيتامين د</option><option>دهون</option></datalist><div class="two"><div><label for="e_v">النتيجة</label><input id="e_v" inputmode="decimal"></div><div><label for="e_d">الوحدة</label><input id="e_d" placeholder="٪، mIU/L..."></div></div>`;
+ if(k==='body')b=`<div class="two"><div><label for="e_wt">الوزن (كجم)</label><input id="e_wt" inputmode="decimal" value="${S.wt}"></div><div><label for="e_ht">الطول (سم)</label><input id="e_ht" inputmode="decimal" value="${load('fz_ht',122)}"></div></div><p class="small">الوزن الجديد بيعدّل جرعة علاج الهبوط لوحده.</p>`;
+ if(k==='sick'||k==='note')b=`<label for="e_w">${k==='sick'?'إيه اللي عندها':'الملاحظة'}</label><input id="e_w" placeholder="${k==='sick'?'سخونية، ترجيع، برد...':''}">`;
+ $('evf').innerHTML=`<h3>${EVN[k]}</h3>${b}${t}<div class="acts"><button id="evSave" data-k="${k}">سجّل ✓</button><button id="evX">إلغاء</button></div>`;
+ $('evf').scrollIntoView({block:'nearest'})}
+function evRead(k){const v=i=>$(i)?$(i).value.trim():'',n=i=>num(v(i));const t=Date.parse(v('e_t'))||Date.now(),e={t,k};
+ if(k==='tres'){e.u=n('e_u');if(!e.u)return null}
+ if(k==='finger'){e.bg=n('e_bg');if(!e.bg)return null;if(CGM&&Math.abs(CGM.t-t)<15*6e4)e.cgm=CGM.v}
+ if(k==='hypo'){e.bg=n('e_bg');e.g=n('e_g');e.w=v('e_w')}
+ if(k==='ex'){e.w=v('e_w');e.d=n('e_d');e.l=v('e_l')}
+ if(k==='urine'){e.ket=v('e_k');e.ug=v('e_ug');e.w=v('e_w')}
+ if(k==='med'){e.w=v('e_w');e.d=v('e_d');if(!e.w)return null}
+ if(k==='lab'){e.w=v('e_w');e.v=v('e_v');e.d=v('e_d');if(!e.w||!e.v)return null}
+ if(k==='body'){e.wt=n('e_wt');e.ht=n('e_ht')}
+ if(k==='sick'||k==='note'){e.w=v('e_w');if(!e.w)return null}
+ return e}
+function evText(e){switch(e.k){case 'tres':return `تريسيبا ${f(e.u)} وحدات`;case 'finger':return `صباع ${f(e.bg)}${e.cgm?` (الحساس ${f(e.cgm)})`:''}`;case 'hypo':return `هبوط${e.bg?' '+f(e.bg):''}: ${e.g?f(e.g)+' جم ':''}${e.w||''}`;case 'ex':return `رياضة: ${e.w||''}${e.d?' '+f(e.d)+' دقيقة':''}`;case 'urine':return `بول: كيتون ${UKL[UK.indexOf(e.ket)]||e.ket}، سكر ${UGL[UG.indexOf(e.ug)]||e.ug}${e.w?'، '+e.w:''}`;case 'med':return `دوا: ${e.w} ${e.d||''}`;case 'lab':return `${e.w}: ${e.v} ${e.d||''}`;case 'body':return `وزن ${f(e.wt)} كجم${e.ht?'، طول '+f(e.ht)+' سم':''}`;default:return (EVN[e.k]||'')+(e.w?': '+e.w:'')}}
+function evTr(e){const fz=Object.assign({},e);delete fz.id;delete fz.pend;delete fz.t;fz.kind=e.k;delete fz.k;
+ const d={eventType:'Note',created_at:new Date(e.t).toISOString(),enteredBy:'fairouz-calc',notes:evText(e),fz};
+ if(e.k==='finger'){d.eventType='BG Check';d.glucose=e.bg;d.glucoseType='Finger';d.units='mg/dl'}
+ if(e.k==='hypo'){d.eventType='Carb Correction';if(e.g)d.carbs=e.g;if(e.bg){d.glucose=e.bg;d.glucoseType='Finger';d.units='mg/dl'}}
+ if(e.k==='ex'){d.eventType='Exercise';if(e.d)d.duration=e.d}
+ return d}
+function evFrom(d){const fz=d.fz||{};const e=Object.assign({},fz,{id:d._id,t:Date.parse(d.created_at),k:fz.kind});delete e.kind;return e}
+function drawEv(){const cut=Date.now()-2*864e5,L=EV.filter(e=>e.t>=cut).sort((a,b)=>b.t-a.t);
+ $('evl').innerHTML=L.length?L.map(e=>{const d=new Date(e.t);return `<li><span>${d.toLocaleDateString('ar-EG',{weekday:'short'})} ${d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}: ${esc(evText(e))}${e.pend?' ⏳':''}</span><button data-et="${e.t}" data-ek="${e.k}">شيل</button></li>`}).join(''):''}
+function applyBody(){const b=EV.filter(e=>e.k==='body'&&e.wt).sort((a,c)=>c.t-a.t)[0];if(b&&b.wt&&b.wt!==S.wt){S.wt=b.wt;save('fz_settings',S);fillSettings()}const h=EV.filter(e=>e.k==='body'&&e.ht).sort((a,c)=>c.t-a.t)[0];if(h)save('fz_ht',h.ht)}
+async function evPush(e){if(!NS.h)return;try{const r=await api('/api/v1/treatments',{method:'POST',body:evTr(e)});const id=Array.isArray(r)?r[0]?._id:r?._id;if(id){e.id=id;delete e.pend}}catch(x){e.pend=1}}
 const FALL=['SingleDown','DoubleDown','FortyFiveDown'],RISE=['SingleUp','DoubleUp','FortyFiveUp'];
 let ADV={};
 function advise(){const el=$('adv');if(!el)return;const cards=[];ADV={};
@@ -256,6 +323,8 @@ function advise(){const el=$('adv');if(!el)return;const cards=[];ADV={};
   else{const tg=S['tg_'+k],isf=S['isf_'+k];let u=Math.max(0,Math.floor(((v-tg)/isf-I.t)/step+1e-9)*step);if(night)u=Math.min(u,1);
    if(u>0)ADV.cor={u,bg:v};
    cards.push(`<div class="c red"><h3>عالي: ${f(v)} ${a}</h3><p>عدّى ٣ ساعات من آخر أنسولين. اعمل كيتون بول أول: لو متوسط أو عالي روح الطوارئ.</p><p class="big">تصحيح ${f(u)}</p><p class="small">(${f(v)} − ${f(tg)}) ÷ ${f(isf)}${I.t>0.05?' ناقص '+f(Math.round(I.t*10)/10)+' شغال':''}${night?'، وبالليل أقصى وحدة':''}. صباع قبل الحقن.</p>${u>0?`<button id="advCor">اتاخدت ✓ (${f(u)})</button>`:''}</div>`)}}
+ const ur=EV.filter(e=>e.k==='urine'&&now-e.t<6*36e5).sort((x,y)=>y.t-x.t)[0];
+ if(ur&&ur.ket&&ur.ket!=='neg'){const hi=ur.ket!=='+';cards.unshift(`<div class="c ${hi?'red':'amb'}"><h3>كيتون في البول ${esc(ur.ket)}</h3><p>${hi?'متوسط أو عالي: كلّم الدكتورة دلوقتي أو روح الطوارئ، خصوصاً لو فيه ترجيع أو وجع بطن أو نهجان أو نعاس.':'خفيف: ميه كتير، ومتفوّتوش أي جرعة أنسولين، وأعيدوا الشريط بعد ساعتين. لو زاد أو جه ترجيع: الطوارئ.'}</p></div>`)}
  // 4) tresiba reminder
  const tk=new Date().toDateString();if(hr<2&&load('fz_tres','')!==tk)cards.push(`<div class="c"><h3>ميعاد التريسيبا</h3><p>جرعة الليل المعتادة (٣ وحدات) الساعة ١٢:٣٠.</p><button id="advTres">اتاخدت ✓</button></div>`);
  el.innerHTML=cards.join('');
@@ -363,6 +432,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='advP2'&&ADV.p2){const l=LOG.find(x=>x.t==ADV.p2.id);if(l){l.u2=(l.u2||0)+ADV.p2.u;l.t2=Date.now();save('fz_log',LOG);drawLog();calc();(async()=>{await setPart2(l);await putOne(l);save('fz_log',LOG);drawSync()})()}}
  else if(b.id==='advCor'&&ADV.cor){LOG.push({t:Date.now(),u:ADV.cor.u,bg:ADV.cor.bg,gt:'Sensor',c:0,m:'c',it:'تصحيح بين الوجبات',pend:NS.h?1:undefined});save('fz_log',LOG);drawLog();calc();sync()}
  else if(b.id==='advTres'){save('fz_tres',new Date().toDateString());advise()}
+ else if(b.closest('#evb')){evForm(b.dataset.ev)}
+ else if(b.id==='evX'){$('evf').innerHTML=''}
+ else if(b.id==='evSave'){const e=evRead(b.dataset.k);if(!e){b.textContent='كمّل البيانات الأول';return}if(NS.h)e.pend=1;EV.push(e);save('fz_ev',EV);applyBody();
+  if(e.k==='tres'&&new Date(e.t).getHours()<3)save('fz_tres',new Date().toDateString());$('evf').innerHTML='';drawEv();advise();(async()=>{await evPush(e);save('fz_ev',EV);drawEv()})()}
+ else if(b.closest('#evl')){const e=EV.find(x=>x.t==b.dataset.et&&x.k==b.dataset.ek);if(e&&!confirmDel(b))return;EV=EV.filter(x=>x!==e);save('fz_ev',EV);drawEv();if(e&&e.id&&NS.h)api('/api/v1/treatments/'+e.id,{method:'DELETE'}).catch(()=>{})}
  else if(b.id==='useCgm'){if(CGM){$('bg').value=CGM.v;bgAuto=true;calc()}}
  else if(b.id==='nsGo'){(async()=>{const u=$('nsUrl').value.trim(),s=$('nsSec').value.trim();if(!/^https:\/\//.test(u)){$('nsMsg').textContent='العنوان لازم يبدأ بـ https://';return}if(s.length<12){$('nsMsg').textContent='الباسورد ١٢ حرف على الأقل.';return}
   NS={url:u,h:await sha1(s)};$('nsMsg').textContent='بيجرب...';try{await api('/api/v1/verifyauth');const v=await api('/api/v1/treatments.json?count=1');save('fz_ns',NS);$('nsSec').value='';$('nsMsg').textContent='اتربط ✓';sync()}catch(e){NS={url:u,h:''};$('nsMsg').textContent=String(e.message).includes('401')?'الباسورد غلط.':'مش قادر يوصل. افتح عنوان الدفتر في المتصفح الأول علشان السيرفر يصحى، وجرّب تاني بعد دقيقة.'}drawCGM();drawSync()})()}
@@ -383,7 +457,7 @@ function start(d){
  fillSettings();
  if(d&&d.v){st.meal=d.meal??null;st.rows=d.rows||[];$('hypo').checked=!!d.hypo;ids.forEach((i,j)=>$(i).value=d.v[j]??'')}
  if(!st.rows.length)st.rows=[{f:0,q:''}];
- lnInit();$('nsUrl').value=NS.url;drawRows();drawLog();drawCGM();drawSync();calc();
+ lnInit();applyBody();drawEv();$('nsUrl').value=NS.url;drawRows();drawLog();drawCGM();drawSync();calc();
  if(!window.__fzLoop){window.__fzLoop=1;sync();setInterval(sync,60000);setInterval(drawCGM,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
  window.claude?.hot?.snapshot?.(getState);
 }
