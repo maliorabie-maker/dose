@@ -29,6 +29,7 @@ jobs:
           EOF
           npx cap add android
           npx cap sync android
+          printf "\nrepositories {\n  flatDir { dirs '../../node_modules/@capacitor/background-runner/android/src/main/libs' }\n}\n" >> android/app/build.gradle
           RES=android/app/src/main/res
           rm -rf $RES/mipmap-anydpi-v26
           for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
