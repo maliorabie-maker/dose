@@ -52,18 +52,21 @@ header p{margin:6px 0 0;opacity:.85}
 <p class="small" id="mealNote"></p>
 
 <style>
-.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,.9fr) 44px;gap:6px;align-items:center;margin-bottom:6px}
-.row b{text-align:center}
-.row button{padding:0;border-color:var(--line);color:var(--mut)}
+.row{border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}
+.row select{font-weight:600}
+.row .q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;grid-column:1/-1}
+.row .q span{background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:800;white-space:nowrap}
+.row .q label{margin:0}
+.row .q .in{display:flex;align-items:center;gap:6px}.row .q .in small{color:var(--mut);white-space:nowrap}
+.row>button{padding:0;border-color:var(--line);color:var(--mut)}
+#add{width:100%;border-style:dashed}
+.dir{margin-top:14px}.dir label{font-weight:600;font-size:14px;color:var(--mut)}
 .tot{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:10px;font-weight:800;font-size:20px}
 </style>
 <h2>٢. الأكل</h2>
-<div class="seg" id="snacks"><button data-g="15">سناك ١٥ جم</button><button data-g="30">٣٠ جم</button><button data-g="50">٥٠ جم</button><button data-g="65">٦٥ جم</button></div>
-<label for="direct">كارب بالجرامات مباشرة (اختياري)</label>
-<input id="direct" inputmode="decimal" placeholder="من الكيس أو الحسبة">
-<label>أو اختار الأكل والكمية</label>
 <div id="rows"></div>
-<button id="add">+ أكلة</button>
+<button id="add">+ ضيف أكلة</button>
+<div class="dir"><label for="direct">كارب إضافي بالجرامات (من الكيس مثلاً)</label><input id="direct" inputmode="decimal" placeholder="اختياري"></div>
 <div class="tot"><span>إجمالي الكارب</span><span id="carbTot">٠ جم</span></div>
 <p id="fatTot" style="font-weight:600;margin:8px 0 0"></p>
 <p class="small">اكتب الوجبة كلها، حتى البيض والجبنة واللحمة: الدهون بتتحسب منها وبتحدد تقسيم الجرعة. أرقام الكارب تقريبية، والميزان ورقم الكيس أدق.</p>
@@ -216,7 +219,7 @@ function autoMeal(){const h=new Date().getHours();return h>=5&&h<14?'b':h>=14&&h
 function fillSettings(){SK.forEach(k=>{const e=$(k);if(k==='half')e.checked=!!S.half;else e.value=S[k]})}
 function readSettings(){SK.forEach(k=>{const e=$(k);if(k==='half')S.half=e.checked;else{const v=num(e.value);if(v!=null&&v>0)S[k]=v}});save('fz_settings',S)}
 
-function rowHTML(r,i){return `<div class="row"><select data-i="${i}" class="fs">${GIDX.map(([g,js])=>`<optgroup label="${g}">${js.map(j=>`<option value="${j}"${j==r.f?' selected':''}>${FOODS[j][0]}</option>`).join('')}</optgroup>`).join('')}</select><input data-i="${i}" class="fq" inputmode="decimal" value="${r.q??''}" placeholder="${isPiece(FOODS[r.f])?'عدد':'جرام'}"><b>${f(rowCarb(r))}</b><button data-i="${i}" class="fx" aria-label="شيل">✕</button></div>`}
+function rowHTML(r,i){const pc=isPiece(FOODS[r.f]);return `<div class="row"><select data-i="${i}" class="fs" aria-label="الأكلة">${GIDX.map(([g,js])=>`<optgroup label="${g}">${js.map(j=>`<option value="${j}"${j==r.f?' selected':''}>${FOODS[j][0]}</option>`).join('')}</optgroup>`).join('')}</select><button data-i="${i}" class="fx" aria-label="شيل الأكلة">✕</button><div class="q"><div class="in"><input data-i="${i}" class="fq" inputmode="decimal" value="${r.q??''}" placeholder="${pc?'العدد':'الوزن'}" aria-label="الكمية"><small>${pc?'قطعة':'جرام'}</small></div><span><b>${f(Math.round(rowCarb(r)))}</b> جم كارب</span></div></div>`}
 function isPiece(x){return x[2]>0||x[0].includes('(قطعة)')||x[0].includes('(حبة)')||x[0].includes('(معلقة')||x[0].includes('(كوباية)')||x[0].includes('(مربع)')||x[0].includes('(شريحة)')||x[0].includes('(قرص)')}
 function rowCarb(r){const x=FOODS[r.f],q=num(r.q)||0;return isPiece(x)?q*x[2]:q*x[1]/100}
 function rowFat(r){const x=FOODS[r.f],q=num(r.q)||0;return isPiece(x)?q*x[3]:q*x[3]/100}
@@ -304,7 +307,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='reset'){S=Object.assign({},DEF);save('fz_settings',S);fillSettings();calc()}
 });
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='bg'){bgAuto=false;st.flash=null}
- if(t.classList.contains('fq')){st.rows[+t.dataset.i].q=t.value;t.parentElement.querySelector('b').textContent=f(rowCarb(st.rows[+t.dataset.i]))}
+ if(t.classList.contains('fq')){st.rows[+t.dataset.i].q=t.value;t.closest('.row').querySelector('.q b').textContent=f(Math.round(rowCarb(st.rows[+t.dataset.i])))}
  calc()});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.k&&t.closest('#log')){const l=LOG.find(x=>x.t==t.dataset.t);if(l){const k=t.dataset.k;if(k==='hy'||k==='nt')l[k]=t.value.trim();else{const v=num(t.value);l[k]=v;if(k==='u2')l.t2=v?Date.now():undefined}save('fz_log',LOG);calc();(async()=>{if(k==='u2')await setPart2(l);await putOne(l);save('fz_log',LOG);drawSync()})()}}
