@@ -105,7 +105,8 @@ header p{margin:6px 0 0;opacity:.85}
 #res .alert{background:var(--acc);color:#fff;border-radius:10px;padding:10px 12px;margin-top:12px;font-weight:600}
 #res table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
 #res td{padding:4px 2px;border-bottom:1px solid #ffffff33}
-#give{margin-top:14px;width:100%;background:#fff;color:var(--band);border-color:#fff;font-size:18px}
+#give{margin-top:10px;width:100%;background:#fff;color:var(--band);border-color:#fff;font-size:18px}
+.gv{margin-top:14px}.gv input{font-size:24px;font-weight:800;text-align:center;background:#fff;color:#111}
 </style>
 <section id="res" aria-live="polite"><h3>اكتب السكر علشان تطلع الجرعة</h3></section>
 
@@ -188,7 +189,7 @@ async function sha1(x){const b=await crypto.subtle.digest('SHA-1',new TextEncode
 async function api(path,opt={}){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),60000);
  try{const u=NS.url.replace(/\/+$/,'')+path+(path.includes('?')?'&':'?')+'secret='+NS.h;const r=await fetch(u,{method:opt.method||'GET',body:opt.body?JSON.stringify(opt.body):undefined,headers:opt.body?{'Content-Type':'application/json'}:{},cache:'no-store',signal:ctl.signal});
  if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();return t?JSON.parse(t):null}finally{clearTimeout(tm)}}
-const FZK=['m','fl','pl','it','bg2','bg2a','u2','t2','u2id','hy','nt'];
+const FZK=['m','fl','pl','rec','it','bg2','bg2a','u2','t2','u2id','hy','nt'];
 function toTr(l){const fz={};FZK.forEach(k=>{if(l[k]!=null&&l[k]!=='')fz[k]=l[k]});
  const n=[MN[l.m]||'',l.it||'',l.hy?'هبوط: '+l.hy:'',l.nt||''].filter(Boolean).join(' | ');
  const d={eventType:l.c>0?'Meal Bolus':'Correction Bolus',created_at:new Date(l.t).toISOString(),insulin:l.u,enteredBy:'fairouz-calc',notes:n,fz};
@@ -289,6 +290,7 @@ function iob(){const dur=S.dur*60,now=Date.now();let t=0,last=null;
  if(xu>0){const m=xm??0;if(m<dur){t+=xu*(1-m/dur);last=last==null?m:Math.min(last,m)}}
  return{t,last}}
 
+function giveHTML(now,later,all){return `<div class="gv"><label for="actU" style="color:#fff">اللي اتاخد فعلاً (وحدات)</label><input id="actU" inputmode="decimal" value="${now}"><button id="give" data-u="${now}" data-l="${later}" data-a="${all}">سجّل الجرعة ✓</button><p class="small" style="color:#fff;opacity:.85">لو ادّيت رقم غير المقترح، غيّره قبل ما تسجل.${later>0?' الباقي هيتحسب من اللي اتاخد فعلاً.':''}</p></div>`}
 function splitLater(L,step){if(L<=2)return[L,0];const a=Math.ceil(L/2/step)*step;return[a,L-a]}
 function laterHTML(L,step){const[a,b]=splitLater(L,step);
  if(!b)return `<div class="later"><h3>بعد ساعتين: لحد ${f(L)} على حسب الحساس</h3><table><tr><td>فوق ١٨٠ وطالع</td><td>${f(L)}</td></tr><tr><td>١٥٠–١٨٠ وطالع</td><td>${f(rnd(L/2,step,'down'))}</td></tr><tr><td>ثابت أو نازل أو أقل من ١٥٠</td><td>ولا حاجة</td></tr></table></div>`;
@@ -322,7 +324,7 @@ function calc0(){
   const hrs=I.last==null?99:I.last/60;
   if(bg<300||hrs<3){R.innerHTML=`<h3>تصحيح من غير أكل</h3><div class="n">٠</div><p>${bg<300?'السكر أقل من ٣٠٠: مفيش تصحيح بين الوجبات. خلّيه مع الوجبة الجاية.':'آخر حقنة من أقل من ٣ ساعات: استنى، والإنسولين اللي شغال هيكمل.'}</p>${bg>=250?'<div class="alert">فوق ٢٥٠ من ساعات؟ اعمل كيتون بول.</div>':''}`;return}
   let u=Math.max(0,rnd(corrNet,step,'down'));if(night)u=Math.min(u,1);
-  R.innerHTML=`<h3>تصحيح بس</h3><div class="n">${f(u)}</div><p>وحدة. صباع بعد ٣ ساعات.${night?' بالليل أقصى تصحيح وحدة واحدة.':''}</p><div class="alert">فوق ٣٠٠: اعمل كيتون بول. متوسط أو عالي: الطوارئ.</div><button id="give" data-u="${u}">اتاخدت ✓ (${f(u)} وحدة)</button>`;return}
+  R.innerHTML=`<h3>تصحيح بس</h3><div class="n">${f(u)}</div><p>وحدة. صباع بعد ٣ ساعات.${night?' بالليل أقصى تصحيح وحدة واحدة.':''}</p><div class="alert">فوق ٣٠٠: اعمل كيتون بول. متوسط أو عالي: الطوارئ.</div>${giveHTML(u,0,u)}`;return}
  let all=Math.max(0,rnd(total,step,mode));
  if(all>S.mx){warn=`الجرعة المحسوبة (${f(all)}) أكبر من أقصى جرعة (${f(S.mx)}). اتأكد من الكارب، وقلّل الأكل، أو كلّم الدكتورة.`;all=S.mx}
  const fat=FL.lv;let now=all,later=0;
@@ -338,7 +340,7 @@ function calc0(){
  ${later>0?laterHTML(later,step):''}
  ${warn?`<div class="alert">${warn}</div>`:''}
  <ul><li>الأكل: ${f(Math.round(C))} ÷ ${f(icr)} = ${f(Math.round(food*10)/10)}</li><li>التصحيح: (${f(bg)} − ${f(tg)}) ÷ ${f(isf)} = ${f(Math.round(corr*10)/10)}</li>${I.t>0.05?`<li>ناقص إنسولين شغال: ${f(Math.round(I.t*10)/10)}</li>`:''}<li>الإجمالي ${f(Math.round(total*10)/10)} ← ${mode==='down'?'تقريب لتحت':'لأقرب '+(S.half?'نص وحدة':'وحدة')} = ${f(all)}</li>${notes.map(n=>`<li>${n}</li>`).join('')}</ul>
- ${now>0?`<button id="give" data-u="${now}" data-l="${later}">اتاخدت ✓ (${f(now)} ${now===1?'وحدة':'وحدات'})</button>`:''}`;
+ ${now>0?giveHTML(now,later,all):''}`;
 }
 
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -346,7 +348,7 @@ const MN={b:'فطار',l:'غدا',d:'عشا',s:'سناك',c:'تصحيح'};
 function confirmDel(b){if(b.dataset.c){return true}b.dataset.c=1;b.textContent='متأكد؟';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='شيل'}},4000);return false}
 function bgClass(v){return v==null?'':v<70||v>250?'bad':v<=180?'ok':''}
 function drawLog(){const L=LOG.slice(-14).reverse();$('log').innerHTML=L.length?L.map(l=>{const d=new Date(l.t);return `<li><div class="hd"><span>${esc(MN[l.m]||'')} ${d.toLocaleDateString('ar-EG',{weekday:'short'})} ${d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}: ${f(l.u)} وحدة${l.bg!=null?' على '+f(l.bg):''}${l.c?'، '+f(Math.round(l.c))+' جم':''}${l.bg2!=null?` ← <span class="${bgClass(l.bg2)}">${f(l.bg2)} بعد ساعتين</span>`:''}</span><button data-t="${l.t}">شيل</button></div>${l.it?`<div class="small">${esc(l.it)}</div>`:''}
-<div class="fl"><div><label>السكر بعد ساعتين${l.bg2a?' (من الحساس)':''}</label><input data-t="${l.t}" data-k="bg2" inputmode="decimal" value="${l.bg2??''}"></div>
+<div class="fl"><div><label>الجرعة اللي اتاخدت</label><input data-t="${l.t}" data-k="u" inputmode="decimal" value="${l.u??''}"></div><div><label>الباقي المقترح</label><input data-t="${l.t}" data-k="pl" inputmode="decimal" value="${l.pl||''}" placeholder="٠"></div><div><label>السكر بعد ساعتين${l.bg2a?' (من الحساس)':''}</label><input data-t="${l.t}" data-k="bg2" inputmode="decimal" value="${l.bg2??''}"></div>
 <div><label>الجزء التاني (وحدات)${l.pl?' مقترح لحد '+f(l.pl):''}</label><input data-t="${l.t}" data-k="u2" inputmode="decimal" value="${l.u2??''}"></div>
 <div><label>علاج هبوط (إيه وكام)</label><input data-t="${l.t}" data-k="hy" value="${esc(l.hy)}"></div>
 <div><label>ملاحظة</label><input data-t="${l.t}" data-k="nt" value="${esc(l.nt)}" placeholder="تعبانة، أكلت أقل..."></div></div></li>`}).join(''):'<li class="small">لسه مفيش.</li>'}
@@ -356,7 +358,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.closest('#snacks')){$('direct').value=b.dataset.g;st.rows=[];drawRows();if(!st.meal)st.meal='s';calc()}
  else if(b.id==='add'){st.rows.push({f:0,q:''});drawRows();calc()}
  else if(b.classList.contains('fx')){st.rows.splice(+b.dataset.i,1);drawRows();calc()}
- else if(b.id==='give'){const k0=st.meal==='s'?'s':autoMeal();LOG.push({t:Date.now(),u:+b.dataset.u,bg:num($('bg').value),c:carbs(),m:k0,fl:fatLevel().lv,pl:+(b.dataset.l||0),it:st.rows.filter(r=>num(r.q)).map(r=>FOODS[r.f][0].replace(/ \(.*\)/,'')+' '+r.q).join('، ')});LOG[LOG.length-1].gt=bgAuto?'Sensor':'Finger';lnMeal(LOG[LOG.length-1]);if(NS.h)LOG[LOG.length-1].pend=1;LOG=LOG.slice(-80);save('fz_log',LOG);sync();$('xu').value='';$('xm').value='';$('bg').value='';$('direct').value='';$('hypo').checked=false;bgAuto=false;st.rows=[{f:0,q:''}];st.meal=null;drawRows();drawLog();const tt=new Date(Date.now()+2*36e5).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});st.flash=`<div class="alert">اتسجلت ✓ اعملي منبه الساعة ${tt}: قيسي السكر واكتبيه في سجل الوجبات.</div>`;st.flashT=Date.now()+6e5;calc()}
+ else if(b.id==='give'){const k0=st.meal==='s'?'s':autoMeal();const au=num($('actU')?.value),u0=au!=null&&au>=0?au:+b.dataset.u,pl0=+(b.dataset.l||0)>0?Math.max(0,+(b.dataset.a||0)-u0):0;LOG.push({t:Date.now(),u:u0,rec:+b.dataset.u,bg:num($('bg').value),c:carbs(),m:k0,fl:fatLevel().lv,pl:pl0,it:st.rows.filter(r=>num(r.q)).map(r=>FOODS[r.f][0].replace(/ \(.*\)/,'')+' '+r.q).join('، ')});LOG[LOG.length-1].gt=bgAuto?'Sensor':'Finger';lnMeal(LOG[LOG.length-1]);if(NS.h)LOG[LOG.length-1].pend=1;LOG=LOG.slice(-80);save('fz_log',LOG);sync();$('xu').value='';$('xm').value='';$('bg').value='';$('direct').value='';$('hypo').checked=false;bgAuto=false;st.rows=[{f:0,q:''}];st.meal=null;drawRows();drawLog();const tt=new Date(Date.now()+2*36e5).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});st.flash=`<div class="alert">اتسجلت ✓ اعملي منبه الساعة ${tt}: قيسي السكر واكتبيه في سجل الوجبات.</div>`;st.flashT=Date.now()+6e5;calc()}
  else if(b.closest('#log .hd')){const l=LOG.find(x=>x.t==b.dataset.t);if(l&&!confirmDel(b))return;LOG=LOG.filter(x=>x!==l);save('fz_log',LOG);drawLog();calc();if(l&&l.id&&NS.h)(async()=>{try{await api('/api/v1/treatments/'+l.id,{method:'DELETE'});if(l.u2id)await api('/api/v1/treatments/'+l.u2id,{method:'DELETE'})}catch(e){}sync()})()}
  else if(b.id==='advP2'&&ADV.p2){const l=LOG.find(x=>x.t==ADV.p2.id);if(l){l.u2=(l.u2||0)+ADV.p2.u;l.t2=Date.now();save('fz_log',LOG);drawLog();calc();(async()=>{await setPart2(l);await putOne(l);save('fz_log',LOG);drawSync()})()}}
  else if(b.id==='advCor'&&ADV.cor){LOG.push({t:Date.now(),u:ADV.cor.u,bg:ADV.cor.bg,gt:'Sensor',c:0,m:'c',it:'تصحيح بين الوجبات',pend:NS.h?1:undefined});save('fz_log',LOG);drawLog();calc();sync()}
@@ -368,7 +370,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='copy'){const cut=Date.now()-3*864e5;const txt='سجل فيروز (آخر ٣ أيام)\n'+LOG.filter(l=>l.t>=cut).map(l=>{const d=new Date(l.t);return `${d.toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'numeric'})} ${d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})} | ${MN[l.m]||''} | سكر ${l.bg??'-'} | كارب ${Math.round(l.c||0)} | دهون ${['قليلة','متوسطة','كتير'][l.fl??0]} | جرعة ${l.u}${l.u2?' + '+l.u2+' بعدين':''} | بعد ساعتين ${l.bg2??'-'}${l.hy?' | هبوط: '+l.hy:''}${l.nt?' | '+l.nt:''}${l.it?' | '+l.it:''}`}).join('\n');navigator.clipboard.writeText(txt).then(()=>$('copyMsg').textContent='اتنسخ ✓ الصقه في الشات.',()=>$('copyMsg').textContent='النسخ مش متاح هنا.')}
  else if(b.id==='reset'){S=Object.assign({},DEF);save('fz_settings',S);fillSettings();calc()}
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='bg'){bgAuto=false;st.flash=null}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='actU'||t.closest('#log'))return;if(t.id==='bg'){bgAuto=false;st.flash=null}
  if(t.classList.contains('fq')){st.rows[+t.dataset.i].q=t.value;t.closest('.row').querySelector('.q b').textContent=f(Math.round(rowCarb(st.rows[+t.dataset.i])))}
  calc()});
 document.addEventListener('change',e=>{const t=e.target;
