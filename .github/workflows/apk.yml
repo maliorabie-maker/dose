@@ -25,7 +25,7 @@ jobs:
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6
           mkdir www && cp ../index.html ../manifest.json ../icon-192.png ../icon-512.png www/
           cat > capacitor.config.json <<'EOF'
-          {"appId":"com.fairouz.dose","appName":"جرعة فيروز","webDir":"www","server":{"url":"https://maliorabie-maker.github.io/dose/","androidScheme":"https"}}
+          {"appId":"com.fairouz.dose","appName":"الجرعة","webDir":"www","server":{"url":"https://maliorabie-maker.github.io/dose/","androidScheme":"https"}}
           EOF
           npx cap add android
           npx cap sync android
@@ -47,4 +47,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest -y --cleanup-tag || true
-          gh release create latest fairouz.apk -t "جرعة فيروز" -n "نزّل fairouz.apk وثبّته"
+          gh release create latest fairouz.apk -t "الجرعة" -n "نزّل fairouz.apk وثبّته"
