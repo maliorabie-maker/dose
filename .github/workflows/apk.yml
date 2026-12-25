@@ -2,7 +2,7 @@ name: build-apk
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/apk.yml']
+    paths: ['.github/workflows/apk.yml','icon-*.png']
   workflow_dispatch:
 permissions:
   contents: write
@@ -33,7 +33,7 @@ jobs:
           rm -rf $RES/mipmap-anydpi-v26
           for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             n=${d%%:*}; s=${d##*:}
-            convert ../icon-512.png -resize ${s}x${s} $RES/mipmap-$n/ic_launcher.png
+            cp ../icon-$s.png $RES/mipmap-$n/ic_launcher.png
             cp $RES/mipmap-$n/ic_launcher.png $RES/mipmap-$n/ic_launcher_round.png
             rm -f $RES/mipmap-$n/ic_launcher_foreground.png
           done
