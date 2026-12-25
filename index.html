@@ -157,6 +157,8 @@ const FOODS=[
 ['معمول عجوة',62,0,20,1],['كنافة',50,0,20,1],['بسبوسة',55,0,15,1],['شيكولاتة عادية',60,0,30,1],['شيكولاتة ستيفيا (مربع)',0,1,2,0],['شيبسي',50,0,33,1],['عصير (مل)',11,0,0,0],['سكر (معلقة صغيرة)',0,4.5,0,0],
 ['بيض (حبة)',0,0.5,5,0],['جبنة بيضا',2,0,15,0],['جبنة مثلثات (قطعة)',0,1,3,0],['جبنة رومي / شيدر',1,0,30,0],['لحمة مشوية / مسلوقة',0,0,10,0],['كفتة',4,0,18,0],
 ['فراخ مشوية',0,0,8,0],['تونة مصفّاة',0,0,6,0],['سجق',3,0,28,1],['سمك مشوي',0,0,4,0],['خيار / خس / سلطة',3,0,0,0],['طماطم',3,0,0,0],['شوربة (كوباية)',0,6,3,0],['زبدة / سمنة (معلقة)',0,0,5,0]];
+const GROUPS=[["مخبوزات وعيش", ["توست", "عيش بلدي", "فينو"]], ["رز ومكرونات", ["رز مطبوخ", "مكرونة", "كشري"]], ["بطاطس وبقوليات", ["بطاطس مسلوقة", "بطاطس محمرة", "عدس", "فول", "طعمية"]], ["لحوم وفراخ وسمك وبيض", ["لحمة", "كفتة", "فراخ مشوية", "فراخ استربس", "بانيه", "سجق", "تونة", "سمك", "بيض"]], ["ألبان وجبن", ["لبن", "زبادي", "جبنة بيضا", "جبنة مثلثات", "جبنة رومي", "زبدة"]], ["خضروات وشوربة", ["خيار", "طماطم", "شوربة"]], ["فواكه وعصير", ["موز", "تفاح", "برتقال", "تمر", "عصير"]], ["حلويات وسناكس", ["معمول", "كنافة", "بسبوسة", "شيكولاتة عادية", "شيكولاتة ستيفيا", "شيبسي", "سكر"]]];
+const GIDX=(()=>{const used=new Set();const out=GROUPS.map(([g,ks])=>[g,ks.flatMap(k=>FOODS.map((x,j)=>[x,j]).filter(([x,j])=>!used.has(j)&&x[0].startsWith(k)).map(([x,j])=>(used.add(j),j)))]);const rest=FOODS.map((x,j)=>j).filter(j=>!used.has(j));if(rest.length)out.push(['تاني',rest]);return out})();
 const DEF={icr_b:12,icr_l:20,icr_d:12,isf_b:120,isf_l:250,isf_d:150,tg_b:150,tg_l:150,tg_d:180,wt:20,mx:8,dur:4,age:8,half:false};
 const SK=Object.keys(DEF);
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
@@ -214,7 +216,7 @@ function autoMeal(){const h=new Date().getHours();return h>=5&&h<14?'b':h>=14&&h
 function fillSettings(){SK.forEach(k=>{const e=$(k);if(k==='half')e.checked=!!S.half;else e.value=S[k]})}
 function readSettings(){SK.forEach(k=>{const e=$(k);if(k==='half')S.half=e.checked;else{const v=num(e.value);if(v!=null&&v>0)S[k]=v}});save('fz_settings',S)}
 
-function rowHTML(r,i){return `<div class="row"><select data-i="${i}" class="fs">${FOODS.map((x,j)=>`<option value="${j}"${j==r.f?' selected':''}>${x[0]}</option>`).join('')}</select><input data-i="${i}" class="fq" inputmode="decimal" value="${r.q??''}" placeholder="${isPiece(FOODS[r.f])?'عدد':'جرام'}"><b>${f(rowCarb(r))}</b><button data-i="${i}" class="fx" aria-label="شيل">✕</button></div>`}
+function rowHTML(r,i){return `<div class="row"><select data-i="${i}" class="fs">${GIDX.map(([g,js])=>`<optgroup label="${g}">${js.map(j=>`<option value="${j}"${j==r.f?' selected':''}>${FOODS[j][0]}</option>`).join('')}</optgroup>`).join('')}</select><input data-i="${i}" class="fq" inputmode="decimal" value="${r.q??''}" placeholder="${isPiece(FOODS[r.f])?'عدد':'جرام'}"><b>${f(rowCarb(r))}</b><button data-i="${i}" class="fx" aria-label="شيل">✕</button></div>`}
 function isPiece(x){return x[2]>0||x[0].includes('(قطعة)')||x[0].includes('(حبة)')||x[0].includes('(معلقة')||x[0].includes('(كوباية)')||x[0].includes('(مربع)')||x[0].includes('(شريحة)')||x[0].includes('(قرص)')}
 function rowCarb(r){const x=FOODS[r.f],q=num(r.q)||0;return isPiece(x)?q*x[2]:q*x[1]/100}
 function rowFat(r){const x=FOODS[r.f],q=num(r.q)||0;return isPiece(x)?q*x[3]:q*x[3]/100}
