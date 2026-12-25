@@ -121,7 +121,7 @@ header p{margin:6px 0 0;opacity:.85}
 #copy{margin-top:10px;width:100%}
 </style>
 <h2>سجل الوجبات</h2>
-<p class="small">بعد كل وجبة: اكتبي السكر بعد ساعتين. ولو اتاخد الجزء التاني أو علاج هبوط، اكتبيه هنا.</p>
+<p class="small">السكر بعد ساعتين مهم جداً: منه بنعرف المعاملات مظبوطة ولا لأ. لو الحساس مربوط بيتكتب لوحده، ولو لأ اكتبيه بإيدك.</p>
 <ul id="log"></ul>
 <p id="sync" class="small"></p>
 
@@ -188,7 +188,7 @@ async function sha1(x){const b=await crypto.subtle.digest('SHA-1',new TextEncode
 async function api(path,opt={}){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),60000);
  try{const u=NS.url.replace(/\/+$/,'')+path+(path.includes('?')?'&':'?')+'secret='+NS.h;const r=await fetch(u,{method:opt.method||'GET',body:opt.body?JSON.stringify(opt.body):undefined,headers:opt.body?{'Content-Type':'application/json'}:{},cache:'no-store',signal:ctl.signal});
  if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();return t?JSON.parse(t):null}finally{clearTimeout(tm)}}
-const FZK=['m','fl','pl','it','bg2','u2','t2','u2id','hy','nt'];
+const FZK=['m','fl','pl','it','bg2','bg2a','u2','t2','u2id','hy','nt'];
 function toTr(l){const fz={};FZK.forEach(k=>{if(l[k]!=null&&l[k]!=='')fz[k]=l[k]});
  const n=[MN[l.m]||'',l.it||'',l.hy?'هبوط: '+l.hy:'',l.nt||''].filter(Boolean).join(' | ');
  const d={eventType:l.c>0?'Meal Bolus':'Correction Bolus',created_at:new Date(l.t).toISOString(),insulin:l.u,enteredBy:'fairouz-calc',notes:n,fz};
@@ -210,6 +210,8 @@ async function sync(){if(!NS.h||busy)return;busy=true;try{
  const srv=(tr||[]).filter(d=>+d.insulin>0&&!(d.fz&&d.fz.part2)).map(fromTr);
  const local=LOG.filter(x=>!x.id);
  LOG=srv.concat(local).sort((a,b)=>a.t-b.t).slice(-80);save('fz_log',LOG);
+ for(const l of LOG.filter(x=>x.id&&x.bg2==null&&x.c>0&&Date.now()-x.t>=125*6e4&&Date.now()-x.t<12*36e5).slice(-3)){const a=l.t+115*6e4,b=l.t+125*6e4;
+  const r=await api('/api/v1/entries/sgv.json?count=3&find[date][$gte]='+a+'&find[date][$lte]='+b);if(r&&r.length){r.sort((x,y)=>Math.abs(x.date-l.t-72e5)-Math.abs(y.date-l.t-72e5));l.bg2=r[0].sgv;l.bg2a=1;await putOne(l)}}
  const e=await api('/api/v1/entries/sgv.json?count=1');if(e&&e[0])CGM={v:e[0].sgv,t:e[0].date,d:e[0].direction};
  SYNC={ok:true,at:Date.now(),err:''}}
  catch(err){SYNC={ok:false,at:SYNC.at,err:String(err.message||err)}}
@@ -344,7 +346,7 @@ const MN={b:'فطار',l:'غدا',d:'عشا',s:'سناك',c:'تصحيح'};
 function confirmDel(b){if(b.dataset.c){return true}b.dataset.c=1;b.textContent='متأكد؟';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='شيل'}},4000);return false}
 function bgClass(v){return v==null?'':v<70||v>250?'bad':v<=180?'ok':''}
 function drawLog(){const L=LOG.slice(-14).reverse();$('log').innerHTML=L.length?L.map(l=>{const d=new Date(l.t);return `<li><div class="hd"><span>${esc(MN[l.m]||'')} ${d.toLocaleDateString('ar-EG',{weekday:'short'})} ${d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}: ${f(l.u)} وحدة${l.bg!=null?' على '+f(l.bg):''}${l.c?'، '+f(Math.round(l.c))+' جم':''}${l.bg2!=null?` ← <span class="${bgClass(l.bg2)}">${f(l.bg2)} بعد ساعتين</span>`:''}</span><button data-t="${l.t}">شيل</button></div>${l.it?`<div class="small">${esc(l.it)}</div>`:''}
-<div class="fl"><div><label>السكر بعد ساعتين</label><input data-t="${l.t}" data-k="bg2" inputmode="decimal" value="${l.bg2??''}"></div>
+<div class="fl"><div><label>السكر بعد ساعتين${l.bg2a?' (من الحساس)':''}</label><input data-t="${l.t}" data-k="bg2" inputmode="decimal" value="${l.bg2??''}"></div>
 <div><label>الجزء التاني (وحدات)${l.pl?' مقترح لحد '+f(l.pl):''}</label><input data-t="${l.t}" data-k="u2" inputmode="decimal" value="${l.u2??''}"></div>
 <div><label>علاج هبوط (إيه وكام)</label><input data-t="${l.t}" data-k="hy" value="${esc(l.hy)}"></div>
 <div><label>ملاحظة</label><input data-t="${l.t}" data-k="nt" value="${esc(l.nt)}" placeholder="تعبانة، أكلت أقل..."></div></div></li>`}).join(''):'<li class="small">لسه مفيش.</li>'}
