@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة الجرعة</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1f3a93"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5b3fd6"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="حاسبة جرعة إنسولين للوجبات بالعربي: تدخل السكر الحالي والأكل بالوزن أو بالجرامات، وتطلع جرعة الأكل والتصحيح مع طرح الإنسولين اللي لسه شغال وتقسيم الجرعة للأكل الدسم. صفحة موبايل بسيطة بألوان أزرق وأبيض وزر تسجيل للجرعات. تشبه آلة حساب البولص في تطبيقات السكر.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1424);--ink:light-dark(#111827,#eef2ff);--mut:light-dark(#5b6475,#a3adc4);--blue:light-dark(#1f3a93,#7d9cff);--band:light-dark(#1f3a93,#16244d);--acc:#e4572e;--soft:light-dark(#eef2fb,#16203a);--line:light-dark(#d7ddea,#2a3657);--ok:light-dark(#0b7a4b,#4fd39a);--warn:light-dark(#b42318,#ff8a7a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1424);--ink:light-dark(#111827,#eef2ff);--mut:light-dark(#5b6475,#a3adc4);--blue:light-dark(#5b3fd6,#a594ff);--band:light-dark(#5b3fd6,#2a1f63);--card:light-dark(#ffffff,#151b30);--page:light-dark(#f3f4f9,#0b0f1d);--acc:#e4572e;--soft:light-dark(#eef2fb,#16203a);--line:light-dark(#d7ddea,#2a3657);--ok:light-dark(#0b7a4b,#4fd39a);--warn:light-dark(#b42318,#ff8a7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,Tahoma,sans-serif;overflow-x:clip}
-main{max-width:720px;margin:auto;padding:0 16px 40px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Cairo,Tahoma,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:auto;padding:0 16px 110px}
 h2{font-size:20px;margin:24px 0 8px}
 input,select,button{font:inherit;font-size:16px}
 input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -28,27 +28,27 @@ label{display:block;font-weight:600;margin:12px 0 4px}
 </head>
 <body>
 <style>
-header{background:var(--band);color:#fff;padding:22px 16px 26px}
+header{background:var(--page);color:var(--ink);padding:14px 16px 4px}
 header div{max-width:720px;margin:auto}
-header h1{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.05;font-weight:800}
-header p{margin:6px 0 0;opacity:.85}
+header h1{margin:0;font-size:22px;line-height:1.2;font-weight:800}
+header p{margin:2px 0 0;font-size:13px;color:var(--mut)}
 </style>
-<header><div><h1 id="hdrName">حاسبة الجرعة</h1><p id="hdrBg">السكر + الأكل = الجرعة دلوقتي، والباقي بعد ساعتين</p></div></header>
+<header><div><h1 id="hdrName">حاسبة الجرعة</h1><p id="hdrBg"></p></div></header>
 <style>
 body{padding-bottom:84px}
 .tab{display:none}.tab.on{display:block}
-#nav{position:fixed;inset-inline:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+#nav{position:fixed;inset-inline:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 #nav button{border:0;border-radius:10px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--mut);background:transparent}
 #nav button b{font-size:20px;line-height:1}
 #nav button[aria-current=page]{background:var(--soft);color:var(--blue)}
 @media print{#nav,header,.noprint{display:none!important}.tab{display:none!important}#t-rep{display:block!important}body{padding:0}}
 </style>
-<nav id="nav" aria-label="أقسام التطبيق"><button data-tab="calc" aria-current="page"><b>＋</b>الجرعة</button><button data-tab="log"><b>☰</b>السجل</button><button data-tab="rep"><b>◔</b>التقرير</button><button data-tab="set"><b>⚙</b>الإعدادات</button></nav>
+<nav id="nav" aria-label="أقسام التطبيق"><button data-tab="calc" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button><button data-tab="log"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>السجل</button><button data-tab="rep"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 15l4-4 3 3 5-6"/></svg>التقرير</button><button data-tab="set"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>حسابي</button></nav>
 <main>
 <div class="tab on" id="t-calc">
 <style>
 #adv:empty{display:none}
-#adv{margin-top:16px;display:grid;gap:10px}
+#adv{margin-top:12px;display:grid;gap:10px}
 #adv .c{border-radius:14px;padding:14px 16px;border:2px solid var(--line);background:var(--soft)}
 #adv .c.red{border-color:var(--warn);background:light-dark(#fff1ef,#3a1712)}
 #adv .c.amb{border-color:var(--acc)}
@@ -58,22 +58,171 @@ body{padding-bottom:84px}
 #adv .c button{margin-top:8px;width:100%}
 </style>
 <style>
-#live{margin-top:14px;border:1.5px solid var(--line);border-radius:16px;padding:12px 12px 6px}
+#live{margin-top:6px}
 #live:empty{display:none}
-#live .top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
-#live .v{font-size:52px;font-weight:800;line-height:1}
-#live .v small{font-size:28px}
-#live .meta{text-align:start;font-size:14px;color:var(--mut)}
-#live .pred{margin-top:6px;font-weight:700}
-#live .rng{display:flex;gap:6px;margin-top:4px}#live .rng button{min-height:34px;padding:0 10px;font-size:13px}
-#live .rng button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
-#live svg{display:block;margin-top:6px;color:var(--ink)}
+.hero{border-radius:22px;padding:18px 18px 16px;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2))}
+.hero .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hero .v{font-size:72px;font-weight:800;line-height:1}
+.hero .ar{font-size:44px;font-weight:800;line-height:1}
+.hero .u{font-size:14px;opacity:.9}
+.hero .st{font-size:18px;font-weight:800;margin-top:6px}
+.hero .pr{font-size:14px;margin-top:4px;opacity:.95}
+.gcard{margin-top:12px;background:var(--card);border-radius:20px;padding:12px 10px 10px;border:1px solid var(--line)}
+.gcard .rng{display:flex;gap:6px;justify-content:center;margin-bottom:4px}.gcard .rng button{min-height:34px;padding:0 14px;font-size:13px;border-color:var(--line);color:var(--mut);border-radius:999px}
+.gcard .rng button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.gcard svg{display:block;color:var(--ink);touch-action:manipulation}
+.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.today div{background:var(--soft);border-radius:14px;padding:8px 12px}.today span{font-size:13px;color:var(--mut);display:block}.today b{font-size:22px}
+.lg{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0}
+#adv .c{background:var(--card)}
+.dxh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:10px 16px 10px 10px;color:var(--ink)}
+.dxh .dial{color:var(--ink);line-height:0}
+.dxh .st{font-size:17px;font-weight:700;margin:0}.dxh .ag{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.dxh .pr{margin:10px 0 0;font-size:14px;line-height:1.6}.dxh .pr span{font-size:12px;color:var(--mut)}
+.gh{display:flex;align-items:center;gap:6px;margin-bottom:4px}.gh .rng{display:flex;gap:4px;margin:0;flex:1}
+.gh .rng{align-items:center}.gh .rl{font-size:12px;color:var(--mut)}.gh .rng button{min-height:36px;min-width:40px;padding:0 6px;font-size:14px}
+#lback{min-height:34px;padding:0 10px;font-size:13px}
+#chPlus{min-height:40px;width:40px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--blue);color:#fff;border:0}
+#lc{touch-action:pan-y;user-select:none;-webkit-user-select:none;color:var(--ink)}
+#lc svg{display:block}
+#lpop{margin-top:6px;background:var(--soft);border-radius:16px;padding:10px 12px}
+.pph{display:flex;align-items:center;gap:8px}.pph b{font-size:16px}.pph span{color:var(--mut);font-size:13px;flex:1}.pph button{min-height:34px;width:34px;padding:0;border-color:var(--line);color:var(--mut)}
+.kv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}.kv div{background:var(--card);border-radius:10px;padding:6px 8px}.kv span{display:block;font-size:11px;color:var(--mut)}.kv b{font-size:15px;white-space:nowrap}.kv span{white-space:nowrap}
+#lpImg img,.lth{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:8px}
+.phb{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border:1px dashed var(--blue);border-radius:12px;color:var(--blue);font-size:14px;font-weight:600;margin:8px 0 0;cursor:pointer}
+.mph{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}#mealPhP{width:84px;height:84px;object-fit:cover;border-radius:12px}
+#log .hd{gap:8px;align-items:center}#log .hd .phb{margin:0}
 </style>
 <section id="live" aria-live="polite"></section>
 <style>#qa{margin-top:10px;border:2px solid var(--blue);border-radius:14px;padding:12px 14px}#qa:empty{display:none}#qa .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}#qa .acts{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px}#qaBtn{width:100%;margin-top:10px}</style>
-<button id="qaBtn">+ سجّل جرعة (تصحيح، فطار، قاعدي...)</button>
-<div id="qa"></div>
 <section id="adv" aria-live="polite"></section>
+</div>
+<div class="tab" id="t-log">
+<style>
+.lbh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:10px 0}
+.lbh b{text-align:center;font-size:18px}.lbh button{min-height:40px;padding:0 12px}
+.dsum{background:var(--card);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--mut);margin-bottom:10px}
+#log{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+#log>li{background:var(--card);border-radius:14px;border:1px solid var(--line)}
+#log details>summary{list-style:none;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;min-height:56px}
+#log details>summary::-webkit-details-marker{display:none}
+#log .bd{display:inline-block;text-align:center;border-radius:999px;padding:3px 0;font-size:13px;font-weight:800;color:#fff;width:62px}
+#log .tt{font-weight:700}#log .sb{font-size:13px;color:var(--mut)}#log .tm{font-size:13px;color:var(--mut);white-space:nowrap}
+#log .inner{padding:0 12px 12px}
+#log .hd{display:flex;justify-content:flex-end;margin-top:10px}
+#log .hd button{min-height:36px;padding:0 14px;border-color:var(--line);color:var(--warn)}
+#log .fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#log .fl label{margin:0;font-size:13px;font-weight:600}
+#log .fl input{min-height:40px}
+#log .ok{color:var(--ok)}#log .bad{color:var(--warn)}
+#log .emp{background:none;border:0;padding:20px;text-align:center;color:var(--mut)}
+</style>
+<div class="lbh"><button data-dd="-1" aria-label="اليوم اللي قبله">→ قبله</button><b id="dLbl">النهارده</b><button data-dd="1" aria-label="اليوم اللي بعده">بعده ←</button></div>
+<div class="dsum" id="dSum"></div>
+<ul id="log"></ul>
+<p id="sync" class="small"></p>
+<h2>التحاليل</h2><p class="small">أي تحليل جديد تضيفه من زرار + ثم "تحليل دم".</p><div id="labsT"></div>
+</div>
+<div class="tab" id="t-set">
+<style>
+.pcard{margin-top:10px;background:var(--band);color:#fff;border-radius:20px;padding:18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.pcard .av{width:64px;height:64px;border-radius:50%;background:#ffffff33;display:grid;place-items:center;font-size:28px;font-weight:800}
+.pcard b{font-size:22px;display:block}.pcard span{font-size:14px;opacity:.9}
+.pstat{margin-top:8px;background:var(--card);border-radius:14px;padding:10px 14px;font-size:14px}
+#t-set details{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px}
+#t-set summary{font-weight:800;min-height:48px;display:flex;align-items:center;cursor:pointer}
+.set{width:100%;border-collapse:collapse}.set td,.set th{padding:4px}.set th{text-align:start;font-size:14px}
+.set input{min-height:40px;text-align:center}
+</style>
+<div class="pcard"><div class="av" id="pAv">؟</div><div><b id="pNm">—</b><span id="pInfo"></span></div></div>
+<p class="pstat" id="pConn"></p>
+<details><summary>البيانات الأساسية</summary>
+<p class="small">بتظهر في التقرير، ومتحفظة على السيرفر بتاعكم بس.</p>
+<div class="iob"><div><label for="pf_name">الاسم</label><input id="pf_name"></div><div><label for="pf_dob">تاريخ الميلاد</label><input id="pf_dob" type="date"></div><div><label for="pf_dx">تاريخ التشخيص</label><input id="pf_dx" type="date"></div></div>
+<button id="pfSave" style="margin-top:10px">احفظ البيانات</button>
+<p class="small">الوزن والطول بيتسجلوا من زرار + ثم "وزن وطول".</p>
+</details>
+<details><summary>الشكل والألوان</summary>
+<div class="iob">
+<div><label for="skinSel">الثيم والخط</label><select id="skinSel"><option value="a">فاتح (IBM Plex)</option><option value="b">داكن (Readex Pro)</option><option value="c">ملوّن (Noto Kufi)</option></select></div>
+<div><label for="ui_ch">رسم السكر</label><select id="ui_ch"><option value="line">خط</option><option value="dots">نقط</option><option value="both">خط ونقط</option></select></div>
+<div><label for="ui_acc">اللون الأساسي</label><select id="ui_acc"><option value="blue">أزرق</option><option value="purple">بنفسجي</option><option value="teal">تركواز</option><option value="green">أخضر</option><option value="rose">وردي</option></select></div>
+</div></details>
+<details><summary>على الموبايل برا التطبيق</summary>
+<p class="small"><b>السكر في شريط الإشعارات:</b> بيظهر لوحده (الرقم والسهم) طول ما المراقبة شغالة.</p>
+<p class="small"><b>ويدجت على الشاشة الرئيسية:</b> دوس مطوّل على مكان فاضي في الشاشة الرئيسية ← الأدوات (Widgets) ← "الجرعة" ← اسحب "السكر".</p>
+<button id="fltBtn" style="margin-top:6px">زرار عايم بالسكر: <span id="fltSt"></span></button>
+<p class="small">بيفضل فوق أي تطبيق. اسحبه لأي مكان، ودوسة عليه بتفتح التطبيق. أول مرة الموبايل هيطلب إذن "الظهور فوق التطبيقات".</p>
+<label for="ui_wp">السكر على الساعة</label><select id="ui_wp"><option value="0">مقفول (الإنذارات بس)</option><option value="15">كل 15 دقيقة</option><option value="30">كل 30 دقيقة</option><option value="60">كل ساعة</option></select>
+<p class="small">الساعة مبتشغلش تطبيقات، بس بتعرض إشعارات الموبايل. الاختيار ده بيبعت إشعار صامت فيه الرقم والسهم كل فترة، والإنذارات بتوصل لوحدها. لازم في تطبيق realme Wear تفعّل الإشعارات لتطبيق "الجرعة".</p>
+</details>
+<details><summary>التنبيهات</summary><p class="small">زي إعدادات تنبيهات الحساس. التنبيه بيوصل على الموبايلين حتى والتطبيق مقفول (بيبص كل 5 دقايق).</p><div class="iob"><div><label>هبوط شديد</label><input value="55 (ثابت، مينفعش يتقفل)" disabled></div><div><label for="al_lo">تنبيه الهبوط تحت</label><select id="al_lo"><option value="60">60</option><option value="65">65</option><option value="70">70</option><option value="75">75</option><option value="80">80</option></select></div><div><label for="al_soon">هبوط متوقع (من التوقع)</label><select id="al_soon"><option value="0">مقفول</option><option value="10">قبلها بـ10 دقايق</option><option value="20">قبلها بـ20 دقيقة</option><option value="30">قبلها بـ30 دقيقة</option><option value="45">قبلها بـ45 دقيقة</option><option value="60">قبلها بساعة</option></select></div><div><label for="al_hi">تنبيه الارتفاع فوق</label><select id="al_hi"><option value="200">200</option><option value="250">250</option><option value="300">300</option></select></div><div><label for="al_hiD">الارتفاع: نبّه لو استمر</label><select id="al_hiD"><option value="0">فوراً</option><option value="20">بعد 20 دقيقة</option><option value="30">بعد 30 دقيقة</option><option value="60">بعد ساعة</option><option value="120">بعد ساعتين</option></select></div><div><label for="al_fast">طالع / نازل بسرعة</label><select id="al_fast"><option value="0">مقفول</option><option value="2">2 في الدقيقة</option><option value="3">3 في الدقيقة</option></select></div><div><label for="al_stale">الحساس مش باعت من</label><select id="al_stale"><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select></div></div><div class="iob"><div><label for="ui_snd">صوت الإنذار</label><select id="ui_snd"><option value="alarm">صوت المنبه (أعلى، حتى في الصامت)</option><option value="notif">صوت الإشعارات</option><option value="vib">اهتزاز بس</option></select></div></div><p class="small">النغمة نفسها بتتغير من إعدادات الموبايل ← التطبيقات ← الجرعة ← الإشعارات. الإعدادات دي بتتطبق على الموبايل ده بس، فاعملها على الموبايلين.</p></details>
+<details><summary>المعاملات</summary>
+<table class="set"><thead><tr><th></th><th>فطار</th><th>غدا</th><th>عشا</th></tr></thead><tbody>
+<tr><th>1 وحدة تغطي (جم)</th><td><input id="icr_b" inputmode="decimal"></td><td><input id="icr_l" inputmode="decimal"></td><td><input id="icr_d" inputmode="decimal"></td></tr>
+<tr><th>1 وحدة تنزّل</th><td><input id="isf_b" inputmode="decimal"></td><td><input id="isf_l" inputmode="decimal"></td><td><input id="isf_d" inputmode="decimal"></td></tr>
+<tr><th>الهدف</th><td><input id="tg_b" inputmode="decimal"></td><td><input id="tg_l" inputmode="decimal"></td><td><input id="tg_d" inputmode="decimal"></td></tr>
+</tbody></table>
+<div class="iob">
+<div><label for="wt">الوزن (كجم)</label><input id="wt" inputmode="decimal"></div>
+<div><label for="mx">أقصى جرعة مرة واحدة</label><input id="mx" inputmode="decimal"></div>
+<div><label for="dur">مدة الإنسولين السريع (ساعات)</label><input id="dur" inputmode="decimal"></div>
+<div><label for="age">العمر</label><input id="age" inputmode="decimal"></div>
+</div>
+<label class="chk"><input type="checkbox" id="half"> عندي قلم أو سرنجة بنص وحدة</label>
+<p class="small">المعاملات دي من الخطة. أي تغيير فيها يكون بعد الدكتورة. الإعدادات محفوظة على الموبايل ده. الجرعات بتتزامن لو الربط شغال.</p>
+<button id="reset">رجّع الإعدادات الأصلية</button>
+</details>
+<details><summary>الربط بالحساس والمزامنة</summary>
+<p class="small">مرة واحدة على كل موبايل: اكتب عنوان الدفتر وباسورده. بعدها السكر هيظهر لوحده، والجرعات هتتسجل عندكم انتو الاتنين.</p>
+<label for="nsUrl">عنوان الدفتر</label><input id="nsUrl" dir="ltr" inputmode="url" autocomplete="off">
+<label for="nsSec">باسورد الدفتر (API Secret)</label><input id="nsSec" type="password" dir="ltr" autocomplete="off" placeholder="مش بيتحفظ كنص، بيتحفظ مشفّر">
+<div class="seg" style="margin-top:10px"><button id="nsGo">اربط</button><button id="nsOff">افصل</button></div>
+<p class="small" id="nsMsg"></p>
+</details>
+<style>#learn .c{border-radius:14px;padding:12px 14px;border:2px solid var(--line)}#learn .c.amb{border-color:var(--acc)}#learn .c h3{margin:0 0 4px;font-size:17px}</style><details><summary>مراجعة المعاملات (تعلم ذاتي)</summary><section id="learn"></section></details>
+<p class="small" style="margin-top:16px">التطبيق بيساعد في الحسبة، مش بديل عن الدكتورة. لو الجرعة شكلها غريب، راجع الأرقام قبل الحقن.</p>
+</div>
+<style>
+#rdays button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.rp h3{margin:22px 0 8px;font-size:18px}
+.rhead{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kpi div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.kpi span{font-size:13px;color:var(--mut)}.kpi b{font-size:26px;line-height:1.2}.kpi small{font-size:12px;color:var(--mut)}
+.tirw{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center}@media (max-width:420px){.tirw{grid-template-columns:minmax(0,1fr)}.tirw>div{display:flex;justify-content:center}}
+.tirb{display:flex;flex-direction:column;border-radius:8px;overflow:hidden;min-height:180px;border:1px solid var(--line)}.tirb i{display:block}
+.tirt{width:100%;border-collapse:collapse}.tirt td{padding:6px 4px;border-bottom:1px solid var(--line)}.tirt span{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
+.rt{width:100%;border-collapse:collapse;font-size:14px}.rt th,.rt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start}.rt th{color:var(--mut);font-weight:600}
+.dayc{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px;break-inside:avoid}
+.dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px}.dh span{color:var(--mut)}
+.rp svg{color:var(--ink);display:block;margin-top:6px}
+@media print{.rp{font-size:12px}.kpi b{font-size:20px}}
+</style>
+<div class="tab" id="t-rep"></div>
+</main>
+<style>
+.ov{position:fixed;inset:0;z-index:40;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.ov .pn{background:var(--page);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:0 16px 24px}
+.ov .ph{position:sticky;top:0;z-index:2;background:var(--page);display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px}
+.ov .ph h2{margin:0}.ov .ph button{min-width:44px;padding:0;border-color:var(--line);color:var(--mut);font-size:20px}
+#mealP .pn{max-height:100vh;height:100%;border-radius:0}
+#fab{position:fixed;z-index:25;inset-inline-start:calc(50% - 30px);bottom:calc(78px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;border:0;font-size:34px;line-height:1;box-shadow:0 6px 18px #0004;padding:0}
+#evb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#evb button{min-height:78px;padding:6px;font-size:15px;line-height:1.3;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#evb button i{font-style:normal;display:block;min-width:46px;border-radius:999px;padding:1px 8px;color:#fff;font-size:12px;font-weight:800}
+#evb button.wide{grid-column:span 3;min-height:64px;flex-direction:row;gap:10px;font-size:17px;font-weight:800;background:var(--band);color:#fff;border:0}
+#evf:empty,#qa:empty{display:none}
+#evf,#qa{margin-top:4px;background:var(--card);border-radius:16px;padding:12px 14px}
+#evf h3,#qa h3{margin:0 0 6px}
+#evf .two,#qa .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#evf .acts,#qa .acts{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px}
+#evf .acts button:first-child,#qa .acts button:first-child{background:var(--blue);color:#fff}
+#toast{position:fixed;z-index:50;inset-inline:16px;bottom:calc(150px + env(safe-area-inset-bottom));max-width:520px;margin:auto;background:#111827;color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;text-align:center}
+#toast[hidden]{display:none}
+</style>
+<div id="mealP" class="ov" hidden role="dialog" aria-label="وجبة وجرعة"><div class="pn"><div class="ph"><h2>وجبة وجرعة</h2><button id="mealX" aria-label="اقفل">✕</button></div>
 
 <style>
 .big{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
@@ -81,9 +230,9 @@ body{padding-bottom:84px}
 .cgm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:600}.cgm:empty{display:none}.cgm .w{color:var(--warn);flex-basis:100%;font-size:14px}
 #sync{font-size:13px;margin:6px 0 0}#sync.ok{color:var(--ok)}#sync.bad{color:var(--warn)}
 </style>
-<h2>١. السكر دلوقتي</h2>
+<h2 style="margin-top:4px">1. السكر دلوقتي</h2>
 <div class="big">
-<div><label for="bg">السكر (صباع أو حساس)</label><input id="bg" inputmode="decimal" placeholder="مثلاً ٢١٠"></div>
+<div><label for="bg">السكر (صباع أو حساس)</label><input id="bg" inputmode="decimal" placeholder="مثلاً 210"></div>
 <div id="cgm" class="cgm"></div>
 <div><label>اسم الوجبة (للتسجيل بس)</label><div class="seg" id="meal">
 <button data-v="b">فطار</button><button data-v="l">غدا</button><button data-v="d">عشا</button><button data-v="s">سناك</button></div></div>
@@ -102,11 +251,12 @@ body{padding-bottom:84px}
 .dir{margin-top:14px}.dir label{font-weight:600;font-size:14px;color:var(--mut)}
 .tot{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:10px;font-weight:800;font-size:20px}
 </style>
-<h2>٢. الأكل</h2>
+<h2>2. الأكل</h2>
+<div class="mph"><label class="phb">صوّر الأكل (اختياري)<input type="file" accept="image/*" id="mealPh" hidden></label><img id="mealPhP" alt="" hidden></div>
 <div id="rows"></div>
 <button id="add">+ ضيف أكلة</button>
 <div class="dir"><label for="direct">كارب إضافي بالجرامات (من الكيس مثلاً)</label><input id="direct" inputmode="decimal" placeholder="اختياري"></div>
-<div class="tot"><span>إجمالي الكارب</span><span id="carbTot">٠ جم</span></div>
+<div class="tot"><span>إجمالي الكارب</span><span id="carbTot">0 جم</span></div>
 <p id="fatTot" style="font-weight:600;margin:8px 0 0"></p>
 <p class="small">اكتب الوجبة كلها، حتى البيض والجبنة واللحمة: الدهون بتتحسب منها وبتحدد تقسيم الجرعة. أرقام الكارب تقريبية، والميزان ورقم الكيس أدق.</p>
 
@@ -115,7 +265,7 @@ body{padding-bottom:84px}
 .chk{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600}
 .chk input{width:24px;min-height:24px}
 </style>
-<h2>٣. الإنسولين اللي لسه شغال</h2>
+<h2>3. الإنسولين اللي لسه شغال</h2>
 <p id="iobLog" class="small"></p>
 <input id="xu" type="hidden"><input id="xm" type="hidden"><input type="checkbox" id="hypo" hidden>
 <p class="small" id="hypoNote"></p>
@@ -133,111 +283,93 @@ body{padding-bottom:84px}
 .gv{margin-top:14px}.gv input{font-size:24px;font-weight:800;text-align:center;background:#fff;color:#111}
 </style>
 <section id="res" aria-live="polite"><h3>اكتب السكر علشان تطلع الجرعة</h3></section>
-</div>
-<div class="tab" id="t-log">
-
-<style>
-#log{list-style:none;padding:0;margin:0}
-#log li{padding:12px 0;border-bottom:1px solid var(--line)}
-#log .hd{display:flex;justify-content:space-between;gap:8px;font-weight:600}
-#log .hd button{min-height:36px;padding:0 10px;border-color:var(--line);color:var(--mut)}
-#log .fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
-#log .fl label{margin:0;font-size:13px;font-weight:600}
-#log .fl input{min-height:40px}
-#log .ok{color:var(--ok)}#log .bad{color:var(--warn)}
-#copy{margin-top:10px;width:100%}
-</style>
-<h2>سجل الوجبات</h2>
-<p class="small">السكر بعد ساعتين مهم جداً: منه بنعرف المعاملات مظبوطة ولا لأ. لو الحساس مربوط بيتكتب لوحده، ولو لأ اكتبيه بإيدك.</p>
-<ul id="log"></ul>
-<p id="sync" class="small"></p>
-
-<style>
-#evb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#evb button{min-height:56px;padding:4px;font-size:14px;line-height:1.3}
-#evf{margin-top:12px;border:2px solid var(--blue);border-radius:14px;padding:12px 14px}
-#evf:empty{display:none}
-#evf h3{margin:0 0 6px}
-#evf .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-#evf .acts{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px}
-#evl{list-style:none;padding:0;margin:12px 0 0}
-#evl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-#evl li button{min-height:34px;padding:0 10px;border-color:var(--line);color:var(--mut)}
-</style>
-<h2>السجل الصحي</h2>
-<p class="small">كل حاجة غير الوجبات بتتسجل هنا، وبتتزامن وبتدخل في تقرير الدكتورة.</p>
+</div></div>
+<div id="sheet" class="ov" hidden role="dialog" aria-label="تسجيل"><div class="pn"><div class="ph"><h2 id="shT">سجّل</h2><button id="shX" aria-label="اقفل">✕</button></div>
 <div id="evb">
-<button data-ev="tres">تريسيبا</button><button data-ev="finger">صباع</button><button data-ev="hypo">علاج هبوط</button>
-<button data-ev="sleep">نامت</button><button data-ev="wake">صحيت</button><button data-ev="ex">رياضة / مجهود</button>
-<button data-ev="urine">تحليل بول (شريط)</button><button data-ev="med">دوا</button><button data-ev="sick">تعبانة / مرض</button>
-<button data-ev="lab">تحليل دم</button><button data-ev="body">وزن وطول</button><button data-ev="note">ملاحظة</button>
+<button class="wide" data-sh="meal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 0-4 2.5-4 6s1.5 4 4 4"/></svg>وجبة وجرعة<small>الحاسبة</small></button>
+<button data-sh="ins"><i style="--bc:#5b3fd6"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2l4 4M16 4l4 4M18 6l-9.5 9.5-4 1 1-4L15 3M8 10l2 2M11 7l2 2M5 19l-3 3"/></svg></i>أنسولين</button><button data-ev="finger"><i style="--bc:#7c3aed"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></i>قياس صباع</button><button data-ev="hypo"><i style="--bc:#b42318"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/></svg></i>علاج هبوط</button>
+<button data-ev="ex"><i style="--bc:#0b7a4b"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="4.5" r="2"/><path d="M7 21l3-6 3 2v4M5 12l3-3h4l3 4h4M10 9l-2 6"/></svg></i>رياضة ونشاط</button><button data-ev="med"><i style="--bc:#0e7490"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></svg></i>دوا</button><button data-ev="sleep"><i style="--bc:#334155"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i>نوم وصحيان</button>
+<button data-ev="urine"><i style="--bc:#a16207"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 14h9"/></svg></i>شريط بول</button><button data-ev="lab"><i style="--bc:#be185d"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3l6 6M17 5L7 15a3 3 0 0 0 4 4L21 9M9 13h6"/></svg></i>تحليل دم</button><button data-ev="body"><i style="--bc:#475569"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 11a4 4 0 0 1 8 0M12 11l1.5-2"/></svg></i>وزن وطول</button>
+<button data-ev="sick"><i style="--bc:#c2410c"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0z"/></svg></i>تعبانة / مرض</button><button data-ev="note"><i style="--bc:#64748b"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></i>ملاحظة</button>
 </div>
+<div id="qa"></div>
 <div id="evf"></div>
-<ul id="evl"></ul>
-<h2>التحاليل</h2><p class="small">القديمة متسجلة، وأي تحليل جديد ضيفه من زرار "تحليل دم".</p><div id="labsT"></div>
+</div></div>
+<button id="fab" hidden aria-label="سجّل حاجة جديدة"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<div id="toast" hidden role="status"></div>
 
-</div>
-<div class="tab" id="t-set">
-<section id="learn"></section>
-<style>
-details{margin-top:24px;border:1.5px solid var(--line);border-radius:12px;padding:6px 14px}
-summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}
-.set{width:100%;border-collapse:collapse}.set td,.set th{padding:4px}.set th{text-align:start;font-size:14px}
-.set input{min-height:40px;text-align:center}
-</style>
-<h2>البيانات الأساسية</h2><p class="small">بتظهر في التقرير، ومتحفظة في الدفتر بتاعك بس.</p>
-<div class="iob"><div><label for="pf_name">الاسم</label><input id="pf_name"></div><div><label for="pf_dob">تاريخ الميلاد</label><input id="pf_dob" type="date"></div><div><label for="pf_dx">تاريخ التشخيص</label><input id="pf_dx" type="date"></div></div>
-<button id="pfSave" style="margin-top:10px">احفظ البيانات</button>
-<details open>
-<summary>المعاملات</summary>
-<table class="set"><thead><tr><th></th><th>فطار</th><th>غدا</th><th>عشا</th></tr></thead><tbody>
-<tr><th>١ وحدة تغطي (جم)</th><td><input id="icr_b" inputmode="decimal"></td><td><input id="icr_l" inputmode="decimal"></td><td><input id="icr_d" inputmode="decimal"></td></tr>
-<tr><th>١ وحدة تنزّل</th><td><input id="isf_b" inputmode="decimal"></td><td><input id="isf_l" inputmode="decimal"></td><td><input id="isf_d" inputmode="decimal"></td></tr>
-<tr><th>الهدف</th><td><input id="tg_b" inputmode="decimal"></td><td><input id="tg_l" inputmode="decimal"></td><td><input id="tg_d" inputmode="decimal"></td></tr>
-</tbody></table>
-<div class="iob">
-<div><label for="wt">الوزن (كجم)</label><input id="wt" inputmode="decimal"></div>
-<div><label for="mx">أقصى جرعة مرة واحدة</label><input id="mx" inputmode="decimal"></div>
-<div><label for="dur">مدة الإنسولين السريع (ساعات)</label><input id="dur" inputmode="decimal"></div>
-<div><label for="age">العمر</label><input id="age" inputmode="decimal"></div>
-</div>
-<label class="chk"><input type="checkbox" id="half"> عندي قلم أو سرنجة بنص وحدة</label>
-<p class="small">المعاملات دي من الخطة. أي تغيير فيها يكون بعد الدكتورة. الإعدادات محفوظة على الموبايل ده. الجرعات بتتزامن لو الربط شغال.</p>
-<button id="reset">رجّع الإعدادات الأصلية</button>
-<h3 style="margin:20px 0 4px">الربط بالحساس والمزامنة</h3>
-<p class="small">مرة واحدة على كل موبايل: اكتب عنوان الدفتر وباسورده. بعدها السكر هيظهر لوحده، والجرعات هتتسجل عندكم انتو الاتنين.</p>
-<label for="nsUrl">عنوان الدفتر</label><input id="nsUrl" dir="ltr" inputmode="url" autocomplete="off">
-<label for="nsSec">باسورد الدفتر (API Secret)</label><input id="nsSec" type="password" dir="ltr" autocomplete="off" placeholder="مش بيتحفظ كنص، بيتحفظ مشفّر">
-<div class="seg" style="margin-top:10px"><button id="nsGo">اربط</button><button id="nsOff">افصل</button></div>
-<p class="small" id="nsMsg"></p>
-</details>
-<p class="small">الحاسبة بتساعد في الحسبة، مش بديل عن الدكتورة. لو الجرعة شكلها غريب، راجع الأرقام قبل الحقن.</p>
-</div>
-<style>
-#rdays button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
-.rp h3{margin:22px 0 8px;font-size:18px}
-.rhead{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.kpi div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
-.kpi span{font-size:13px;color:var(--mut)}.kpi b{font-size:26px;line-height:1.2}.kpi small{font-size:12px;color:var(--mut)}
-.tirw{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:stretch}
-.tirb{display:flex;flex-direction:column;border-radius:8px;overflow:hidden;min-height:180px;border:1px solid var(--line)}.tirb i{display:block}
-.tirt{width:100%;border-collapse:collapse}.tirt td{padding:6px 4px;border-bottom:1px solid var(--line)}.tirt span{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
-.rt{width:100%;border-collapse:collapse;font-size:14px}.rt th,.rt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start}.rt th{color:var(--mut);font-weight:600}
-.dayc{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px;break-inside:avoid}
-.dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px}.dh span{color:var(--mut)}
-.rp svg{color:var(--ink);display:block;margin-top:6px}
-@media print{.rp{font-size:12px}.kpi b{font-size:20px}}
-</style>
-<div class="tab" id="t-rep"></div>
-</main>
 
+<style id="skin">@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}@font-face{font-family:Readex;font-weight:400;font-display:swap;src:url(fonts/readex-pro-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}@font-face{font-family:Readex;font-weight:400;font-display:swap;src:url(fonts/readex-pro-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}@font-face{font-family:Readex;font-weight:600;font-display:swap;src:url(fonts/readex-pro-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}@font-face{font-family:Readex;font-weight:600;font-display:swap;src:url(fonts/readex-pro-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}@font-face{font-family:Readex;font-weight:700;font-display:swap;src:url(fonts/readex-pro-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}@font-face{font-family:Readex;font-weight:700;font-display:swap;src:url(fonts/readex-pro-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}@font-face{font-family:Kufi;font-weight:400;font-display:swap;src:url(fonts/noto-kufi-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}@font-face{font-family:Kufi;font-weight:400;font-display:swap;src:url(fonts/noto-kufi-arabic-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}@font-face{font-family:Kufi;font-weight:600;font-display:swap;src:url(fonts/noto-kufi-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}@font-face{font-family:Kufi;font-weight:600;font-display:swap;src:url(fonts/noto-kufi-arabic-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}@font-face{font-family:Kufi;font-weight:700;font-display:swap;src:url(fonts/noto-kufi-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}@font-face{font-family:Kufi;font-weight:700;font-display:swap;src:url(fonts/noto-kufi-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+:root{--fnt:Plex}
+html[data-skin=b]{--fnt:Readex}html[data-skin=c]{--fnt:Kufi}
+body{font-family:var(--fnt),Tahoma,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+:root{--lo:#d64545;--in:#1f9d6b;--hi:#e0962b;--vhi:#d9622b;--blue:light-dark(#2f4fd8,#8fa6ff);--band:light-dark(#2f4fd8,#24336e);--line:light-dark(#e6e8ee,#262d40);--soft:light-dark(#f2f4f8,#1b2133);--page:light-dark(#f6f7fa,#0c0f17);--card:light-dark(#ffffff,#141925);--mut:light-dark(#6b7280,#98a2b6)}
+h2{font-weight:700;font-size:18px;letter-spacing:0}
+button{font-weight:600;border-width:1px;border-radius:12px}
+input,select{border-width:1px;border-radius:12px;border-color:var(--line);background:var(--card)}
+label{font-weight:600;font-size:14px;color:var(--mut)}
+header{padding:18px 20px 6px}header h1{font-size:20px;font-weight:700}
+/* nav */
+#nav{background:var(--card);border-top:1px solid var(--line)}
+#nav button{font-size:12px;font-weight:600;gap:4px;min-height:58px}
+#nav button[aria-current=page]{background:transparent;color:var(--blue)}
+#nav button[aria-current=page] svg{stroke-width:2.2}
+#fab{width:56px;height:56px;display:grid;place-items:center;box-shadow:0 8px 20px light-dark(#2f4fd855,#0008)}
+#fab svg{width:28px;height:28px;stroke-width:2.4}#fab[hidden]{display:none}
+/* hero */
+.hero{border-radius:24px;padding:20px 20px 18px;box-shadow:0 1px 2px #0001}
+.hero .v{font-size:76px;font-weight:600;letter-spacing:-1px}
+.hero .ar{font-size:36px;font-weight:400}
+.hero .u{font-size:13px}
+.hero .st{font-size:16px;font-weight:600;margin:10px 0 0}
+.hero .pr{font-size:13px;line-height:1.7;margin:6px 0 0}
+.gcard{border-radius:20px;border:1px solid var(--line);box-shadow:none}
+.gcard .rng button{font-weight:600;border-radius:10px}
+.today div{border-radius:14px}.today b{font-size:22px;font-weight:600}
+#adv .c{border-radius:18px;border-width:1px}
+#adv .c h3{font-size:16px;font-weight:700}#adv .c .big{font-weight:700}
+/* sheet */
+.ov{background:#0007;backdrop-filter:blur(2px)}
+.ov .pn{border-radius:24px 24px 0 0}
+#evb{gap:8px}
+#evb button{min-height:88px;border-radius:16px;font-size:13px;font-weight:600;gap:8px;color:var(--ink)}
+#evb button i{width:40px;height:40px;min-width:0;padding:0;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--bc) 13%,transparent);color:var(--bc)}
+#evb button.wide{min-height:64px;flex-direction:row;justify-content:flex-start;padding:0 18px;gap:12px;font-size:16px;font-weight:700;background:var(--blue)}
+#evb button.wide small{margin-inline-start:auto;font-size:12px;opacity:.8;font-weight:600}
+/* log */
+#log>li{border-radius:16px}
+#log .bd{width:auto;min-width:56px;padding:3px 10px;font-size:12px;font-weight:700;color:var(--bc);background:color-mix(in srgb,var(--bc) 13%,transparent)}
+#log .tt{font-weight:600}
+.pcard{border-radius:24px}.pcard b{font-weight:700}
+#t-set details{border-radius:16px}
+#res{border-radius:20px}#res .n{font-weight:600}
+
+/* A: هادي فاتح — الرقم ملوّن على كارت أبيض */
+html[data-skin=a] .gcard .rng button[aria-pressed=true],html[data-skin=c] .gcard .rng button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+html[data-skin=a] .hero{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+html[data-skin=a] .hero .v{color:var(--hc)}
+html[data-skin=a] .hero .ar{color:var(--hc)}
+html[data-skin=a] .hero .u,html[data-skin=a] .hero .pr{color:var(--mut);opacity:1}
+html[data-skin=a] .hero .st{display:inline-block;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--hc) 12%,transparent);color:var(--hc)}
+html[data-skin=a] .pcard{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+html[data-skin=a] .pcard .av{background:var(--soft);color:var(--blue)}
+html[data-skin=a] .pcard span{color:var(--mut)}
+/* B: داكن */
+html[data-skin=b]{color-scheme:dark;--blue:#5b7cff;--band:#3b55c9}
+html[data-skin=b] #evb button i[style*='#334155']{--bc:#94a3b8!important}html[data-skin=b] #evb button i[style*='#475569'],html[data-skin=b] #evb button i[style*='#64748b']{--bc:#a5b0c2!important}
+html[data-skin=b] .hero{background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--hc) 40%,#141925) 0%,#141925 70%);border:1px solid #262d40}
+html[data-skin=b] .hero .v{color:#fff}
+html[data-skin=b] .hero .st{color:var(--hc)}
+/* C: لون هادي */
+html[data-skin=c] .hero{background:color-mix(in srgb,var(--hc) 88%,#000)}
+html[data-skin=c] .hero .v{font-weight:700}
+</style>
 <script>
 {
 const $=i=>document.getElementById(i);
 const AR='٠١٢٣٤٥٦٧٨٩';
 const num=s=>{s=String(s??'').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace('٫','.').replace(',','.');const n=parseFloat(s);return isNaN(n)?null:n};
-const f=n=>(+n).toLocaleString('ar-EG',{maximumFractionDigits:1});
+const f=n=>(+n).toLocaleString('ar-EG-u-nu-latn',{maximumFractionDigits:1});
 // [الاسم، كارب/100جم، كارب/قطعة، دهون/100جم أو /قطعة، بطيء (محمّر/عجين/سجق)]
 const FOODS=[
 ['توست (شريحة)',0,16,1,0],['عيش بلدي / حبة كاملة',50,0,2,0],['فينو (قطعة)',0,30,3,0],['رز مطبوخ',28,0,1,0],['مكرونة مطبوخة',28,0,1,0],['كشري',28,0,5,0],
@@ -248,8 +380,13 @@ const FOODS=[
 ['فراخ مشوية',0,0,8,0],['تونة مصفّاة',0,0,6,0],['سجق',3,0,28,1],['سمك مشوي',0,0,4,0],['خيار (حبة)',0,3,0,0],['خس / سلطة',3,0,0,0],['طماطم (حبة)',0,4,0,0],['جزر (حبة)',0,6,0,0],['فلفل رومي (حبة)',0,5,0,0],['شوربة (كوباية)',0,6,3,0],['زبدة / سمنة (معلقة)',0,0,5,0]];
 const GROUPS=[["مخبوزات وعيش", ["توست", "عيش بلدي", "فينو"]], ["رز ومكرونات", ["رز مطبوخ", "مكرونة", "كشري"]], ["بطاطس وبقوليات", ["بطاطس مسلوقة", "بطاطس محمرة", "عدس", "فول", "طعمية"]], ["لحوم وفراخ وسمك وبيض", ["لحمة", "كفتة", "فراخ مشوية", "فراخ استربس", "بانيه", "سجق", "تونة", "سمك", "بيض"]], ["ألبان وجبن", ["لبن", "زبادي", "جبنة بيضا", "جبنة مثلثات", "جبنة رومي", "زبدة"]], ["خضروات وشوربة", ["خيار", "طماطم", "جزر", "فلفل", "خس", "شوربة"]], ["فواكه وعصير", ["موز", "تفاح", "برتقال", "يوسفي", "جوافة", "مانجا", "فراولة", "عنب", "بطيخ", "تمر", "عصير"]], ["حلويات وسناكس", ["معمول", "كنافة", "بسبوسة", "شيكولاتة عادية", "شيكولاتة ستيفيا", "شيبسي", "سكر"]]];
 const GIDX=(()=>{const used=new Set();const out=GROUPS.map(([g,ks])=>[g,ks.flatMap(k=>FOODS.map((x,j)=>[x,j]).filter(([x,j])=>!used.has(j)&&x[0].startsWith(k)).map(([x,j])=>(used.add(j),j)))]);const rest=FOODS.map((x,j)=>j).filter(j=>!used.has(j));if(rest.length)out.push(['تاني',rest]);return out})();
-const DEF={icr_b:12,icr_l:20,icr_d:12,isf_b:120,isf_l:250,isf_d:150,tg_b:150,tg_l:150,tg_d:180,wt:20,mx:8,dur:4,age:8,half:false};
+const DEF={icr_b:12,icr_l:20,icr_d:12,isf_b:120,isf_l:250,isf_d:150,tg_b:150,tg_l:150,tg_d:180,wt:20,mx:8,dur:4,age:8,half:false,al_lo:70,al_soon:30,al_hi:250,al_hiD:20,al_fast:2,al_stale:20};
 const SK=Object.keys(DEF);
+let UI=Object.assign({ch:'line',acc:'blue',snd:'alarm',flt:0,wp:'0'},(()=>{try{return JSON.parse(localStorage.getItem('fz_ui'))||{}}catch(e){return{}}})());
+const ACC={blue:['#2f4fd8','#8fa6ff'],purple:['#6d3fd6','#b09aff'],teal:['#0f766e','#5fd4c4'],green:['#15803d','#6bd68f'],rose:['#be185d','#f58fbf']};
+function applyUI(){const a=ACC[UI.acc]||ACC.blue,r=document.documentElement.style;r.setProperty('--blue',`light-dark(${a[0]},${a[1]})`);r.setProperty('--band',`light-dark(${a[0]},${a[0]})`)}
+try{applyUI()}catch(e){}
+try{document.documentElement.dataset.skin=localStorage.getItem('fz_skin')||'a'}catch(e){}
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let S=Object.assign({},DEF,load('fz_settings',{}));
@@ -280,7 +417,7 @@ async function sync(){if(!NS.h||busy)return;busy=true;try{
  for(const l of LOG.filter(x=>x.pend&&!x.id)){await pushOne(l);if(l.u2>0)await setPart2(l)}
  for(const l of LOG.filter(x=>x.dirty&&x.id)){delete l.dirty;await putOne(l)}
  const since=new Date(Date.now()-4*864e5).toISOString();
- const tr=await api('/api/v1/treatments.json?count=200&find[created_at][$gte]='+encodeURIComponent(since));
+ const tr=(await api('/api/v1/treatments.json?count=200&find[eventType][$ne]=FzPhoto&find[created_at][$gte]='+encodeURIComponent(since))||[]).filter(d=>d.eventType!=='FzPhoto');phPush();
  const srv=(tr||[]).filter(d=>+d.insulin>0&&!(d.fz&&d.fz.part2)).map(fromTr);
  for(const e of EV.filter(x=>x.pend&&!x.id))await evPush(e);
  const yr=new Date(Date.now()-400*864e5).toISOString();const nt=await api('/api/v1/treatments.json?count=1000&find[enteredBy]=fairouz-calc&find[eventType]=Note&find[created_at][$gte]='+encodeURIComponent(yr));
@@ -289,7 +426,7 @@ async function sync(){if(!NS.h||busy)return;busy=true;try{
  LOG=srv.concat(local).sort((a,b)=>a.t-b.t).slice(-80);save('fz_log',LOG);
  for(const l of LOG.filter(x=>x.id&&x.bg2==null&&x.c>0&&Date.now()-x.t>=125*6e4&&Date.now()-x.t<12*36e5).slice(-3)){const a=l.t+115*6e4,b=l.t+125*6e4;
   const r=await api('/api/v1/entries/sgv.json?count=3&find[date][$gte]='+a+'&find[date][$lte]='+b);if(r&&r.length){r.sort((x,y)=>Math.abs(x.date-l.t-72e5)-Math.abs(y.date-l.t-72e5));l.bg2=r[0].sgv;l.bg2a=1;await putOne(l)}}
- const e=await api('/api/v1/entries/sgv.json?count=300&find[date][$gte]='+(Date.now()-12*36e5));if(e&&e[0]){CGM={v:e[0].sgv,t:e[0].date,d:e[0].direction};RECENT=e.filter(x=>x.sgv>0).map(x=>({t:x.date,v:x.sgv})).sort((a,b)=>a.t-b.t)}
+ const e=await api('/api/v1/entries/sgv.json?count=330&find[date][$gte]='+(Date.now()-24*36e5));if(e&&e[0]){CGM={v:e[0].sgv,t:e[0].date,d:e[0].direction};RECENT=e.filter(x=>x.sgv>0).map(x=>({t:x.date,v:x.sgv})).sort((a,b)=>a.t-b.t)}
  SYNC={ok:true,at:Date.now(),err:''}}
  catch(err){SYNC={ok:false,at:SYNC.at,err:String(err.message||err)}}
  finally{busy=false;save('fz_log',LOG);drawEv();drawLive();drawCGM();drawSync();if(!document.activeElement||!document.activeElement.closest('#log'))drawLog();autoBG();calc()}}
@@ -299,40 +436,44 @@ function autoBG(){if(!CGM||(st.flash&&Date.now()<st.flashT))return;const age=(Da
 
 const LN=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins?.LocalNotifications:null;
 async function lnInit(){if(!LN)return;try{await LN.requestPermissions();await LN.createChannel({id:'fz',name:'تنبيهات السكر',importance:5,visibility:1,vibration:true});
- const tk=load('fz_tresN','');if(tk!=='v1'){await LN.schedule({notifications:[{id:900001,title:'ميعاد التريسيبا',body:'جرعة الليل (٣ وحدات).',channelId:'fz',schedule:{on:{hour:0,minute:25},allowWhileIdle:true}}]});save('fz_tresN','v1')}}catch(e){}}
+ const tk=load('fz_tresN','');if(tk!=='v1'){await LN.schedule({notifications:[{id:900001,title:'ميعاد التريسيبا',body:'جرعة الليل (3 وحدات).',channelId:'fz',schedule:{on:{hour:0,minute:25},allowWhileIdle:true}}]});save('fz_tresN','v1')}}catch(e){}}
 async function lnMeal(l){if(!LN)return;try{const base=Math.floor(l.t/1000)%100000*10,nm=MN[l.m]||'الوجبة',n=[];
  if(l.pl>0){n.push({id:base+1,title:'الجزء التاني من '+nm,body:'عدّى ساعتين: افتح الحاسبة وهتقولك تديها كام حسب الحساس.',at:l.t+2*36e5});
-  if(l.pl>2)n.push({id:base+2,title:'باقي '+nm,body:'عدّى ٣ ساعات: افتح الحاسبة وشوف محتاجة الجزء الأخير ولا لأ.',at:l.t+3*36e5})}
+  if(l.pl>2)n.push({id:base+2,title:'باقي '+nm,body:'عدّى 3 ساعات: افتح الحاسبة وشوف محتاجة الجزء الأخير ولا لأ.',at:l.t+3*36e5})}
  else if(l.c>0)n.push({id:base+1,title:'قيسي السكر بعد '+nm,body:'عدّى ساعتين: اكتبي السكر في سجل الوجبات.',at:l.t+2*36e5});
  if(n.length)await LN.schedule({notifications:n.map(x=>({id:x.id,title:x.title,body:x.body,channelId:'fz',schedule:{at:new Date(x.at),allowWhileIdle:true}}))})}catch(e){}}
 
 async function bgConfig(){const W=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins?.FzWatch:null;if(!W||!NS.h)return;
- try{if(LN)await LN.requestPermissions();await W.start({url:NS.url.replace(/\/+$/,''),h:NS.h,wt:S.wt})}catch(e){}}
+ try{if(LN)await LN.requestPermissions();await W.start({url:NS.url.replace(/\/+$/,''),h:NS.h,wt:S.wt,lo:S.al_lo,hi:S.al_hi,hiD:S.al_hiD,stale:S.al_stale,fast:S.al_fast,snd:UI.snd,wpush:+UI.wp||0});if(UI.flt&&W.floatOn)W.floatOn({on:true}).catch(()=>{})}catch(e){}}
 let lastAlert='';
 async function lnAt(t,title,body){if(!LN)return;try{await LN.schedule({notifications:[{id:600000+Math.floor(t/1000)%99999,title,body,channelId:'fz',schedule:{at:new Date(t),allowWhileIdle:true}}]})}catch(e){}}
-async function lnNow(key,title,body){if(!LN||key===lastAlert)return;lastAlert=key;try{await LN.schedule({notifications:[{id:800000+Math.floor(Math.random()*9999),title,body,channelId:'fz',schedule:{at:new Date(Date.now()+1000)}}]})}catch(e){}}
+const SENT=new Set();
+async function lnNow(key,title,body){if(!LN||SENT.has(key))return;if(window.Capacitor?.Plugins?.FzWatch&&!key.startsWith('pm'))return;SENT.add(key);try{await LN.schedule({notifications:[{id:800000+Math.floor(Math.random()*9999),title,body,channelId:'fz',schedule:{at:new Date(Date.now()+1000)}}]})}catch(e){}}
 
 let EV=load('fz_ev',[]);
-const EVN={tres:'تريسيبا',finger:'صباع',hypo:'علاج هبوط',sleep:'نامت',wake:'صحيت',ex:'رياضة',urine:'بول',med:'دوا',sick:'تعبانة',lab:'تحليل',body:'وزن/طول',note:'ملاحظة'};
-const UK=['neg','+','++','+++'],UKL=['سلبي','+ خفيف','++ متوسط','+++ عالي'],UG=['neg','norm','50','150','500','1000'],UGL=['سلبي','طبيعي','٥٠','١٥٠','٥٠٠','١٠٠٠ أو أكتر'];
+const EVN={tres:'تريسيبا',finger:'صباع',hypo:'علاج هبوط',sleep:'نوم وصحيان',wake:'صحيت',ex:'رياضة',urine:'بول',med:'دوا',sick:'تعبانة',lab:'تحليل',body:'وزن/طول',note:'ملاحظة'};
+const UK=['neg','+','++','+++'],UKL=['سلبي','+ خفيف','++ متوسط','+++ عالي'],UG=['neg','norm','50','150','500','1000'],UGL=['سلبي','طبيعي','50','150','500','1000 أو أكتر'];
 const pad=n=>String(n).padStart(2,'0');
+const SCN={r:'عشوائي',pre:'قبل الأكل',p2:'بعد الأكل بساعتين',bed:'قبل النوم',fast:'صايمة'};
 const dtl=t=>{const d=new Date(t);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const sel=(id,vals,labs,v)=>`<select id="${id}">${vals.map((x,i)=>`<option value="${x}"${x===v?' selected':''}>${labs[i]}</option>`).join('')}</select>`;
-function evForm(k){const t=`<label for="e_t">الوقت</label><input id="e_t" type="datetime-local" value="${dtl(Date.now())}">`;let b='';
+function evForm(k){$('evb').hidden=true;$('qa').innerHTML='';$('shT').textContent=EVN[k];const t=k==='sleep'?'':`<label for="e_t">الوقت</label><input id="e_t" type="datetime-local" value="${dtl(PRESET||Date.now())}">`;let b='';
  if(k==='tres')b=`<label for="e_u">الوحدات</label><input id="e_u" inputmode="decimal" value="3">`;
- if(k==='finger')b=`<label for="e_bg">السكر بالصباع</label><input id="e_bg" inputmode="decimal">${CGM&&(Date.now()-CGM.t)<15*6e4?`<p class="small">الحساس دلوقتي ${f(CGM.v)}: هيتسجل جنبه للمقارنة.</p>`:''}`;
+ if(k==='finger')b=`<label for="e_bg">السكر بالصباع</label><input id="e_bg" inputmode="decimal">${CGM&&(Date.now()-CGM.t)<15*6e4?`<p class="small">الحساس دلوقتي ${f(CGM.v)}: هيتسجل جنبه للمقارنة.</p>`:''}<label for="e_sc">الوقت بالنسبة للأكل</label>${sel('e_sc',Object.keys(SCN),Object.values(SCN),'r')}`;
+ if(k==='sleep')b=`<div class="two"><div><label for="e_t">نامت الساعة</label><input id="e_t" type="datetime-local" value="${dtl(PRESET||Date.now())}"></div><div><label for="e_t2">صحيت الساعة</label><input id="e_t2" type="datetime-local"></div></div><p class="small">سجّل الاتنين مع بعض الصبح، أو النوم دلوقتي والصحيان بعدين. لو بتسجّل الصحيان بس، امسح وقت النوم.</p>`;
  if(k==='hypo')b=`<div class="two"><div><label for="e_bg">السكر قبل العلاج</label><input id="e_bg" inputmode="decimal"></div><div><label for="e_g">كام جرام سكر</label><input id="e_g" inputmode="decimal" value="${Math.round(.3*S.wt)}"></div></div><label for="e_w">اتعالجت بإيه</label><input id="e_w" placeholder="سكر في ميه، عصير...">`;
  if(k==='ex')b=`<div class="two"><div><label for="e_w">النوع</label><input id="e_w" placeholder="جري، لعب، سباحة..."></div><div><label for="e_d">المدة (دقايق)</label><input id="e_d" inputmode="decimal"></div></div><label for="e_l">المجهود</label>${sel('e_l',['1','2','3'],['خفيف','متوسط','عالي'],'2')}`;
  if(k==='urine')b=uriForm();
- if(k==='med')b=`<div class="two"><div><label for="e_w">اسم الدوا</label><input id="e_w" list="medl"><datalist id="medl">${[...new Set(EV.filter(e=>e.k==='med').map(e=>e.w))].map(x=>`<option>${esc(x)}</option>`).join('')}</datalist></div><div><label for="e_d">الجرعة</label><input id="e_d" placeholder="٥ مل، قرص..."></div></div>`;
+ if(k==='med')b=`<div class="two"><div><label for="e_w">اسم الدوا</label><input id="e_w" list="medl"><datalist id="medl">${[...new Set(EV.filter(e=>e.k==='med').map(e=>e.w))].map(x=>`<option>${esc(x)}</option>`).join('')}</datalist></div><div><label for="e_d">الجرعة</label><input id="e_d" placeholder="5 مل، قرص..."></div></div>`;
  if(k==='lab')b=labForm();
- if(k==='body')b=`<div class="two"><div><label for="e_wt">الوزن (كجم)</label><input id="e_wt" inputmode="decimal" value="${S.wt}"></div><div><label for="e_ht">الطول (سم)</label><input id="e_ht" inputmode="decimal" value="${load('fz_ht',122)}"></div></div><p class="small">الوزن الجديد بيعدّل جرعة علاج الهبوط لوحده.</p>`;
+ if(k==='body')b=`<div class="two"><div><label for="e_wt">الوزن (كجم)</label><input id="e_wt" inputmode="decimal" value="${S.wt}"></div><div><label for="e_ht">الطول (سم)</label><input id="e_ht" inputmode="decimal" value="${load('fz_ht','')}"></div></div><p class="small">الوزن الجديد بيعدّل جرعة علاج الهبوط لوحده.</p>`;
  if(k==='sick'||k==='note')b=`<label for="e_w">${k==='sick'?'إيه اللي عندها':'الملاحظة'}</label><input id="e_w" placeholder="${k==='sick'?'سخونية، ترجيع، برد...':''}">`;
- $('evf').innerHTML=`<h3>${EVN[k]}</h3>${b}${t}<div class="acts"><button id="evSave" data-k="${k}">سجّل ✓</button><button id="evX">إلغاء</button></div>`;
+ $('evf').innerHTML=`${b}${t}<div class="acts"><button id="evSave" data-k="${k}">سجّل ✓</button><button id="evX">إلغاء</button></div>`;
  uriLive();labLive();$('evf').scrollIntoView({block:'nearest'})}
-function evRead(k){const v=i=>$(i)?$(i).value.trim():'',n=i=>num(v(i));const t=Date.parse(v('e_t'))||Date.now(),e={t,k};
+function evRead(k){const v=i=>$(i)?$(i).value.trim():'',n=i=>num(v(i));
+ if(k==='sleep'){const s=Date.parse(v('e_t')),w=Date.parse(v('e_t2'));if(!s&&!w)return null;if(!s)return{t:w,k:'wake'};const e2={t:s,k:'sleep'};if(w&&w>s)e2.wk=w;return e2}const t=Date.parse(v('e_t'))||Date.now(),e={t,k};
  if(k==='tres'){e.u=n('e_u');if(!e.u)return null}
- if(k==='finger'){e.bg=n('e_bg');if(!e.bg)return null;if(CGM&&Math.abs(CGM.t-t)<15*6e4)e.cgm=CGM.v}
+ if(k==='finger'){e.bg=n('e_bg');if(!e.bg)return null;e.sc=v('e_sc')||'r';if(CGM&&Math.abs(CGM.t-t)<15*6e4)e.cgm=CGM.v}
  if(k==='hypo'){e.bg=n('e_bg');e.g=n('e_g');e.w=v('e_w')}
  if(k==='ex'){e.w=v('e_w');e.d=n('e_d');e.l=v('e_l')}
  if(k==='urine'){Object.assign(e,uriRead());e.ug=e.glu}
@@ -341,7 +482,7 @@ function evRead(k){const v=i=>$(i)?$(i).value.trim():'',n=i=>num(v(i));const t=D
  if(k==='body'){e.wt=n('e_wt');e.ht=n('e_ht')}
  if(k==='sick'||k==='note'){e.w=v('e_w');if(!e.w)return null}
  return e}
-function evText(e){switch(e.k){case 'tres':return `تريسيبا ${f(e.u)} وحدات`;case 'finger':return `صباع ${f(e.bg)}${e.cgm?` (الحساس ${f(e.cgm)})`:''}`;case 'hypo':return `هبوط${e.bg?' '+f(e.bg):''}: ${e.g?f(e.g)+' جم ':''}${e.w||''}`;case 'ex':return `رياضة: ${e.w||''}${e.d?' '+f(e.d)+' دقيقة':''}`;case 'urine':return uriText(e);case 'med':return `دوا: ${e.w} ${e.d||''}`;case 'lab':{const vr=e.lk?labVerdict(e.lk,num(e.v)):{t:''};return `${e.w}: ${e.v} ${e.d||''}${vr.t?' ('+vr.t+')':''}`}case 'body':return `وزن ${f(e.wt)} كجم${e.ht?'، طول '+f(e.ht)+' سم':''}`;case 'pf':return 'البيانات الأساسية';case 'adj':return `تعديل ${e.key&&e.key.startsWith('icr')?'معامل الكارب':'معامل التصحيح'} ${({b:'الصبح',l:'الضهر',d:'الليل'})[(e.key||'').slice(-1)]||''}: ${f(e.from)} ← ${f(e.to)}`;default:return (EVN[e.k]||'')+(e.w?': '+e.w:'')}}
+function evText(e){switch(e.k){case 'tres':return `تريسيبا ${f(e.u)} وحدات`;case 'finger':return `صباع ${f(e.bg)}${e.sc&&e.sc!=='r'&&SCN[e.sc]?' '+SCN[e.sc]:''}${e.cgm?` (الحساس ${f(e.cgm)})`:''}`;case 'hypo':return `هبوط${e.bg?' '+f(e.bg):''}: ${e.g?f(e.g)+' جم ':''}${e.w||''}`;case 'ex':return `رياضة: ${e.w||''}${e.d?' '+f(e.d)+' دقيقة':''}`;case 'urine':return uriText(e);case 'med':return `دوا: ${e.w} ${e.d||''}`;case 'lab':{const vr=e.lk?labVerdict(e.lk,num(e.v)):{t:''};return `${e.w}: ${e.v} ${e.d||''}${vr.t?' ('+vr.t+')':''}`}case 'body':return `وزن ${f(e.wt)} كجم${e.ht?'، طول '+f(e.ht)+' سم':''}`;case 'pf':return 'البيانات الأساسية';case 'adj':return `تعديل ${e.key&&e.key.startsWith('icr')?'معامل الكارب':'معامل التصحيح'} ${({b:'الصبح',l:'الضهر',d:'الليل'})[(e.key||'').slice(-1)]||''}: ${f(e.from)} ← ${f(e.to)}`;default:return (EVN[e.k]||'')+(e.w?': '+e.w:'')}}
 function evTr(e){const fz=Object.assign({},e);delete fz.id;delete fz.pend;delete fz.t;fz.kind=e.k;delete fz.k;
  const d={eventType:'Note',created_at:new Date(e.t).toISOString(),enteredBy:'fairouz-calc',notes:evText(e),fz};
  if(e.k==='finger'){d.eventType='BG Check';d.glucose=e.bg;d.glucoseType='Finger';d.units='mg/dl'}
@@ -349,59 +490,121 @@ function evTr(e){const fz=Object.assign({},e);delete fz.id;delete fz.pend;delete
  if(e.k==='ex'){d.eventType='Exercise';if(e.d)d.duration=e.d}
  return d}
 function evFrom(d){const fz=d.fz||{};const e=Object.assign({},fz,{id:d._id,t:Date.parse(d.created_at),k:fz.kind});delete e.kind;return e}
-function drawEv(){applyPF&&0;if($('labsT'))$('labsT').innerHTML=labsHTML();const cut=Date.now()-2*864e5,L=EV.filter(e=>e.t>=cut&&e.k!=='pf'&&!e.imp).sort((a,b)=>b.t-a.t);
- $('evl').innerHTML=L.length?L.map(e=>{const d=new Date(e.t);return `<li><span>${d.toLocaleDateString('ar-EG',{weekday:'short'})} ${d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}: ${esc(evText(e))}${e.pend?' ⏳':''}</span><button data-et="${e.t}" data-ek="${e.k}">شيل</button></li>`}).join(''):''}
-function applyBody(){setTimeout(bgConfig,500);const b=EV.filter(e=>e.k==='body'&&e.wt).sort((a,c)=>c.t-a.t)[0];if(b&&b.wt&&b.wt!==S.wt){S.wt=b.wt;save('fz_settings',S);fillSettings()}const h=EV.filter(e=>e.k==='body'&&e.ht).sort((a,c)=>c.t-a.t)[0];if(h)save('fz_ht',h.ht)}
+function drawEv(){if($('labsT'))$('labsT').innerHTML=labsHTML();if(!document.activeElement||!document.activeElement.closest('#log'))drawLog()}
+function applyBody(){setTimeout(bgConfig,500);const b=EV.filter(e=>e.k==='body'&&e.wt).sort((a,c)=>c.t-a.t)[0];if(b&&b.wt&&b.wt!==S.wt){S.wt=b.wt;save('fz_settings',S);fillSettings()}const h=EV.filter(e=>e.k==='body'&&e.ht).sort((a,c)=>c.t-a.t)[0];if(h)save('fz_ht',h.ht);drawProfile()}
 async function evPush(e){if(!NS.h)return;try{const r=await api('/api/v1/treatments',{method:'POST',body:evTr(e)});const id=Array.isArray(r)?r[0]?._id:r?._id;if(id){e.id=id;delete e.pend}}catch(x){e.pend=1}}
 
-let RECENT=[],LIVEH=3;
+let RECENT=[],LSEL=null,LMAP=null,LPR=null;
 function trend(){const R=RECENT.filter(e=>Date.now()-e.t<40*6e4).sort((a,b)=>a.t-b.t);const last=R[R.length-1];if(!last||Date.now()-last.t>15*6e4)return null;
  const W=R.filter(e=>last.t-e.t<=20*6e4);if(W.length<3)return{v:last.v,t:last.t,rate:null};
  const n=W.length,mx=W.reduce((a,e)=>a+e.t,0)/n,my=W.reduce((a,e)=>a+e.v,0)/n;let num=0,den=0;W.forEach(e=>{num+=(e.t-mx)*(e.v-my);den+=(e.t-mx)**2});
  const rate=den?num/den*6e4:0;const p20=last.v+rate*(20+(Date.now()-last.t)/6e4);return{v:last.v,t:last.t,rate,p20,p30:last.v+rate*(30+(Date.now()-last.t)/6e4)}}
-function liveSVG(tr,PR){const w=680,h=260,x0=48,now=Date.now(),t0=now-LIVEH*36e5,t1=now+(PR?120:25)*6e4,X=t=>x0+(w-x0)*(t-t0)/(t1-t0),lo=40,hi=350,Yl=v=>10+(h-40)*(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo));
- let g=`<rect x="${x0}" y="${Yl(180)}" width="${w-x0}" height="${Yl(70)-Yl(180)}" fill="#0b7a4b" opacity=".10"/>`;
- for(const v of[70,180,250])g+=`<line x1="${x0}" x2="${w}" y1="${Yl(v)}" y2="${Yl(v)}" stroke="${v===70?'#c2410c':'#b45309'}" stroke-dasharray="4 4" opacity=".6"/><text x="${x0-6}" y="${Yl(v)+6}" font-size="17" text-anchor="end" fill="currentColor" opacity=".75">${v}</text>`;
- const step=LIVEH<=3?36e5/2:LIVEH<=6?36e5:3*36e5;for(let t=Math.ceil(t0/step)*step;t<=now;t+=step)g+=`<line x1="${X(t)}" x2="${X(t)}" y1="10" y2="${h-30}" stroke="currentColor" opacity=".1"/><text x="${X(t)}" y="${h-6}" font-size="16" text-anchor="middle" fill="currentColor" opacity=".7">${new Date(t).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}</text>`;
- g+=`<line x1="${X(now)}" x2="${X(now)}" y1="10" y2="${h-30}" stroke="currentColor" opacity=".35"/>`;
- const col=v=>v<70?'#b42318':v>250?'#b45309':v>180?'#d97706':'#0b7a4b';
- RECENT.filter(e=>e.t>=t0).forEach(e=>{g+=`<circle cx="${X(e.t).toFixed(1)}" cy="${Yl(e.v).toFixed(1)}" r="4.5" fill="${col(e.v)}"/>`});
- LOG.concat([]).filter(l=>l.t>=t0).forEach(l=>{const x=X(l.t);g+=`<polygon points="${x-8},${h-30} ${x+8},${h-30} ${x},${h-44}" fill="#1f3a93"/><text x="${x}" y="${h-48}" font-size="16" font-weight="700" text-anchor="middle" fill="#1f3a93">${f(l.u)}</text>`;if(l.c>0)g+=`<circle cx="${x}" cy="18" r="7" fill="#e4572e"/><text x="${x}" y="44" font-size="16" font-weight="700" text-anchor="middle" fill="#e4572e">${f(Math.round(l.c))}</text>`});
- if(PR){const P=PR.pts.filter(p=>p.t<=t1);g+=`<path d="${P.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(1)+','+Yl(p.v).toFixed(1)).join('')}" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="7 5"/>`;const e=P[P.length-1];g+=`<circle cx="${X(e.t)}" cy="${Yl(e.v)}" r="6" fill="#7c3aed"/><text x="${X(e.t)-8}" y="${Yl(e.v)-10}" font-size="16" font-weight="700" text-anchor="end" fill="#7c3aed">${f(Math.round(e.v))}</text>`}
- else if(tr&&tr.rate!=null){const tp=now+20*6e4;g+=`<line x1="${X(tr.t)}" y1="${Yl(tr.v)}" x2="${X(tp)}" y2="${Yl(tr.p20)}" stroke="${col(tr.p20)}" stroke-width="3" stroke-dasharray="6 5"/>`}
- return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="رسم السكر آخر ${LIVEH} ساعات">${g}</svg>`}
-function drawLive(){const el=$('live');if(!el)return;if(!NS.h||!RECENT.length){el.innerHTML='';return}
- const tr=trend(),PR=tr&&tr.rate!=null?predict(180):null,last=RECENT[RECENT.length-1],age=Math.round((Date.now()-last.t)/6e4),a=ARW[CGM?.d]||'';
- let pred='';if(!tr)pred=`<p class="pred" style="color:var(--warn)">آخر قراية من ${f(age)} دقيقة: الحساس مش باعت. قيس صباع.</p>`;
- else if(tr.rate!=null){const r=tr.rate,p=Math.round(tr.p20),c=p<70?'var(--warn)':p>250?'#b45309':'var(--ok)';
-  pred=`<p class="pred" style="color:${c}">${Math.abs(r)<0.5?'ثابت تقريباً':(r<0?'نازل ':'طالع ')+f(Math.round(Math.abs(r)*10)/10)+' في الدقيقة'}، بعد ٢٠ دقيقة حوالي ${f(Math.max(40,p))}</p>`}
- el.innerHTML=`<div class="top"><div class="v" style="color:${last.v<70?'var(--warn)':'inherit'}">${f(last.v)} <small>${a}</small></div><div class="meta">من ${f(age)} دقيقة<br>mg/dL</div></div>${pred}${PR?`<p class="small" style="margin:4px 0 0">التوقع (إنسولين ${f(Math.round(PR.iob*10)/10)} شغال، أكل ${f(Math.round(PR.cob))} جم لسه بيتهضم${PR.ex?'، ورياضة':''}): بعد ساعة ~<b>${f(Math.round(PR.p60))}</b>، بعد ساعتين ~<b>${f(Math.round(PR.p120))}</b>، بعد ٣ ~<b>${f(Math.round(PR.p180))}</b></p>`:''}${liveSVG(tr,PR)}<div class="rng">${[3,6,12].map(n=>`<button data-lh="${n}" aria-pressed="${LIVEH===n}">${f(n)} ساعات</button>`).join('')}</div><p class="small">النقط: الحساس، البنفسجي المتقطع: التوقع (الإنسولين والأكل والرياضة واتجاه الحساس)، ▲ جرعة، ● كارب</p>`}
+const ICP={dot:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="#fff"/>',meal:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 0-4 2.5-4 6s1.5 4 4 4"/>',syr:'<path d="M18 2l4 4M16 4l4 4M18 6l-9.5 9.5-4 1 1-4L15 3M8 10l2 2M11 7l2 2M5 19l-3 3"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',cube:'<rect x="4" y="4" width="16" height="16" rx="3"/>',run:'<circle cx="15" cy="4.5" r="2"/><path d="M7 21l3-6 3 2v4M5 12l3-3h4l3 4h4M10 9l-2 6"/>',pill:'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/>',tube:'<path d="M15 3l6 6M17 5L7 15a3 3 0 0 0 4 4L21 9"/>',scale:'<rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 11a4 4 0 0 1 8 0"/>',therm:'<path d="M14 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0z"/>',note:'<path d="M6 3h9l4 4v14H6zM14 3v5h5"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+const MK={tres:['syr','#1f9d6b'],finger:['dot','#7c3aed'],hypo:['cube','#d64545'],ex:['run','#1f9d6b'],med:['pill','#0e7490'],sleep:['moon','#475569'],wake:['sun','#d97706'],urine:['flask','#a16207'],lab:['tube','#be185d'],body:['scale','#475569'],sick:['therm','#c2410c'],note:['note','#64748b'],adj:['note','#2f4fd8']};
+let VW={span:3*36e5,end:null},MARKS=[],PRESET=null,G=null;const PTS=new Map();
+const vFut=()=>Math.min(36e5,VW.span/4);
+const vEnd=()=>VW.end??Date.now()+vFut();
+function stCol(v){return v<55?'#b42323':v<70?'#d64545':v<=180?'#1f9d6b':v<=250?'#e0962b':'#d9622b'}
+function trendLabel(r){const a=Math.abs(r);return a<1?'ثابت':a<=2?(r>0?'طالع بالراحة':'نازل بالراحة'):(r>0?'طالع بسرعة':'نازل بسرعة')}
+function dial(v,dir,col,stale){const c=100,r=72,rad=d=>d*Math.PI/180,P=(R,a)=>`${(c+R*Math.cos(rad(a))).toFixed(1)},${(c+R*Math.sin(rad(a))).toFixed(1)}`;
+ const ang={DoubleUp:-90,SingleUp:-90,FortyFiveUp:-45,Flat:0,FortyFiveDown:45,SingleDown:90,DoubleDown:90}[dir];
+ let g=`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${col}" stroke-width="11"/>`;
+ if(ang!=null&&!stale){const W=(R0,R1)=>`<polygon points="${P(R1,ang)} ${P(R0,ang-17)} ${P(R0,ang+17)}" fill="${col}"/>`;g+=W(r+2,r+24);if(dir==='DoubleUp'||dir==='DoubleDown')g+=W(r+20,r+40)}
+ g+=`<text x="100" y="${stale?110:114}" text-anchor="middle" font-size="${stale?44:58}" font-weight="700" fill="currentColor" style="font-family:var(--fnt)">${stale?'– – –':v}</text><text x="100" y="140" text-anchor="middle" font-size="13" fill="currentColor" opacity=".6">mg/dL</text>`;
+ return `<svg viewBox="-20 -20 240 240" width="190" height="190" role="img" aria-label="السكر ${v}">${g}</svg>`}
+function nearRead(t,win=10*6e4){let b=null,bd=win;RECENT.forEach(e=>{const d=Math.abs(e.t-t);if(d<=bd){bd=d;b=e}});return b?b.v:null}
+function liveSVG(PR){const W=700,H=300,x0=6,x1=W-46,pT=12,pB=214,laneY=250,now=Date.now(),t1=vEnd(),t0=t1-VW.span,X=t=>x0+(x1-x0)*(t-t0)/(t1-t0);
+ const vis=RECENT.filter(e=>e.t>=t0-6e5&&e.t<=t1+6e5),mx=Math.max(300,...vis.map(e=>e.v+20)),hi=Math.min(400,mx),lo=40,Yl=v=>pT+(pB-pT)*(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo));
+ let g=`<defs><clipPath id="pc"><rect x="${x0}" y="0" width="${x1-x0}" height="${H}"/></clipPath></defs><rect x="${x0}" y="${Yl(180)}" width="${x1-x0}" height="${Yl(70)-Yl(180)}" fill="currentColor" opacity=".06"/>`;
+ g+=`<line x1="${x0}" x2="${x1}" y1="${Yl(180)}" y2="${Yl(180)}" stroke="#e0962b" stroke-width="1.5"/><line x1="${x0}" x2="${x1}" y1="${Yl(70)}" y2="${Yl(70)}" stroke="#d64545" stroke-width="1.5"/>`;
+ [70,180,hi>=350?350:250].concat(hi>=350?[250]:[]).forEach(v=>{g+=`<text x="${x1+8}" y="${Yl(v)+5}" font-size="14" fill="currentColor" opacity=".65">${v}</text>`});
+ const step=VW.span<=3*36e5?36e5:VW.span<=6*36e5?36e5:VW.span<=12*36e5?3*36e5:4*36e5;
+ for(let t=Math.ceil(t0/step)*step;t<=t1;t+=step){const x=X(t);if(x<x0+20||x>x1-20)continue;g+=`<line x1="${x}" x2="${x}" y1="${pT}" y2="${pB}" stroke="currentColor" opacity=".08"/><text x="${x}" y="${pB+18}" font-size="13" text-anchor="middle" fill="currentColor" opacity=".6">${new Date(t).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'})}</text>`}
+ if(now>=t0&&now<=t1)g+=`<line x1="${X(now)}" x2="${X(now)}" y1="${pT}" y2="${pB}" stroke="currentColor" opacity=".35" stroke-dasharray="3 4"/>`;
+ const rr=VW.span<=3*36e5?4.4:VW.span<=6*36e5?3.6:VW.span<=12*36e5?2.8:2.2;let pts='';
+ const cc=v=>v<70?'#d64545':v>180?'#e0962b':'currentColor';
+ if(UI.ch!=='dots'){for(let i=1;i<vis.length;i++){const a=vis[i-1],b=vis[i];if(b.t-a.t>16*6e4)continue;pts+=`<line x1="${X(a.t).toFixed(1)}" y1="${Yl(a.v).toFixed(1)}" x2="${X(b.t).toFixed(1)}" y2="${Yl(b.v).toFixed(1)}" stroke="${cc((a.v+b.v)/2)}" stroke-width="${VW.span<=6*36e5?3.2:2.4}" stroke-linecap="round"/>`}}
+ if(UI.ch!=='line')vis.forEach(e=>{pts+=`<circle cx="${X(e.t).toFixed(1)}" cy="${Yl(e.v).toFixed(1)}" r="${UI.ch==='both'?rr*.8:rr}" fill="${cc(e.v)}"/>`});
+ else if(vis.length){const e=vis[vis.length-1];pts+=`<circle cx="${X(e.t).toFixed(1)}" cy="${Yl(e.v).toFixed(1)}" r="5" fill="${cc(e.v)}" stroke="var(--card)" stroke-width="2"/>`}
+ let pr='';if(PR){const P=PR.pts.filter(p=>p.t<=t1&&p.t>=t0);if(P.length>1)pr=`<path d="${P.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(1)+','+Yl(p.v).toFixed(1)).join('')}" fill="none" stroke="#2f4fd8" stroke-width="2.5" stroke-dasharray="6 5" opacity=".8"/>`}
+ g+=`<g clip-path="url(#pc)">${pts}${pr}`;
+ MARKS=[];
+ LOG.filter(l=>l.t>=t0&&l.t<=t1).forEach(l=>{const x=X(l.t);const u=(+l.u||0);if(u>0)g+=`<polygon points="${x-7},${pB-2} ${x+7},${pB-2} ${x},${pB-15}" fill="#2f4fd8"/><text x="${x}" y="${pB-19}" font-size="13" font-weight="700" text-anchor="middle" fill="#2f4fd8">${f(u)}${l.u2?'+'+f(l.u2):''}</text>`;
+  if(l.u2&&l.t2&&l.t2<=t1){const x2=X(l.t2);g+=`<polygon points="${x2-6},${pB-2} ${x2+6},${pB-2} ${x2},${pB-13}" fill="#2f4fd8" opacity=".7"/>`}
+  const meal=l.c>0;MARKS.push({x,y:laneY,l});g+=mark(x,laneY,meal?'meal':'syr',meal?'#e0962b':'#2f4fd8',meal?f(Math.round(l.c))+'g':f(u)+'u')});
+ EV.filter(e=>e.t>=t0&&e.t<=t1&&MK[e.k]&&!e.imp).forEach(e=>{const x=X(e.t),[ic,c]=MK[e.k];MARKS.push({x,y:laneY,e});g+=mark(x,laneY,ic,c,e.k==='tres'?f(e.u)+'u':e.k==='finger'?f(e.bg):e.k==='hypo'&&e.g?f(e.g)+'g':'')});
+ g+=`</g>`;
+ if(LSEL&&LSEL.t>=t0&&LSEL.t<=t1){const x=X(LSEL.t),y=Yl(LSEL.v),tx=Math.min(x1-70,Math.max(x0+70,x)),by=y<90?y+14:y-62;g+=`<line x1="${x}" x2="${x}" y1="${pT}" y2="${pB}" stroke="currentColor" stroke-width="1.5" opacity=".6"/><circle cx="${x}" cy="${y}" r="7" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><rect x="${tx-68}" y="${by}" width="136" height="48" rx="10" fill="currentColor"/><text x="${tx}" y="${by+21}" font-size="19" font-weight="700" text-anchor="middle" fill="var(--card)">${LSEL.p?'~':''}${f(Math.round(LSEL.v))}</text><text x="${tx}" y="${by+40}" font-size="13" text-anchor="middle" fill="var(--card)">${LSEL.p?'متوقع ':''}${hm(LSEL.t)}</text>`}
+ LMAP={x0,x1,t0,t1,W,H};
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="رسم السكر">${g}</svg>`}
+function mark(x,y,ic,c,lab){return `<circle cx="${x}" cy="${y}" r="15" fill="${c}"/><g transform="translate(${x-8.4},${y-8.4}) scale(.7)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICP[ic]}</g>${lab?`<text x="${x}" y="${y+32}" font-size="13" font-weight="700" text-anchor="middle" fill="${c}">${lab}</text>`:''}`}
+function drawChart(){const lc=$('lc');if(!lc)return;const tr=trend();lc.innerHTML=liveSVG(LPR);const b=$('lback');if(b)b.hidden=VW.end==null}
+function drawLive(){const el=$('live');if(!el||G)return;
+ if(!NS.h){el.innerHTML=`<div class="dxh"><div class="dial">${dial('',null,'#94a3b8',true)}</div><p class="st">الحساس مش مربوط</p><p class="pr">من "حسابي" ← الربط بالحساس: اكتب عنوان السيرفر وباسورده.</p></div>`;return}
+ if(!RECENT.length){el.innerHTML=`<div class="dxh"><div class="dial">${dial('',null,'#94a3b8',true)}</div><p class="st">${SYNC.ok===false?'مش قادر يوصل للسيرفر: هيحاول تاني لوحده.':'بيجيب القرايات...'}</p></div>`;return}
+ const tr=trend(),PR=tr&&tr.rate!=null?predict(180):null,last=RECENT[RECENT.length-1],age=Math.round((Date.now()-last.t)/6e4),stale=!tr;LPR=PR;
+ const col=stale?'#94a3b8':stCol(last.v);
+ const st2=stale?`آخر قراية من ${f(age)} دقيقة: الحساس مش باعت. قيس صباع.`:tr.rate==null?'':trendLabel(tr.rate)+(Math.abs(tr.rate)>=1?` (${f(Math.round(Math.abs(tr.rate)*10)/10)} في الدقيقة)`:'');
+ let pr='';if(PR)pr=`متوقع بعد ساعة ~<b>${f(Math.round(PR.p60))}</b>، بعد ساعتين ~<b>${f(Math.round(PR.p120))}</b><br><span>شغال ${f(Math.round(PR.iob*10)/10)} وحدة${PR.cob>=1?'، وأكل '+f(Math.round(PR.cob))+' جم لسه بيتهضم':''}${PR.ex?'، ورياضة':''}</span>`;
+ else if(tr&&tr.rate!=null)pr=`بعد 20 دقيقة حوالي ${f(Math.max(40,Math.round(tr.p20)))}`;
+ const ds=dayStart(Date.now()),T=RECENT.filter(e=>e.t>=ds),tir=T.length?Math.round(100*T.filter(e=>e.v>=70&&e.v<=180).length/T.length):null,avg=T.length?Math.round(T.reduce((s,e)=>s+e.v,0)/T.length):null;
+ el.innerHTML=`<div class="dxh"><div class="dial">${dial(f(last.v),CGM?.d,col,stale)}</div><div class="side"><p class="st" style="color:${col}">${st2||'&nbsp;'}</p><p class="ag">من ${f(age)} دقيقة</p>${pr?`<p class="pr">${pr}</p>`:''}</div></div>
+ <div class="gcard"><div class="gh"><div class="rng"><span class="rl">ساعات</span>${[3,6,12,24].map(n=>`<button data-lh="${n}" aria-pressed="${VW.span===n*36e5}" aria-label="${n} ساعة">${f(n)}</button>`).join('')}</div><button id="lback" ${VW.end==null?'hidden':''}>دلوقتي</button><button id="chPlus" aria-label="ضيف حدث"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${ICP.plus}</svg></button></div><div id="lc"></div><div id="lpop" hidden></div><p class="lg">اسحب الرسم لورا، وكبّر بصباعين، والمس أي علامة تشوف تفاصيلها. ضغطة طويلة على الرسم تسجّل حاجة في الوقت ده.</p><div class="today"><div><span>في النطاق النهارده</span><b>${tir==null?'–':f(tir)+'%'}</b></div><div><span>متوسط النهارده</span><b>${avg==null?'–':f(avg)}</b></div></div></div>`;
+ drawChart();if(POPM)showPop(POPM);const lc=$('lc');
+ lc.onpointerdown=e=>{lc.setPointerCapture(e.pointerId);PTS.set(e.pointerId,{x:e.clientX,y:e.clientY});const r=lc.getBoundingClientRect();
+  if(PTS.size===1){G={x:e.clientX,y:e.clientY,t:Date.now(),moved:false,end0:vEnd(),span0:VW.span,w:r.width*(LMAP.x1-LMAP.x0)/LMAP.W,lp:setTimeout(()=>{if(G&&!G.moved){const t=svT(G.x);G.lpd=1;PRESET=Math.min(Date.now(),t);openSheet();$('shT').textContent='سجّل الساعة '+hm(PRESET)}},600)}}
+  else if(PTS.size===2&&G){clearTimeout(G.lp);G.moved=true;const[a,b]=[...PTS.values()];G.d0=Math.hypot(a.x-b.x,a.y-b.y)||1;G.end0=vEnd();G.span0=VW.span}};
+ lc.onpointermove=e=>{if(!G||!PTS.has(e.pointerId))return;PTS.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(PTS.size===1){const dx=e.clientX-G.x;if(Math.abs(dx)>8){G.moved=true;clearTimeout(G.lp)}if(G.moved)setEnd(G.end0-dx/G.w*VW.span)}
+  else if(PTS.size===2&&G.d0){const[a,b]=[...PTS.values()],d=Math.hypot(a.x-b.x,a.y-b.y),c0=G.end0-G.span0/2;VW.span=Math.max(36e5,Math.min(24*36e5,G.span0*G.d0/d));setEnd(c0+VW.span/2)}
+  drawChart()};
+ lc.onpointerup=lc.onpointercancel=e=>{PTS.delete(e.pointerId);if(!G)return;clearTimeout(G.lp);if(!PTS.size){const tap=!G.moved&&!G.lpd&&Date.now()-G.t<600;const gx=G.x,gy=G.y;G=null;if(tap)chartTap(gx,gy);drawLive()}}}
+function setEnd(t){const now=Date.now(),old=RECENT.length?RECENT[0].t:now-864e5,mx=now+vFut();t=Math.min(mx,Math.max(old+VW.span*.5,t));VW.end=mx-t<3e5?null:t}
+function svT(cx){const r=$('lc').getBoundingClientRect(),vx=(cx-r.left)/r.width*LMAP.W;return LMAP.t0+(vx-LMAP.x0)/(LMAP.x1-LMAP.x0)*(LMAP.t1-LMAP.t0)}
+function chartTap(cx,cy){const r=$('lc').getBoundingClientRect(),sx=(cx-r.left)/r.width*LMAP.W,sy=(cy-r.top)/r.height*LMAP.H;
+ let hit=null,bd=26;MARKS.forEach(m=>{const d=Math.hypot(m.x-sx,m.y-sy);if(d<bd){bd=d;hit=m}});
+ if(!hit&&sy>LMAP.H-80){bd=20;MARKS.forEach(m=>{const d=Math.abs(m.x-sx);if(d<bd){bd=d;hit=m}})}
+ if(hit){LSEL=null;showPop(hit);drawChart();return}
+ POPM=null;$('lpop').hidden=true;const t=svT(cx);let best=null,b2=20*6e4;RECENT.forEach(q=>{const d=Math.abs(q.t-t);if(d<b2){b2=d;best={t:q.t,v:q.v}}});if(t>Date.now()&&LPR){const q=LPR.pts.reduce((a,c)=>Math.abs(c.t-t)<Math.abs(a.t-t)?c:a);best={t:q.t,v:q.v,p:1}}LSEL=best;drawChart()}
+let POPM=null;
+function showPop(m){POPM=m;const p=$('lpop');let h='';
+ if(m.l){const l=m.l,b0=l.bg??nearRead(l.t),b2=l.bg2??nearRead(l.t+2*36e5),b3=nearRead(l.t+3*36e5);
+  h=`<div class="pph"><b>${esc(MN[l.m]||'جرعة')}</b><span>${hm(l.t)}${l.eat&&Math.abs(l.eat-l.t)>3e5?'، الأكل '+hm(l.eat):''}</span><button id="lpX" aria-label="اقفل">✕</button></div>
+  <div class="kv">${l.c?`<div><span>الكارب</span><b>${f(Math.round(l.c))}<small>g</small></b></div>`:''}<div><span>الجرعة</span><b>${f(l.u)}${l.u2?'+'+f(l.u2):''}<small> و</small></b></div><div><span>قبل</span><b>${b0==null?'–':f(b0)}</b></div><div><span>بعد 2س</span><b>${b2==null?'–':f(b2)}</b></div><div><span>بعد 3س</span><b>${b3==null?'–':f(b3)}</b></div></div>
+  ${l.it&&l.c?`<p class="small">${esc(l.it)}</p>`:''}${l.nt?`<p class="small">${esc(l.nt)}</p>`:''}<div id="lpImg"></div><label class="phb">صورة الوجبة<input type="file" accept="image/*" data-pht="${l.t}" hidden></label>`;
+  p.innerHTML=h;p.hidden=false;phGet(l.t).then(u=>{const d=$('lpImg');if(d&&u)d.innerHTML=`<img src="${u}" alt="صورة الوجبة">`})}
+ else{const e=m.e,[ic,c]=MK[e.k];p.innerHTML=`<div class="pph"><b style="color:${c}">${esc(EVN[e.k]||'')}</b><span>${hm(e.t)}</span><button id="lpX" aria-label="اقفل">✕</button></div><p>${esc(evText(e))}</p>`;p.hidden=false}}
+let PHC=load('fz_ph',{}),PHQ=load('fz_phq',[]);
+async function phResize(file){const url=URL.createObjectURL(file);const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});const s=Math.min(1,520/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);return c.toDataURL('image/jpeg',.62)}
+function phSave(t,u){t=String(t);PHC[t]=u;Object.keys(PHC).sort((a,b)=>b-a).slice(30).forEach(k=>delete PHC[k]);save('fz_ph',PHC);if(!PHQ.includes(t))PHQ.push(t);save('fz_phq',PHQ);phPush()}
+async function phPush(){if(!NS.h)return;for(const t of PHQ.slice()){if(!PHC[t]){PHQ=PHQ.filter(x=>x!==t);continue}try{await api('/api/v1/treatments',{method:'POST',body:{eventType:'FzPhoto',created_at:new Date(+t).toISOString(),enteredBy:'fairouz-calc',notes:'صورة وجبة',fz:{kind:'photo',ref:+t,img:PHC[t]}}});PHQ=PHQ.filter(x=>x!==t)}catch(e){}}save('fz_phq',PHQ)}
+async function phGet(t){t=String(t);if(PHC[t])return PHC[t];if(!NS.h)return null;try{const r=await api('/api/v1/treatments.json?count=1&find[eventType]=FzPhoto&find[created_at]='+encodeURIComponent(new Date(+t).toISOString()));const d=(r||[]).find(x=>x.fz&&x.fz.img);if(d){PHC[t]=d.fz.img;save('fz_ph',PHC);return PHC[t]}}catch(e){}return null}
 
-function qaForm(type){type=type||'r';$('qa').innerHTML=`<div class="seg"><button data-qt="r" aria-pressed="${type==='r'}">سريع (Truvelog)</button><button data-qt="b" aria-pressed="${type==='b'}">قاعدي / طويل المفعول</button></div>
- <div class="two"><div><label for="qa_u">الوحدات</label><input id="qa_u" inputmode="decimal" value="${type==='b'?3:''}"></div><div><label for="qa_t">الوقت</label><input id="qa_t" type="datetime-local" value="${dtl(Date.now())}"></div></div>
- ${type==='r'?`<label for="qa_m">اسمها</label><select id="qa_m"><option value="c">تصحيح</option><option value="b">فطار</option><option value="l">غدا</option><option value="d">عشا</option><option value="s">سناك</option></select><label for="qa_c">كارب لو فيه أكل (اختياري)</label><input id="qa_c" inputmode="decimal" placeholder="٠">`:`<p class="small">هيتسجل تريسيبا (قاعدي)، ومش بيدخل في حساب الإنسولين السريع.</p>`}
+function qaForm(type){type=type||'r';$('evb').hidden=true;$('evf').innerHTML='';$('shT').textContent='أنسولين';$('qa').innerHTML=`<div class="seg"><button data-qt="r" aria-pressed="${type==='r'}">سريع (Truvelog)</button><button data-qt="b" aria-pressed="${type==='b'}">قاعدي / طويل المفعول</button></div>
+ <div class="two"><div><label for="qa_u">الوحدات</label><input id="qa_u" inputmode="decimal" value="${type==='b'?3:''}"></div><div><label for="qa_t">الوقت</label><input id="qa_t" type="datetime-local" value="${dtl(PRESET||Date.now())}"></div></div>
+ ${type==='r'?`<label for="qa_m">اسمها</label><select id="qa_m"><option value="c">تصحيح</option><option value="b">فطار</option><option value="l">غدا</option><option value="d">عشا</option><option value="s">سناك</option></select><label for="qa_c">كارب لو فيه أكل (اختياري)</label><input id="qa_c" inputmode="decimal" placeholder="0">`:`<p class="small">هيتسجل تريسيبا (قاعدي)، ومش بيدخل في حساب الإنسولين السريع.</p>`}
  <div class="acts"><button id="qaSave" data-qt="${type}">سجّل ✓</button><button id="qaX">إلغاء</button></div>`}
 // ===== شريط البول Medi-Test Combi 10 SGL =====
 const URI=[
  {k:'ket',n:'الكيتون',lv:['neg','+','++','+++'],ll:['سلبي','+ خفيف','++ متوسط','+++ عالي'],bad:i=>i>=1,red:i=>i>=2,
   info:['طبيعي.','الجسم بيحرق دهون: إنسولين ناقص، أو صيام، أو ترجيع، أو مرض. ميه كتير، متفوّتش أي جرعة، قيس السكر، وأعد الشريط بعد ساعتين.','متوسط: كلّم الدكتورة دلوقتي. لو فيه ترجيع أو وجع بطن أو نهجان أو نعاس: الطوارئ.','عالي: الطوارئ فوراً، خطر حموضة كيتونية (DKA).']},
- {k:'glu',n:'السكر في البول',lv:['neg','norm','50','150','500','1000'],ll:['سلبي','طبيعي','٥٠','١٥٠','٥٠٠','١٠٠٠ أو أكتر'],bad:i=>i>=4,red:()=>false,
-  info:['طبيعي.','طبيعي.','السكر في الدم عدّى ~١٨٠ في الساعات اللي فاتت (الكلى بتطلّع الزيادة).','السكر كان عالي فترة. راجع الحساس.','السكر عالي من ساعات: اعمل الكيتون واتبع التصحيح، وميه كتير.','عالي جداً من ساعات: الكيتون ضروري، وكلّم الدكتورة لو فيه كيتون.']},
- {k:'pro',n:'البروتين',lv:['neg','30','100','500'],ll:['سلبي','٣٠','١٠٠','٥٠٠'],bad:i=>i>=1,red:i=>i>=2,
+ {k:'glu',n:'السكر في البول',lv:['neg','norm','50','150','500','1000'],ll:['سلبي','طبيعي','50','150','500','1000 أو أكتر'],bad:i=>i>=4,red:()=>false,
+  info:['طبيعي.','طبيعي.','السكر في الدم عدّى ~180 في الساعات اللي فاتت (الكلى بتطلّع الزيادة).','السكر كان عالي فترة. راجع الحساس.','السكر عالي من ساعات: اعمل الكيتون واتبع التصحيح، وميه كتير.','عالي جداً من ساعات: الكيتون ضروري، وكلّم الدكتورة لو فيه كيتون.']},
+ {k:'pro',n:'البروتين',lv:['neg','30','100','500'],ll:['سلبي','30','100','500'],bad:i=>i>=1,red:i=>i>=2,
   info:['طبيعي.','ممكن يكون مؤقت (سخونية، مجهود، جفاف). أعده على أول بول الصبح.','عالي: الدكتورة تشوفه (الكلى)، خصوصاً لو اتكرر.','عالي جداً: الدكتورة بسرعة، خصوصاً لو فيه ورم في الوش أو الرجلين.']},
- {k:'bld',n:'الدم',lv:['neg','5','50','250'],ll:['سلبي','~٥–١٠','~٥٠','~٢٥٠'],bad:i=>i>=1,red:i=>i>=2,
+ {k:'bld',n:'الدم',lv:['neg','5','50','250'],ll:['سلبي','~5–10','~50','~250'],bad:i=>i>=1,red:i=>i>=2,
   info:['طبيعي.','قليل: ممكن بعد مجهود أو سخونية. أعده بعد يومين.','الدكتورة: التهاب بول، أو حصوات، أو كلى.','الدكتورة النهارده، خصوصاً لو البول لونه أحمر أو فيه وجع.']},
- {k:'leu',n:'كرات الدم البيضا',lv:['neg','25','75','500'],ll:['سلبي','~٢٥','~٧٥','~٥٠٠'],bad:i=>i>=1,red:i=>i>=2,
+ {k:'leu',n:'كرات الدم البيضا',lv:['neg','25','75','500'],ll:['سلبي','~25','~75','~500'],bad:i=>i>=1,red:i=>i>=2,
   info:['طبيعي.','ممكن تلوث من العينة: أعده من نص البول بعد غسيل.','غالباً التهاب بول: الدكتورة (مزرعة بول). الالتهاب بيرفع السكر.','التهاب واضح: الدكتورة النهارده، خصوصاً لو فيه حرقان أو سخونية.']},
  {k:'nit',n:'النيتريت',lv:['neg','pos'],ll:['سلبي','إيجابي'],bad:i=>i>=1,red:i=>i>=1,
   info:['طبيعي.','فيه بكتيريا في البول: التهاب. الدكتورة لمضاد حيوي، والسكر ممكن يعلى وقت الالتهاب.']},
- {k:'ph',n:'الحموضة pH',lv:['5','6','7','8','9'],ll:['٥','٦','٧','٨','٩'],bad:i=>i===0||i>=3,red:()=>false,
+ {k:'ph',n:'الحموضة pH',lv:['5','6','7','8','9'],ll:['5','6','7','8','9'],bad:i=>i===0||i>=3,red:()=>false,
   info:['حمضي: مع الكيتون أو الجفاف أو أكل بروتين كتير.','طبيعي.','طبيعي.','قلوي: ممكن التهاب أو عينة قديمة. أعده على عينة طازة.','قلوي جداً: غالباً عينة قديمة أو التهاب. أعده.']},
- {k:'sg',n:'الكثافة',lv:['1.000','1.005','1.010','1.015','1.020','1.025','1.030'],ll:['١٫٠٠٠','١٫٠٠٥','١٫٠١٠','١٫٠١٥','١٫٠٢٠','١٫٠٢٥','١٫٠٣٠'],bad:i=>i>=5,red:()=>false,
+ {k:'sg',n:'الكثافة',lv:['1.000','1.005','1.010','1.015','1.020','1.025','1.030'],ll:['1.000','1.005','1.010','1.015','1.020','1.025','1.030'],bad:i=>i>=5,red:()=>false,
   info:['مخفف جداً: شربت ميه كتير.','طبيعي.','طبيعي.','طبيعي.','طبيعي.','مركّز: جفاف. ميه أكتر، والسكر العالي بيعمل جفاف.','مركّز جداً: جفاف. ميه، وراقب الكيتون.']},
  {k:'bil',n:'البيليروبين',lv:['neg','+','++','+++'],ll:['سلبي','+','++','+++'],bad:i=>i>=1,red:i=>i>=1,
   info:['طبيعي.','مش طبيعي في البول: الدكتورة (كبد أو مرارة).','الدكتورة النهارده.','الدكتورة النهارده.']},
- {k:'ubg',n:'اليوروبيلينوجين',lv:['norm','2','4','8','12'],ll:['طبيعي','٢','٤','٨','١٢'],bad:i=>i>=1,red:i=>i>=2,
+ {k:'ubg',n:'اليوروبيلينوجين',lv:['norm','2','4','8','12'],ll:['طبيعي','2','4','8','12'],bad:i=>i>=1,red:i=>i>=2,
   info:['طبيعي.','أعلى شوية: أعده. لو اتكرر، الدكتورة.','الدكتورة (كبد أو تكسير دم).','الدكتورة النهارده.','الدكتورة النهارده.']}];
 function uriForm(){return `<p class="small">شريط Medi-Test Combi 10 SGL: غطّس الشريط ثانية، وقارن كل مربع بالعلبة في الوقت المكتوب عليها. سيب أي حاجة مش متأكد منها على أول اختيار.</p>`+URI.map(p=>`<label for="u_${p.k}">${p.n}</label><select id="u_${p.k}" data-uk="${p.k}">${p.lv.map((v,i)=>`<option value="${v}"${(p.k==='ph'&&i===1)||(p.k==='sg'&&i===3)?' selected':''}>${p.ll[i]}</option>`).join('')}</select><p class="small uinf" id="ui_${p.k}"></p>`).join('')}
 function uriRead(){const o={};URI.forEach(p=>{const el=$('u_'+p.k);if(el)o[p.k]=el.value});return o}
@@ -411,21 +614,21 @@ function uriText(e){const r=uriEval(e).filter(x=>x.bad);return r.length?'بول:
 
 // ===== التحاليل =====
 const LABS=[
- {k:'a1c',n:'التراكمي HbA1c',u:'%',lo:null,hi:7,why:'متوسط السكر آخر ٣ شهور. الهدف للأطفال أقل من ٧٪.',plan:'لو فوق ٧٫٥: مراجعة المعاملات والوجبات مع الدكتورة. لو أقل من ٦ ومعاه هبوطات كتير: الجرعات قوية.',every:'كل ٣ شهور'},
+ {k:'a1c',n:'التراكمي HbA1c',u:'%',lo:null,hi:7,why:'متوسط السكر آخر 3 شهور. الهدف للأطفال أقل من 7%.',plan:'لو فوق 7.5: مراجعة المعاملات والوجبات مع الدكتورة. لو أقل من 6 ومعاه هبوطات كتير: الجرعات قوية.',every:'كل 3 شهور'},
  {k:'tsh',n:'TSH (الغدة الدرقية)',u:'mIU/L',lo:0.5,hi:4.5,why:'بيكشف خمول أو نشاط الغدة. أمراض الغدة المناعية أكتر مع سكر النوع الأول.',plan:'لو عالي: إعادة مع Free T4 وAnti-TPO. الخمول بيقلل النمو والطاقة وممكن يغيّر الجرعات.',every:'عند التشخيص وبعدين كل سنة'},
  {k:'ft4',n:'Free T4',u:'ng/dL',lo:0.8,hi:1.8,why:'هرمون الغدة نفسه، بيتقرا مع TSH.',plan:'لو واطي وTSH عالي: خمول غدة، والدكتورة ممكن تبدأ علاج.',every:'مع TSH لو غير طبيعي'},
- {k:'tpo',n:'Anti-TPO',u:'IU/mL',lo:null,hi:35,why:'أجسام مضادة للغدة: بتقول لو فيه التهاب مناعي في الغدة.',plan:'لو إيجابي: متابعة TSH كل ٦ شهور.',every:'مرة، وبعدين حسب النتيجة'},
+ {k:'tpo',n:'Anti-TPO',u:'IU/mL',lo:null,hi:35,why:'أجسام مضادة للغدة: بتقول لو فيه التهاب مناعي في الغدة.',plan:'لو إيجابي: متابعة TSH كل 6 شهور.',every:'مرة، وبعدين حسب النتيجة'},
  {k:'ttg',n:'tTG IgA (السيلياك)',u:'U/mL',lo:null,hi:null,why:'بيكشف حساسية القمح (السيلياك)، وهي أكتر مع سكر النوع الأول. الحد الطبيعي حسب المعمل.',plan:'لو إيجابي: الدكتورة (منظار)، ولو اتأكد: أكل من غير جلوتين، وده بيغيّر الكارب.',every:'عند التشخيص وكل سنة أو اتنين'},
  {k:'iga',n:'Total IgA',u:'mg/dL',lo:null,hi:null,why:'لازم مع tTG IgA: لو الـIgA الكلي ناقص، نتيجة tTG ممكن تطلع سلبية غلط.',plan:'لو ناقص: تحليل tTG IgG أو DGP IgG بداله.',every:'مرة واحدة'},
  {k:'cpep',n:'C-peptide',u:'ng/mL',lo:0.5,hi:2,why:'بيقيس الإنسولين اللي البنكرياس لسه بيطلّعه.',plan:'لو قليل بس موجود: فترة شهر العسل، والجرعات ممكن تزيد مع الوقت.',every:'حسب الدكتورة'},
  {k:'gad',n:'Anti-GAD',u:'IU/mL',lo:null,hi:5,why:'أجسام مضادة بتأكد إن السكر مناعي (نوع أول).',plan:'تأكيد التشخيص بس، مبيغيّرش الجرعات.',every:'مرة واحدة'},
- {k:'vitd',n:'فيتامين د',u:'ng/mL',lo:30,hi:100,why:'مهم للعظام والمناعة، ونقصه شائع.',plan:'لو أقل من ٢٠: علاج بجرعة من الدكتورة. ٢٠–٣٠: جرعة وقائية.',every:'كل سنة'},
- {k:'ldl',n:'الكوليسترول LDL',u:'mg/dL',lo:null,hi:100,why:'دهون الدم، بتتراجع مع السكر للأطفال.',plan:'لو فوق ١٠٠: تقليل الدهون المشبعة والمقلي. لو فوق ١٣٠ مع الوقت: الدكتورة.',every:'بعد ما السكر يستقر، وبعدين كل ٣–٥ سنين'},
- {k:'acr',n:'زلال البول ACR',u:'mg/g',lo:null,hi:30,why:'بيكشف تأثير السكر على الكلى بدري.',plan:'لو فوق ٣٠ مرتين: الدكتورة.',every:'كل سنة بعد ٥ سنين من التشخيص أو البلوغ'},
+ {k:'vitd',n:'فيتامين د',u:'ng/mL',lo:30,hi:100,why:'مهم للعظام والمناعة، ونقصه شائع.',plan:'لو أقل من 20: علاج بجرعة من الدكتورة. 20–30: جرعة وقائية.',every:'كل سنة'},
+ {k:'ldl',n:'الكوليسترول LDL',u:'mg/dL',lo:null,hi:100,why:'دهون الدم، بتتراجع مع السكر للأطفال.',plan:'لو فوق 100: تقليل الدهون المشبعة والمقلي. لو فوق 130 مع الوقت: الدكتورة.',every:'بعد ما السكر يستقر، وبعدين كل 3–5 سنين'},
+ {k:'acr',n:'زلال البول ACR',u:'mg/g',lo:null,hi:30,why:'بيكشف تأثير السكر على الكلى بدري.',plan:'لو فوق 30 مرتين: الدكتورة.',every:'كل سنة بعد 5 سنين من التشخيص أو البلوغ'},
  {k:'cr',n:'الكرياتينين',u:'mg/dL',lo:0.3,hi:0.7,why:'وظايف الكلى.',plan:'لو عالي: الدكتورة.',every:'كل سنة'},
  {k:'hb',n:'الهيموجلوبين',u:'g/dL',lo:11.5,hi:15.5,why:'الأنيميا.',plan:'لو واطي: الدكتورة (حديد)، والأنيميا ممكن تغيّر قراية التراكمي.',every:'حسب الدكتورة'},
  {k:'fer',n:'الفيريتين (مخزون الحديد)',u:'ng/mL',lo:15,hi:140,why:'مخزون الحديد.',plan:'لو واطي: حديد من الدكتورة.',every:'لو فيه أنيميا'},
- {k:'bhb',n:'كيتون الدم',u:'mmol/L',lo:null,hi:0.6,why:'أدق من شريط البول.',plan:'٠٫٦–١٫٥: ميه وتصحيح وإعادة بعد ساعتين. ١٫٥–٣: الدكتورة. فوق ٣: الطوارئ.',every:'لما السكر فوق ٢٥٠ أو تعبانة'},
+ {k:'bhb',n:'كيتون الدم',u:'mmol/L',lo:null,hi:0.6,why:'أدق من شريط البول.',plan:'0.6–1.5: ميه وتصحيح وإعادة بعد ساعتين. 1.5–3: الدكتورة. فوق 3: الطوارئ.',every:'لما السكر فوق 250 أو تعبانة'},
  {k:'fbs',n:'سكر صايم (معمل)',u:'mg/dL',lo:70,hi:100,why:'السكر الصبح قبل الأكل في المعمل.',plan:'للمقارنة بالحساس.',every:'مع التحاليل'},
  {k:'na',n:'الصوديوم',u:'mmol/L',lo:135,hi:145,why:'الأملاح.',plan:'غير طبيعي مع السكر العالي جداً أو الجفاف.',every:'وقت التعب'},
  {k:'k',n:'البوتاسيوم',u:'mmol/L',lo:3.5,hi:5,why:'الأملاح.',plan:'غير طبيعي مع الحموضة الكيتونية.',every:'وقت التعب'},
@@ -445,11 +648,11 @@ function labLive(){const k=$('l_k')?.value,L=labDef(k);if(!$('l_info'))return;$(
  $('l_info').innerHTML=L?`<b>ليه:</b> ${L.why}<br><b>بيغيّر الخطة إزاي:</b> ${L.plan}<br><b>كل قد إيه:</b> ${L.every}${L.lo!=null||L.hi!=null?`<br><b>الطبيعي:</b> ${L.lo!=null?f(L.lo):''}${L.lo!=null&&L.hi!=null?'–':L.hi!=null?'أقل من ':''}${L.hi!=null?f(L.hi):''} ${L.u} (حسب المعمل)`:''}`:'';
  if(L&&$('e_d')&&!$('e_d').value)$('e_d').value=L.u;const v=num($('e_v')?.value),r=labVerdict(k,v);$('l_ver').textContent=r.t;$('l_ver').style.color=r.c==='warn'?'var(--warn)':r.c==='ok'?'var(--ok)':''}
 function labsHTML(){const rows=HIST_LABS.map(h=>({t:Date.parse(h.d.length===7?h.d+'-01':h.d),approx:h.d.length===7,k:h.k,v:h.v,note:h.note})).concat(EV.filter(e=>e.k==='lab').map(e=>({t:e.t,k:e.lk||'',n:e.w,v:num(e.v),u:e.d,approx:e.approx,note:e.note}))).sort((a,b)=>b.t-a.t);
- return `<table class="rt"><tr><th>التاريخ</th><th>التحليل</th><th>النتيجة</th><th></th></tr>${rows.map(r=>{const L=labDef(r.k),vr=labVerdict(r.k,r.v);return `<tr><td>${r.approx?new Date(r.t).toLocaleDateString('ar-EG',{month:'long',year:'numeric'}):new Date(r.t).toLocaleDateString('ar-EG')}</td><td>${esc(L?L.n:r.n||'')}${r.note?`<br><span class="small">${esc(r.note)}</span>`:''}</td><td>${r.v==null?'–':(+r.v).toLocaleString('ar-EG',{maximumFractionDigits:2})} ${esc(L?L.u:r.u||'')}</td><td style="color:${vr.c==='warn'?'var(--warn)':vr.c==='ok'?'var(--ok)':'inherit'}">${vr.t}</td></tr>`}).join('')}</table>`}
+ return `<table class="rt"><tr><th>التاريخ</th><th>التحليل</th><th>النتيجة</th><th></th></tr>${rows.map(r=>{const L=labDef(r.k),vr=labVerdict(r.k,r.v);return `<tr><td>${r.approx?new Date(r.t).toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'}):new Date(r.t).toLocaleDateString('ar-EG-u-nu-latn')}</td><td>${esc(L?L.n:r.n||'')}${r.note?`<br><span class="small">${esc(r.note)}</span>`:''}</td><td>${r.v==null?'–':(+r.v).toLocaleString('ar-EG-u-nu-latn',{maximumFractionDigits:2})} ${esc(L?L.u:r.u||'')}</td><td style="color:${vr.c==='warn'?'var(--warn)':vr.c==='ok'?'var(--ok)':'inherit'}">${vr.t}</td></tr>`}).join('')}</table>`}
 
 let PF=load('fz_pf',{name:'',dob:'',dx:''});
 function applyPF(){const p=EV.filter(e=>e.k==='pf').sort((a,b)=>b.t-a.t)[0];if(p){PF={name:p.name||'',dob:p.dob||'',dx:p.dx||''};save('fz_pf',PF)}
- if($('hdrName'))$('hdrName').textContent=PF.name?'جرعة '+PF.name:'حاسبة الجرعة';['pf_name','pf_dob','pf_dx'].forEach(i=>{const el=$(i);if(el&&document.activeElement!==el)el.value=PF[i.slice(3)]||''})}
+ if($('hdrName'))$('hdrName').textContent=PF.name?'جرعة '+PF.name:'حاسبة الجرعة';['pf_name','pf_dob','pf_dx'].forEach(i=>{const el=$(i);if(el&&document.activeElement!==el)el.value=PF[i.slice(3)]||''});drawProfile()}
 let impBusy=false;async function runImport(){if(impBusy)return;impBusy=true;try{await runImport0()}finally{impBusy=false}}
 async function runImport0(){let raw=location.hash.startsWith('#imp=')?location.hash.slice(5):load('fz_imp','');if(!raw)return;
  if(location.hash.startsWith('#imp=')){save('fz_imp',raw);history.replaceState(null,'',location.pathname+location.search)}
@@ -488,49 +691,55 @@ function advise(){const el=$('adv');if(!el)return;const cards=[];ADV={};
  const fall=FALL.includes(dir),rise=RISE.includes(dir),a=ARW[dir]||'';
  const TR=trend(),PRD=TR&&TR.rate!=null?predict(150):null;
  const lowSoon=PRD&&PRD.pts.find(p=>p.v<70&&p.t-now<=120*6e4);
- if(PRD&&lowSoon&&v!=null&&v>=70){const mins=Math.max(5,Math.round((lowSoon.t-now)/6e4)),need=Math.min(Math.round(.6*S.wt),Math.max(3,Math.ceil((95-Math.min(...PRD.pts.map(q=>q.raw)))/PRD.csf)));cards.push(`<div class="c red"><h3>هبوط متوقع خلال ~${f(mins)} دقيقة</h3><p>دلوقتي ${f(v)} ${a}. فيه ${f(Math.round(PRD.iob*10)/10)} وحدة إنسولين لسه شغالة و${f(Math.round(PRD.cob))} جم أكل لسه بيتهضم${PRD.ex?'، ورياضة بتزوّد مفعول الإنسولين':''}. أقل رقم متوقع ~${f(Math.max(40,Math.round(PRD.min.v)))} الساعة ${new Date(PRD.min.t).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}.</p><p><b>صباع دلوقتي.</b> لو تأكد: حوالي <b>${f(need)} جم كارب سريع</b> يمنع الهبوط. ومتدّيش أنسولين.</p></div>`);lnNow('pm'+Math.floor(now/9e5),'هبوط متوقع خلال '+mins+' دقيقة','دلوقتي '+v+'. افتح التطبيق: حوالي '+need+' جم كارب يمنعه.')}
- else if(TR&&TR.rate!=null&&v!=null&&v>=70&&TR.p20<70){const mins=Math.max(1,Math.round((v-70)/Math.abs(TR.rate)));cards.push(`<div class="c red"><h3>هبوط متوقع خلال ~${f(mins)} دقيقة</h3><p>دلوقتي ${f(v)} ${a} ونازل ${f(Math.round(Math.abs(TR.rate)*10)/10)} في الدقيقة، يعني بعد ٢٠ دقيقة حوالي ${f(Math.max(40,Math.round(TR.p20)))}.</p><p><b>صباع دلوقتي.</b> لو أقل من ١٠٠: ${f(Math.round(.3*S.wt))} جم سكر وقيس بعد ١٥ دقيقة. ومتدّيش أنسولين.</p></div>`);lnNow('pl'+Math.floor(now/9e5),'هبوط متوقع: '+v+' ونازل','بعد ٢٠ دقيقة حوالي '+Math.max(40,Math.round(TR.p20))+'. قيس صباع.')}
- else if(TR&&TR.rate!=null&&v!=null&&TR.rate>=2&&TR.p20>250&&v<300)cards.push(`<div class="c amb"><h3>طالع بسرعة</h3><p>${f(v)} وطالع ${f(Math.round(TR.rate*10)/10)} في الدقيقة، يعني بعد ٢٠ دقيقة حوالي ${f(Math.round(TR.p20))}. راقب، ومتصححش قبل ما يعدّي ٣ ساعات من آخر أنسولين.</p></div>`);
+ if(PRD&&lowSoon&&v!=null&&v>=70){const mins=Math.max(5,Math.round((lowSoon.t-now)/6e4)),need=Math.min(Math.round(.6*S.wt),Math.max(3,Math.ceil((95-Math.min(...PRD.pts.map(q=>q.raw)))/PRD.csf)));cards.push(`<div class="c red"><h3>هبوط متوقع خلال ~${f(mins)} دقيقة</h3><p>دلوقتي ${f(v)} ${a}. فيه ${f(Math.round(PRD.iob*10)/10)} وحدة إنسولين لسه شغالة و${f(Math.round(PRD.cob))} جم أكل لسه بيتهضم${PRD.ex?'، ورياضة بتزوّد مفعول الإنسولين':''}. أقل رقم متوقع ~${f(Math.max(40,Math.round(PRD.min.v)))} الساعة ${new Date(PRD.min.t).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'})}.</p><p><b>صباع دلوقتي.</b> لو تأكد: حوالي <b>${f(need)} جم كارب سريع</b> يمنع الهبوط. ومتدّيش أنسولين.</p></div>`);if(S.al_soon>0&&lowSoon.t-now<=S.al_soon*6e4)lnNow('pm'+Math.floor(now/9e5),'هبوط متوقع خلال '+mins+' دقيقة','دلوقتي '+v+'. افتح التطبيق: حوالي '+need+' جم كارب يمنعه.')}
+ else if(TR&&TR.rate!=null&&v!=null&&v>=70&&TR.p20<70){const mins=Math.max(1,Math.round((v-70)/Math.abs(TR.rate)));cards.push(`<div class="c red"><h3>هبوط متوقع خلال ~${f(mins)} دقيقة</h3><p>دلوقتي ${f(v)} ${a} ونازل ${f(Math.round(Math.abs(TR.rate)*10)/10)} في الدقيقة، يعني بعد 20 دقيقة حوالي ${f(Math.max(40,Math.round(TR.p20)))}.</p><p><b>صباع دلوقتي.</b> لو أقل من 100: ${f(Math.round(.3*S.wt))} جم سكر وقيس بعد 15 دقيقة. ومتدّيش أنسولين.</p></div>`);lnNow('pl'+Math.floor(now/9e5),'هبوط متوقع: '+v+' ونازل','بعد 20 دقيقة حوالي '+Math.max(40,Math.round(TR.p20))+'. قيس صباع.')}
+ else if(TR&&TR.rate!=null&&v!=null&&TR.rate>=2&&TR.p20>250&&v<300)cards.push(`<div class="c amb"><h3>طالع بسرعة</h3><p>${f(v)} وطالع ${f(Math.round(TR.rate*10)/10)} في الدقيقة، يعني بعد 20 دقيقة حوالي ${f(Math.round(TR.p20))}. راقب، ومتصححش قبل ما يعدّي 3 ساعات من آخر أنسولين.</p></div>`);
  // 1) hypo / dropping
- if(v!=null&&v<70){const g=Math.round(.3*S.wt);cards.push(`<div class="c red"><h3>هبوط: ${f(v)} ${a}</h3><p class="big">${f(g)} جم سكر</p><p>حوالي معلقة صغيرة ونص في ميه. صباع بعد ١٥ دقيقة، ولو لسه أقل من ٨٠ كرّر. من غير تمر ولا بسكوت ولا عصير كتير. ومن غير أنسولين.</p></div>`)}
- else if(v!=null&&v<100&&!cards.length&&(dir==='SingleDown'||dir==='DoubleDown'||(v<90&&fall))){cards.push(`<div class="c amb"><h3>نازل: ${f(v)} ${a}</h3><p>صباع دلوقتي. لو أقل من ٨٠: ٦ جم سكر وقيس بعد ١٥ دقيقة. لو فوق ٨٠: راقب كل ١٠ دقايق.</p></div>`)}
+ if(v!=null&&v<70){const g=Math.round(.3*S.wt);cards.push(`<div class="c red"><h3>هبوط: ${f(v)} ${a}</h3><p class="big">${f(g)} جم سكر</p><p>حوالي معلقة صغيرة ونص في ميه. صباع بعد 15 دقيقة، ولو لسه أقل من 80 كرّر. من غير تمر ولا بسكوت ولا عصير كتير. ومن غير أنسولين.</p></div>`)}
+ else if(v!=null&&v<100&&!cards.length&&(dir==='SingleDown'||dir==='DoubleDown'||(v<90&&fall))){cards.push(`<div class="c amb"><h3>نازل: ${f(v)} ${a}</h3><p>صباع دلوقتي. لو أقل من 80: 6 جم سكر وقيس بعد 15 دقيقة. لو فوق 80: راقب كل 10 دقايق.</p></div>`)}
  // 2) second part of a meal
  const cand=LOG.filter(l=>l.pl>0&&(now-l.t)/6e4>=100&&(now-l.t)/6e4<=250).slice(-1)[0];
  if(cand&&!(v!=null&&v<100)){const m=(now-cand.t)/6e4,[s1,s2]=splitLater(cand.pl,step),done=cand.u2||0,left=cand.pl-done;
   let rec=null,why='';
   if(v==null){why='مفيش قراءة حساس حديثة: قيس صباع، واكتب الرقم فوق في خانة السكر.'}
   else if(m<170&&!done){rec=v>250||(v>180&&rise)?s1:(v>=150&&v<=180&&rise)?Math.min(1,s1):0;why=`ساعتين من ${MN[cand.m]||'الوجبة'}: السكر ${f(v)} ${a}.`}
-  else if(m>=170&&left>0){rec=v>200&&!fall?(done?left:s1):0;why=`٣ ساعات من ${MN[cand.m]||'الوجبة'}: السكر ${f(v)} ${a}.`}
+  else if(m>=170&&left>0){rec=v>200&&!fall?(done?left:s1):0;why=`3 ساعات من ${MN[cand.m]||'الوجبة'}: السكر ${f(v)} ${a}.`}
   if(rec!=null||v==null){if(rec>0)ADV.p2={id:cand.t,u:rec};
-   cards.push(`<div class="c amb"><h3>الجزء التاني من ${MN[cand.m]||'الوجبة'}</h3><p>${why}</p>${rec!=null?`<p class="big">${rec>0?f(rec)+' '+(rec===1?'وحدة':'وحدات'):'مش محتاجة'}</p>`:''}${rec>0?`<button id="advP2">اتاخدت ✓ (${f(rec)})</button>`:''}${rec===0&&m<170?'<p class="small">هنبص تاني بعد ٣ ساعات من الوجبة.</p>':''}</div>`)}}
+   cards.push(`<div class="c amb"><h3>الجزء التاني من ${MN[cand.m]||'الوجبة'}</h3><p>${why}</p>${rec!=null?`<p class="big">${rec>0?f(rec)+' '+(rec===1?'وحدة':'وحدات'):'مش محتاجة'}</p>`:''}${rec>0?`<button id="advP2">اتاخدت ✓ (${f(rec)})</button>`:''}${rec===0&&m<170?'<p class="small">هنبص تاني بعد 3 ساعات من الوجبة.</p>':''}</div>`)}}
  // 3) high
  if(v!=null&&v>=250&&!cards.length){const I=iob(),since=I.last==null?999:I.last;
-  if(v<300)cards.push(`<div class="c"><h3>عالي: ${f(v)} ${a}</h3><p>تحت ٣٠٠ مفيش تصحيح بين الوجبات. ميه، وخلي التصحيح مع الوجبة الجاية.</p></div>`);
-  else if(since<180)cards.push(`<div class="c amb"><h3>عالي: ${f(v)} ${a}</h3><p>آخر أنسولين من ${f(Math.round(since))} دقيقة ولسه شغال: استنى لحد ما يكمل ٣ ساعات. اعمل كيتون بول.</p></div>`);
+  if(v<300)cards.push(`<div class="c"><h3>عالي: ${f(v)} ${a}</h3><p>تحت 300 مفيش تصحيح بين الوجبات. ميه، وخلي التصحيح مع الوجبة الجاية.</p></div>`);
+  else if(since<180)cards.push(`<div class="c amb"><h3>عالي: ${f(v)} ${a}</h3><p>آخر أنسولين من ${f(Math.round(since))} دقيقة ولسه شغال: استنى لحد ما يكمل 3 ساعات. اعمل كيتون بول.</p></div>`);
   else{const tg=S['tg_'+k],isf=S['isf_'+k];let u=Math.max(0,Math.floor(((v-tg)/isf-I.t)/step+1e-9)*step);if(night)u=Math.min(u,1);
    if(u>0)ADV.cor={u,bg:v};
-   cards.push(`<div class="c red"><h3>عالي: ${f(v)} ${a}</h3><p>عدّى ٣ ساعات من آخر أنسولين. اعمل كيتون بول أول: لو متوسط أو عالي روح الطوارئ.</p><p class="big">تصحيح ${f(u)}</p><p class="small">(${f(v)} − ${f(tg)}) ÷ ${f(isf)}${I.t>0.05?' ناقص '+f(Math.round(I.t*10)/10)+' شغال':''}${night?'، وبالليل أقصى وحدة':''}. صباع قبل الحقن.</p>${u>0?`<button id="advCor">اتاخدت ✓ (${f(u)})</button>`:''}</div>`)}}
+   cards.push(`<div class="c red"><h3>عالي: ${f(v)} ${a}</h3><p>عدّى 3 ساعات من آخر أنسولين. اعمل كيتون بول أول: لو متوسط أو عالي روح الطوارئ.</p><p class="big">تصحيح ${f(u)}</p><p class="small">(${f(v)} − ${f(tg)}) ÷ ${f(isf)}${I.t>0.05?' ناقص '+f(Math.round(I.t*10)/10)+' شغال':''}${night?'، وبالليل أقصى وحدة':''}. صباع قبل الحقن.</p>${u>0?`<button id="advCor">اتاخدت ✓ (${f(u)})</button>`:''}</div>`)}}
  const ur=EV.filter(e=>e.k==='urine'&&now-e.t<6*36e5).sort((x,y)=>y.t-x.t)[0];
  if(ur&&((ur.nit==='pos')||['75','500'].includes(ur.leu)))cards.push(`<div class="c amb"><h3>احتمال التهاب بول</h3><p>الشريط فيه ${ur.nit==='pos'?'نيتريت':''}${ur.nit==='pos'&&['75','500'].includes(ur.leu)?' و':''}${['75','500'].includes(ur.leu)?'كرات بيضا':''}. الدكتورة لمزرعة بول. الالتهاب بيرفع السكر، فراقب أكتر.</p></div>`);
  if(ur&&ur.ket&&ur.ket!=='neg'){const hi=ur.ket!=='+';cards.unshift(`<div class="c ${hi?'red':'amb'}"><h3>كيتون في البول ${esc(ur.ket)}</h3><p>${hi?'متوسط أو عالي: كلّم الدكتورة دلوقتي أو روح الطوارئ، خصوصاً لو فيه ترجيع أو وجع بطن أو نهجان أو نعاس.':'خفيف: ميه كتير، ومتفوّتوش أي جرعة أنسولين، وأعيدوا الشريط بعد ساعتين. لو زاد أو جه ترجيع: الطوارئ.'}</p></div>`)}
  // 4) tresiba reminder
- const tk=new Date().toDateString();if(hr<2&&load('fz_tres','')!==tk)cards.push(`<div class="c"><h3>ميعاد التريسيبا</h3><p>جرعة الليل المعتادة (٣ وحدات) الساعة ١٢:٣٠.</p><button id="advTres">اتاخدت ✓</button></div>`);
+ const tk=new Date().toDateString();if(hr<2&&load('fz_tres','')!==tk)cards.push(`<div class="c"><h3>ميعاد التريسيبا</h3><p>جرعة الليل المعتادة (3 وحدات) الساعة 12:30.</p><button id="advTres">اتاخدت ✓</button></div>`);
  el.innerHTML=cards.join('');
- if(v!=null&&v<70)lnNow('lo'+Math.floor(now/9e5),'هبوط: '+v,'اديها '+Math.round(.3*S.wt)+' جم سكر وقيس بعد ١٥ دقيقة.');else if(v!=null&&v>=300)lnNow('hi'+Math.floor(now/36e5),'عالي: '+v,'افتح الحاسبة: كيتون بول، وشوف التصحيح.')}
-function drawCGM(){advise();const hb=$('hdrBg');if(hb){if(CGM&&(Date.now()-CGM.t)<15*6e4)hb.textContent=`السكر دلوقتي ${f(CGM.v)} ${ARW[CGM.d]||''}، من ${f(Math.round((Date.now()-CGM.t)/6e4))} دقيقة`;else hb.textContent='السكر + الأكل = الجرعة دلوقتي، والباقي بعد ساعتين'}const el=$('cgm');if(!NS.h){el.innerHTML='';return}
+ if(v!=null){
+  if(v<55)lnNow('ul'+Math.floor(now/3e5),'هبوط شديد: '+v,'اديها '+Math.round(.3*S.wt)+' جم سكر فوراً وقيس بعد 15 دقيقة.');
+  else if(v<S.al_lo)lnNow('lo'+Math.floor(now/9e5),'هبوط: '+v,v<70?'اديها '+Math.round(.3*S.wt)+' جم سكر وقيس بعد 15 دقيقة.':'قرّب من الهبوط: قيس صباع.');
+  else if(S.al_fast>0&&TR&&TR.rate!=null&&Math.abs(TR.rate)>=S.al_fast)lnNow('fs'+Math.floor(now/18e5),(TR.rate<0?'نازل بسرعة: ':'طالع بسرعة: ')+v,(TR.rate<0?'نازل ':'طالع ')+(Math.round(Math.abs(TR.rate)*10)/10)+' في الدقيقة. افتح التطبيق.');
+  if(v>=S.al_hi){const since=now-S.al_hiD*6e4,W=RECENT.filter(e=>e.t>=since);if(!S.al_hiD||(RECENT.length&&RECENT[0].t<=since&&W.length>=2&&W.every(e=>e.v>=S.al_hi)))lnNow('hi'+Math.floor(now/(3*36e5)),'عالي: '+v,'افتح التطبيق: كيتون بول، وشوف التصحيح.')}}
+ else if(CGM&&age>S.al_stale)lnNow('st'+Math.floor(now/36e5),'مفيش قرايات من الحساس','آخر قراية من '+Math.round(age)+' دقيقة. اتأكد إن موبايلها معاه نت وجنبها.')}
+function drawCGM(){advise();const hb=$('hdrBg');if(hb)hb.textContent=new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});const el=$('cgm');if(!NS.h){el.innerHTML='';return}
  if(!CGM){el.innerHTML='<span>الحساس: لسه مفيش قراءة</span>';return}
  const age=Math.round((Date.now()-CGM.t)/6e4),a=ARW[CGM.d]||'';
  const w=age>=12?'القراءة قديمة: الحساس أو الموبايل بتاعها مش باعت. قيس بالصباع.':(CGM.d==='DoubleUp'||CGM.d==='DoubleDown')?'السهم سريع: أكّد بالصباع قبل الحقن.':CGM.v<80||CGM.v>300?'الرقم بعيد: أكّد بالصباع قبل الحقن.':'';
  el.innerHTML=`<span>الحساس: <b style="font-size:22px">${f(CGM.v)}</b> ${a} من ${f(age)} دقيقة</span>${w?`<span class="w">${w}</span>`:''}`}
-function drawSync(){const el=$('sync');if(!NS.h){el.className='small';el.textContent='الجرعات متسجلة على الموبايل ده بس. اربط من الإعدادات علشان تتزامن.';return}
+function drawSync(){drawSync0();const a=$('sync'),b=$('pConn');if(a&&b){b.textContent='السيرفر: '+a.textContent;b.style.color=a.className==='bad'?'var(--warn)':a.className==='ok'?'var(--ok)':''}}
+function drawSync0(){const el=$('sync');if(!NS.h){el.className='small';el.textContent='الجرعات متسجلة على الموبايل ده بس. اربط من الإعدادات علشان تتزامن.';return}
  const pend=LOG.filter(x=>x.pend||x.dirty).length;
- if(SYNC.ok){el.className='ok';el.textContent='متزامن ✓ آخر تحديث '+new Date(SYNC.at).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})+(pend?` (${f(pend)} مستني يتبعت)`:'')}
+ if(SYNC.ok){el.className='ok';el.textContent='متزامن ✓ آخر تحديث '+new Date(SYNC.at).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'})+(pend?` (${f(pend)} مستني يتبعت)`:'')}
  else if(SYNC.ok===false){el.className='bad';el.textContent='مش قادر يوصل للدفتر'+(SYNC.err.includes('401')?': الباسورد غلط.':': هيحاول تاني لوحده.')+(pend?` ${f(pend)} جرعة مستنية تتبعت.`:'')}
  else{el.className='small';el.textContent='بيتصل بالدفتر...'}}
 
 function autoMeal(){const h=new Date().getHours();return h>=5&&h<13?'b':h>=13&&h<19?'l':'d'}
 function fillSettings(){SK.forEach(k=>{const e=$(k);if(k==='half')e.checked=!!S.half;else e.value=S[k]})}
-function readSettings(){SK.forEach(k=>{const e=$(k);if(k==='half')S.half=e.checked;else{const v=num(e.value);if(v!=null&&v>0)S[k]=v}});save('fz_settings',S)}
+function readSettings(){SK.forEach(k=>{const e=$(k);if(k==='half')S.half=e.checked;else{const v=num(e.value);if(v!=null&&(v>0||(k.startsWith('al_')&&v===0)))S[k]=v}});save('fz_settings',S)}
 
 function rowHTML(r,i){const pc=isPiece(FOODS[r.f]);return `<div class="row"><select data-i="${i}" class="fs" aria-label="الأكلة">${GIDX.map(([g,js])=>`<optgroup label="${g}">${js.map(j=>`<option value="${j}"${j==r.f?' selected':''}>${FOODS[j][0]}</option>`).join('')}</optgroup>`).join('')}</select><button data-i="${i}" class="fx" aria-label="شيل الأكلة">✕</button><div class="q"><div class="in"><input data-i="${i}" class="fq" inputmode="decimal" value="${r.q??''}" placeholder="${pc?'العدد':'الوزن'}" aria-label="الكمية"><small>${pc?'قطعة':'جرام'}</small></div><span><b>${f(Math.round(rowCarb(r)))}</b> جم كارب</span></div></div>`}
 function isPiece(x){return x[2]>0||x[0].includes('(قطعة)')||x[0].includes('(حبة)')||x[0].includes('(معلقة')||x[0].includes('(كوباية)')||x[0].includes('(مربع)')||x[0].includes('(شريحة)')||x[0].includes('(قرص)')}
@@ -550,25 +759,25 @@ function iob(){const dur=S.dur*60,now=Date.now();let t=0,last=null;
 function giveHTML(now,later,all){const et=new Date(Date.now()+(st.pm||0)*6e4);return `<div class="gv"><label for="eatT" style="color:#fff">الأكل الساعة (تقدر تغيّره)</label><input id="eatT" type="time" value="${pad(et.getHours())}:${pad(et.getMinutes())}"><label for="actU" style="color:#fff">اللي اتاخد فعلاً (وحدات)</label><input id="actU" inputmode="decimal" value="${now}"><button id="give" data-u="${now}" data-l="${later}" data-a="${all}">اتاخدت ✓ سجّل</button><p class="small" style="color:#fff;opacity:.85">لو ادّيت رقم غير المقترح، غيّره قبل ما تسجل.${later>0?' الباقي هيتحسب من اللي اتاخد فعلاً.':''}</p></div>`}
 function splitLater(L,step){if(L<=2)return[L,0];const a=Math.ceil(L/2/step)*step;return[a,L-a]}
 function laterHTML(L,step){const[a,b]=splitLater(L,step);
- if(!b)return `<div class="later"><h3>بعد ساعتين: لحد ${f(L)} على حسب الحساس</h3><table><tr><td>فوق ١٨٠ وطالع</td><td>${f(L)}</td></tr><tr><td>١٥٠–١٨٠ وطالع</td><td>${f(rnd(L/2,step,'down'))}</td></tr><tr><td>ثابت أو نازل أو أقل من ١٥٠</td><td>ولا حاجة</td></tr></table></div>`;
- return `<div class="later"><h3>الباقي (لحد ${f(L)}) على مرتين، مش مرة واحدة</h3><table><tr><td><b>بعد ساعتين</b>: فوق ١٨٠ وطالع، أو فوق ٢٥٠</td><td>${f(a)}</td></tr><tr><td>١٥٠–١٨٠ وطالع</td><td>${f(Math.min(1,a))}</td></tr><tr><td>ثابت أو نازل أو أقل من ١٥٠</td><td>ولا حاجة</td></tr><tr><td><b>بعد ٣ ساعات</b>: لسه فوق ٢٠٠ ومش نازل</td><td>${f(b)}</td></tr></table><p class="small" style="color:#fff">الحاسبة هتفكرك بالمواعيد دي فوق لو مفتوحة.</p></div>`}
+ if(!b)return `<div class="later"><h3>بعد ساعتين: لحد ${f(L)} على حسب الحساس</h3><table><tr><td>فوق 180 وطالع</td><td>${f(L)}</td></tr><tr><td>150–180 وطالع</td><td>${f(rnd(L/2,step,'down'))}</td></tr><tr><td>ثابت أو نازل أو أقل من 150</td><td>ولا حاجة</td></tr></table></div>`;
+ return `<div class="later"><h3>الباقي (لحد ${f(L)}) على مرتين، مش مرة واحدة</h3><table><tr><td><b>بعد ساعتين</b>: فوق 180 وطالع، أو فوق 250</td><td>${f(a)}</td></tr><tr><td>150–180 وطالع</td><td>${f(Math.min(1,a))}</td></tr><tr><td>ثابت أو نازل أو أقل من 150</td><td>ولا حاجة</td></tr><tr><td><b>بعد 3 ساعات</b>: لسه فوق 200 ومش نازل</td><td>${f(b)}</td></tr></table><p class="small" style="color:#fff">الحاسبة هتفكرك بالمواعيد دي فوق لو مفتوحة.</p></div>`}
 function rnd(x,step,mode){return mode==='down'?Math.floor(x/step+1e-9)*step:Math.round(x/step)*step}
 
 function calc(){calc0();advise();if(st.flash&&Date.now()<st.flashT)$('res').insertAdjacentHTML('beforeend',st.flash)}
 function calc0(){
  readSettings();
- const hr3=EV.some(e=>e.k==='hypo'&&Date.now()-e.t<3*36e5)||RECENT.some(e=>Date.now()-e.t<3*36e5&&e.v<70);$('hypo').checked=hr3;$('hypoNote').textContent=hr3?'حصل هبوط في آخر ٣ ساعات (من الحساس أو السجل): التصحيح هيتقسم نصين.':'';
+ const hr3=EV.some(e=>e.k==='hypo'&&Date.now()-e.t<3*36e5)||RECENT.some(e=>Date.now()-e.t<3*36e5&&e.v<70);$('hypo').checked=hr3;$('hypoNote').textContent=hr3?'حصل هبوط في آخر 3 ساعات (من الحساس أو السجل): التصحيح هيتقسم نصين.':'';
  const k=autoMeal(),meal=st.meal||k;
  const h=new Date().getHours(),night=h>=21||h<6;
- $('mealNote').textContent='المعاملات ماشية بالساعة مش باسم الوجبة: دلوقتي معاملات '+{b:'الصبح (٦ص–١ض)',l:'الضهر (١–٧م)',d:'الليل (٧م–٦ص)'}[k]+'.';
+ $('mealNote').textContent='المعاملات ماشية بالساعة مش باسم الوجبة: دلوقتي معاملات '+{b:'الصبح (6ص–1ض)',l:'الضهر (1–7م)',d:'الليل (7م–6ص)'}[k]+'.';
  document.querySelectorAll('#meal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===meal));
  const C=carbs(),FL=fatLevel();$('carbTot').textContent=f(Math.round(C))+' جم';
- $('fatTot').textContent='الدهون: '+['قليلة','متوسطة','كتير'][FL.lv]+' (~'+f(Math.round(FL.g))+' جم)'+(FL.lv?(FL.lv===2?' ← الجرعة هتتقسم: ~٤٠٪ دلوقتي والباقي بعد ساعتين':' ← الجرعة هتتقسم: ثلثين دلوقتي وتلت بعد ساعتين'):' ← الجرعة كلها قبل الأكل');
+ $('fatTot').textContent='الدهون: '+['قليلة','متوسطة','كتير'][FL.lv]+' (~'+f(Math.round(FL.g))+' جم)'+(FL.lv?(FL.lv===2?' ← الجرعة هتتقسم: ~40% دلوقتي والباقي بعد ساعتين':' ← الجرعة هتتقسم: ثلثين دلوقتي وتلت بعد ساعتين'):' ← الجرعة كلها قبل الأكل');
  const I=iob();$('iobLog').textContent=I.t>0.05?`إنسولين لسه شغال: ~${f(Math.round(I.t*10)/10)} وحدة (آخر حقنة من ${f(Math.round(I.last))} دقيقة).`:'مفيش إنسولين سريع شغال حسب المسجل.';
  const bg=num($('bg').value),R=$('res');
  if(bg==null){R.innerHTML=st.flash&&Date.now()<st.flashT?'':'<h3>اكتب السكر علشان تطلع الجرعة</h3>';return}
  const icr=S['icr_'+k],isf=S['isf_'+k],tg=S['tg_'+k],step=S.half?.5:1,w=S.wt;
- if(bg<70){const g=Math.round(.3*w);R.innerHTML=`<h3>هبوط: من غير إنسولين</h3><div class="n">٠</div><div class="alert">اديها ${f(g)} جم سكر بس (حوالي معلقة صغيرة ونص في ميه). صباع بعد ١٥ دقيقة. لو لسه أقل من ٨٠ كرر. متدّيش تمر ومعمول وبسكوت.</div><p>بعد ما السكر يطلع فوق ١٠٠، احسب الوجبة من جديد.</p>`;return}
+ if(bg<70){const g=Math.round(.3*w);R.innerHTML=`<h3>هبوط: من غير إنسولين</h3><div class="n">0</div><div class="alert">اديها ${f(g)} جم سكر بس (حوالي معلقة صغيرة ونص في ميه). صباع بعد 15 دقيقة. لو لسه أقل من 80 كرر. متدّيش تمر ومعمول وبسكوت.</div><p>بعد ما السكر يطلع فوق 100، احسب الوجبة من جديد.</p>`;return}
  const food=C/icr;let corr=(bg-tg)/isf;
  const notes=[];
  if($('hypo').checked&&corr>0){corr/=2;notes.push('التصحيح اتقسم نصين علشان الهبوط الأخير.')}
@@ -581,9 +790,9 @@ function calc0(){
  if(C<1){R.innerHTML=`<h3>ضيف الأكل علشان تطلع الجرعة</h3><p>لو عايز تسجّل تصحيح أو جرعة اتاخدت، استخدم زرار <b>+ سجّل جرعة</b> تحت رسم السكر. والتنبيهات فوق بتقولك لو محتاجة تصحيح.</p>`;return}
  if(false){
   const hrs=I.last==null?99:I.last/60;
-  if(bg<300||hrs<3){R.innerHTML=`<h3>تصحيح من غير أكل</h3><div class="n">٠</div><p>${bg<300?'السكر أقل من ٣٠٠: مفيش تصحيح بين الوجبات. خلّيه مع الوجبة الجاية.':'آخر حقنة من أقل من ٣ ساعات: استنى، والإنسولين اللي شغال هيكمل.'}</p>${bg>=250?'<div class="alert">فوق ٢٥٠ من ساعات؟ اعمل كيتون بول.</div>':''}`;return}
+  if(bg<300||hrs<3){R.innerHTML=`<h3>تصحيح من غير أكل</h3><div class="n">0</div><p>${bg<300?'السكر أقل من 300: مفيش تصحيح بين الوجبات. خلّيه مع الوجبة الجاية.':'آخر حقنة من أقل من 3 ساعات: استنى، والإنسولين اللي شغال هيكمل.'}</p>${bg>=250?'<div class="alert">فوق 250 من ساعات؟ اعمل كيتون بول.</div>':''}`;return}
   let u=Math.max(0,rnd(corrNet,step,'down'));if(night)u=Math.min(u,1);
-  R.innerHTML=`<h3>تصحيح بس</h3><div class="n">${f(u)}</div><p>وحدة. صباع بعد ٣ ساعات.${night?' بالليل أقصى تصحيح وحدة واحدة.':''}</p><div class="alert">فوق ٣٠٠: اعمل كيتون بول. متوسط أو عالي: الطوارئ.</div>${giveHTML(u,0,u)}`;return}
+  R.innerHTML=`<h3>تصحيح بس</h3><div class="n">${f(u)}</div><p>وحدة. صباع بعد 3 ساعات.${night?' بالليل أقصى تصحيح وحدة واحدة.':''}</p><div class="alert">فوق 300: اعمل كيتون بول. متوسط أو عالي: الطوارئ.</div>${giveHTML(u,0,u)}`;return}
  let all=Math.max(0,rnd(total,step,mode));
  if(all>S.mx){warn=`الجرعة المحسوبة (${f(all)}) أكبر من أقصى جرعة (${f(S.mx)}). اتأكد من الكارب، وقلّل الأكل، أو كلّم الدكتورة.`;all=S.mx}
  const fat=FL.lv;let now=all,later=0;
@@ -591,9 +800,9 @@ function calc0(){
  if(fat===2){now=Math.max(step,rnd(all*.4,step,'near'));later=all-now}
  if(all===0)now=0;
  const pm=bg<100?0:fat===2?5:bg>250?20:15,pre=pm?'قبل الأكل بـ'+f(pm)+' دقيقة':'مع أول لقمة';st.pm=pm;
- if(bg>=300)notes.push('فوق ٣٠٠: اعمل كيتون بول.');
+ if(bg>=300)notes.push('فوق 300: اعمل كيتون بول.');
  if(bg<100)notes.push('السكر قليل: احقن مع أول لقمة، ولو أكلت أقل من المحسوب كلّمني بالحسبة الجديدة.');
- if(night)notes.push('بالليل: التقريب لتحت، والتريسيبا بتنزّلها ~١٠٠ لحد الصبح.');
+ if(night)notes.push('بالليل: التقريب لتحت، والتريسيبا بتنزّلها ~100 لحد الصبح.');
  notes.push('لو أكلت أقل من المحسوب: الجزء التاني يقل بنفس النسبة. لو مش متأكدين هتاكل قد إيه: احقن بعد الأكل على اللي اتاكل فعلاً.');
  R.innerHTML=`<h3>دلوقتي (${pre})</h3><div class="n">${f(now)}</div><p>${now===1?'وحدة':'وحدات'}</p>
  ${later>0?laterHTML(later,step):''}
@@ -606,53 +815,92 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const MN={b:'فطار',l:'غدا',d:'عشا',s:'سناك',c:'تصحيح'};
 function confirmDel(b){if(b.dataset.c){return true}b.dataset.c=1;b.textContent='متأكد؟';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='شيل'}},4000);return false}
 function bgClass(v){return v==null?'':v<70||v>250?'bad':v<=180?'ok':''}
-function drawLog(){const L=LOG.slice(-14).reverse();$('log').innerHTML=L.length?L.map(l=>{const d=new Date(l.t);return `<li><div class="hd"><span>${esc(MN[l.m]||'')} ${d.toLocaleDateString('ar-EG',{weekday:'short'})} ${d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}: ${f(l.u)} وحدة${l.bg!=null?' على '+f(l.bg):''}${l.c?'، '+f(Math.round(l.c))+' جم':''}${l.bg2!=null?` ← <span class="${bgClass(l.bg2)}">${f(l.bg2)} بعد ساعتين</span>`:''}</span><button data-t="${l.t}">شيل</button></div>${l.it?`<div class="small">${esc(l.it)}</div>`:''}
-<div class="fl"><div><label>الجرعة اللي اتاخدت</label><input data-t="${l.t}" data-k="u" inputmode="decimal" value="${l.u??''}"></div><div><label>الباقي المقترح</label><input data-t="${l.t}" data-k="pl" inputmode="decimal" value="${l.pl||''}" placeholder="٠"></div><div><label>السكر بعد ساعتين${l.bg2a?' (من الحساس)':''}</label><input data-t="${l.t}" data-k="bg2" inputmode="decimal" value="${l.bg2??''}"></div>
+let LDAY=null;
+const BADGE={meal:['أكل','#e4572e'],cor:['جرعة','#5b3fd6'],tres:['قاعدي','#0b7a4b'],finger:['صباع','#7c3aed'],hypo:['هبوط','#b42318'],sleep:['نوم','#334155'],wake:['صحيان','#334155'],ex:['رياضة','#0b7a4b'],urine:['بول','#a16207'],med:['دوا','#0e7490'],sick:['تعب','#c2410c'],lab:['تحليل','#be185d'],body:['وزن','#475569'],note:['ملاحظة','#64748b'],adj:['تعديل','#5b3fd6']};
+function itemHead(b,title,sub,t,extra){const[bn,bc]=BADGE[b]||['—','#64748b'];return `<summary><span class="bd" style="--bc:${bc}">${bn}</span><span><span class="tt">${title}</span>${sub?`<br><span class="sb">${sub}</span>`:''}</span><span class="tm">${hm(t)}${extra||''}</span></summary>`}
+function mealItem(l){const tot=(+l.u||0)+(+l.u2||0),sub=[l.c?f(Math.round(l.c))+' جم كارب':'',l.bg!=null?'على '+f(l.bg):'',l.bg2!=null?`<span class="${bgClass(l.bg2)}">${f(l.bg2)} بعد ساعتين</span>`:'',l.c&&l.it?esc(l.it):''].filter(Boolean).join('، ');
+ return `<li><details data-key="l${l.t}">${itemHead(l.c>0?'meal':'cor',`${esc(MN[l.m]||'جرعة')}: ${f(l.u)}${l.u2?' + '+f(l.u2):''} ${tot===1?'وحدة':'وحدات'}`,sub,l.t,l.pend?' ⏳':'')}<div class="inner"><div class="fl"><div><label>الجرعة اللي اتاخدت</label><input data-t="${l.t}" data-k="u" inputmode="decimal" value="${l.u??''}"></div><div><label>الباقي المقترح</label><input data-t="${l.t}" data-k="pl" inputmode="decimal" value="${l.pl||''}" placeholder="0"></div><div><label>السكر بعد ساعتين${l.bg2a?' (من الحساس)':''}</label><input data-t="${l.t}" data-k="bg2" inputmode="decimal" value="${l.bg2??''}"></div>
 <div><label>الجزء التاني (وحدات)${l.pl?' مقترح لحد '+f(l.pl):''}</label><input data-t="${l.t}" data-k="u2" inputmode="decimal" value="${l.u2??''}"></div>
 <div><label>علاج هبوط (إيه وكام)</label><input data-t="${l.t}" data-k="hy" value="${esc(l.hy)}"></div>
-<div><label>ملاحظة</label><input data-t="${l.t}" data-k="nt" value="${esc(l.nt)}" placeholder="تعبانة، أكلت أقل..."></div></div></li>`}).join(''):'<li class="small">لسه مفيش.</li>'}
+<div><label>ملاحظة</label><input data-t="${l.t}" data-k="nt" value="${esc(l.nt)}" placeholder="تعبانة، أكلت أقل..."></div></div>${PHC[l.t]?`<img class="lth" src="${PHC[l.t]}" alt="صورة الوجبة">`:''}<div class="hd"><label class="phb">${PHC[l.t]?'غيّر الصورة':'ضيف صورة'}<input type="file" accept="image/*" data-pht="${l.t}" hidden></label><button data-t="${l.t}">شيل</button></div></div></details></li>`}
+function evItem(e){const u=e.k==='urine',title=u?'شريط بول':esc(evText(e)),sub=u?esc(evText(e)):'';
+ return `<li><details data-key="e${e.t}${e.k}">${itemHead(e.k,title,sub,e.t,e.pend?' ⏳':'')}<div class="inner"><div class="hd"><button data-et="${e.t}" data-ek="${e.k}">شيل</button></div></div></details></li>`}
+function drawLog(){const el=$('log');if(!el)return;const today=dayStart(Date.now()),ds=LDAY??today,de=ds+D;
+ $('dLbl').textContent=ds===today?'النهارده':ds===dayStart(today-12*36e5)?'امبارح':new Date(ds).toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'numeric'});
+ const nx=document.querySelector('[data-dd="1"]');if(nx)nx.disabled=ds>=today;
+ const open=new Set([...el.querySelectorAll('details[open]')].map(d=>d.dataset.key));
+ const items=LOG.filter(l=>l.t>=ds&&l.t<de).map(l=>({t:l.t,l})).concat(EV.filter(e=>e.t>=ds&&e.t<de&&e.k!=='pf'&&!e.imp).map(e=>({t:e.t,e}))).sort((a,b)=>b.t-a.t);
+ const L=LOG.filter(l=>l.t>=ds&&l.t<de),ri=L.reduce((s,l)=>s+(+l.u||0)+(+l.u2||0),0),cb=L.reduce((s,l)=>s+(+l.c||0),0),tb=EV.filter(e=>e.k==='tres'&&e.t>=ds&&e.t<de).reduce((s,e)=>s+(+e.u||0),0),R=RECENT.filter(e=>e.t>=ds&&e.t<de);
+ $('dSum').textContent=`سريع ${f(ri)} وحدة، قاعدي ${f(tb)}، كارب ${f(Math.round(cb))} جم${R.length>=12?`، في النطاق ${f(Math.round(100*R.filter(e=>e.v>=70&&e.v<=180).length/R.length))}%`:''}`;
+ el.innerHTML=items.length?items.map(it=>it.l?mealItem(it.l):evItem(it.e)).join(''):'<li class="emp">مفيش حاجة متسجلة اليوم ده.<br>دوس + تحت علشان تسجّل.</li>';
+ open.forEach(k=>{const d=el.querySelector(`details[data-key="${k}"]`);if(d)d.open=true})}
+function toast(m){const t=$('toast');if(!t)return;t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},5000)}
+function ovOpen(id){$(id).hidden=false;if(!history.state||!history.state.ov)history.pushState({ov:1},'')}
+function ovHide(){PRESET=null;$('sheet').hidden=true;$('mealP').hidden=true;$('qa').innerHTML='';$('evf').innerHTML=''}
+function ovClose(){if(history.state&&history.state.ov)history.back();else ovHide()}
+window.addEventListener('popstate',ovHide);
+function openSheet(){$('evb').hidden=false;$('qa').innerHTML='';$('evf').innerHTML='';$('shT').textContent='سجّل';ovOpen('sheet')}
+function drawFlt(){const s=$('fltSt');if(s)s.textContent=UI.flt?'شغال':'مقفول'}
+function drawProfile(){if(!$('pNm'))return;$('pNm').textContent=PF.name||'لسه مفيش اسم';$('pAv').textContent=(PF.name||'؟').trim().charAt(0)||'؟';const bits=[];
+ if(PF.dob){const a=Math.floor((Date.now()-Date.parse(PF.dob))/(365.25*D));if(a>=0)bits.push(f(a)+' '+(a>=3&&a<=10?'سنين':'سنة'))}
+ bits.push(f(S.wt)+' كجم');const ht=load('fz_ht','');if(ht)bits.push(f(ht)+' سم');
+ if(PF.dx){const m=Math.floor((Date.now()-Date.parse(PF.dx))/(30.44*D));bits.push('سكر نوع أول من '+(m<1?'أقل من شهر':m===1?'شهر':m===2?'شهرين':f(m)+' '+(m<=10?'شهور':'شهر')))}
+ $('pInfo').textContent=bits.join('، ')}
 
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+
+document.addEventListener('click',e=>{
+ if(e.target.id==='sheet'){ovClose();return}
+
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='fab'){openSheet();return}
+ if(b.id==='fltBtn'){const W=window.Capacitor?.Plugins?.FzWatch;if(!W||!window.Capacitor.isNativePlatform()){toast('الزرار العايم شغال في تطبيق الموبايل بس');return}UI.flt=UI.flt?0:1;try{localStorage.setItem('fz_ui',JSON.stringify(UI))}catch(x){}W.floatOn({on:!!UI.flt}).then(r=>{if(r&&r.need)toast('اسمح للتطبيق بالظهور فوق التطبيقات، وارجع دوس تاني')}).catch(()=>{});drawFlt();return}
+ if(b.dataset.sh==='meal'){$('sheet').hidden=true;$('evf').innerHTML='';ovOpen('mealP');autoBG();calc();return}
+ if(b.dataset.sh==='ins'){qaForm('r');return}
+ if(b.id==='shX'||b.id==='mealX'){ovClose();return}
+ if(b.dataset.dd){const today=dayStart(Date.now());LDAY=Math.min(today,dayStart((LDAY??today)+(+b.dataset.dd)*D+12*36e5));drawLog();return}
  if(b.closest('#meal')){st.meal=b.dataset.v;calc()}
  else if(b.closest('#snacks')){$('direct').value=b.dataset.g;st.rows=[];drawRows();if(!st.meal)st.meal='s';calc()}
  else if(b.id==='add'){st.rows.push({f:0,q:''});drawRows();calc()}
  else if(b.classList.contains('fx')){st.rows.splice(+b.dataset.i,1);drawRows();calc()}
- else if(b.id==='give'){const k0=st.meal||autoMeal();const au=num($('actU')?.value),u0=au!=null&&au>=0?au:+b.dataset.u,pl0=+(b.dataset.l||0)>0?Math.max(0,+(b.dataset.a||0)-u0):0;LOG.push({t:Date.now(),u:u0,rec:+b.dataset.u,bg:num($('bg').value),c:carbs(),m:k0,fl:fatLevel().lv,pl:pl0,it:st.rows.filter(r=>num(r.q)).map(r=>FOODS[r.f][0].replace(/ \(.*\)/,'')+' '+r.q).join('، ')});LOG[LOG.length-1].gt=bgAuto?'Sensor':'Finger';{const tv=$('eatT')?.value;if(tv){const[hh,mm]=tv.split(':').map(Number),d=new Date();d.setHours(hh,mm,0,0);if(d.getTime()<Date.now()-12*36e5)d.setDate(d.getDate()+1);LOG[LOG.length-1].eat=d.getTime();if(d.getTime()-Date.now()>60000)lnAt(d.getTime(),'وقت الأكل','وقت الأكل دلوقتي.')}}lnMeal(LOG[LOG.length-1]);if(NS.h)LOG[LOG.length-1].pend=1;LOG=LOG.slice(-80);save('fz_log',LOG);sync();$('xu').value='';$('xm').value='';$('bg').value='';$('direct').value='';$('hypo').checked=false;bgAuto=false;st.rows=[{f:0,q:''}];st.meal=null;drawRows();drawLog();const tt=new Date(Date.now()+2*36e5).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});st.flash=`<div class="alert">اتسجلت ✓${LOG[LOG.length-1].eat&&LOG[LOG.length-1].eat-Date.now()>60000?' كُلي الساعة '+new Date(LOG[LOG.length-1].eat).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})+'.':''} التطبيق هيفكرك بعد ساعتين (${tt}).</div>`;st.flashT=Date.now()+6e5;calc()}
- else if(b.closest('#log .hd')){const l=LOG.find(x=>x.t==b.dataset.t);if(l&&!confirmDel(b))return;LOG=LOG.filter(x=>x!==l);save('fz_log',LOG);drawLog();calc();if(l&&l.id&&NS.h)(async()=>{try{await api('/api/v1/treatments/'+l.id,{method:'DELETE'});if(l.u2id)await api('/api/v1/treatments/'+l.u2id,{method:'DELETE'})}catch(e){}sync()})()}
+ else if(b.id==='give'){const k0=st.meal||autoMeal();const au=num($('actU')?.value),u0=au!=null&&au>=0?au:+b.dataset.u,pl0=+(b.dataset.l||0)>0?Math.max(0,+(b.dataset.a||0)-u0):0;LOG.push({t:Date.now(),u:u0,rec:+b.dataset.u,bg:num($('bg').value),c:carbs(),m:k0,fl:fatLevel().lv,pl:pl0,it:st.rows.filter(r=>num(r.q)).map(r=>FOODS[r.f][0].replace(/ \(.*\)/,'')+' '+r.q).join('، ')});LOG[LOG.length-1].gt=bgAuto?'Sensor':'Finger';{const tv=$('eatT')?.value;if(tv){const[hh,mm]=tv.split(':').map(Number),d=new Date();d.setHours(hh,mm,0,0);if(d.getTime()<Date.now()-12*36e5)d.setDate(d.getDate()+1);LOG[LOG.length-1].eat=d.getTime();if(d.getTime()-Date.now()>60000)lnAt(d.getTime(),'وقت الأكل','وقت الأكل دلوقتي.')}}lnMeal(LOG[LOG.length-1]);if(st.img){phSave(LOG[LOG.length-1].t,st.img);st.img=null;$('mealPhP').hidden=true}if(NS.h)LOG[LOG.length-1].pend=1;LOG=LOG.slice(-80);save('fz_log',LOG);sync();$('xu').value='';$('xm').value='';$('bg').value='';$('direct').value='';$('hypo').checked=false;bgAuto=false;st.rows=[{f:0,q:''}];st.meal=null;drawRows();drawLog();const tt=new Date(Date.now()+2*36e5).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'});st.flash=`<div class="alert">اتسجلت ✓${LOG[LOG.length-1].eat&&LOG[LOG.length-1].eat-Date.now()>60000?' كُلي الساعة '+new Date(LOG[LOG.length-1].eat).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'})+'.':''} التطبيق هيفكرك بعد ساعتين (${tt}).</div>`;st.flashT=Date.now()+6e5;calc();const msg=st.flash.replace(/<[^>]+>/g,'');st.flash=null;ovClose();toast(msg);drawLive()}
+ else if(b.closest('#log .hd')&&b.dataset.t){const l=LOG.find(x=>x.t==b.dataset.t);if(l&&!confirmDel(b))return;LOG=LOG.filter(x=>x!==l);save('fz_log',LOG);drawLog();calc();if(l&&l.id&&NS.h)(async()=>{try{await api('/api/v1/treatments/'+l.id,{method:'DELETE'});if(l.u2id)await api('/api/v1/treatments/'+l.u2id,{method:'DELETE'})}catch(e){}sync()})()}
  else if(b.id==='advP2'&&ADV.p2){const l=LOG.find(x=>x.t==ADV.p2.id);if(l){l.u2=(l.u2||0)+ADV.p2.u;l.t2=Date.now();save('fz_log',LOG);drawLog();calc();(async()=>{await setPart2(l);await putOne(l);save('fz_log',LOG);drawSync()})()}}
  else if(b.id==='advCor'&&ADV.cor){LOG.push({t:Date.now(),u:ADV.cor.u,bg:ADV.cor.bg,gt:'Sensor',c:0,m:'c',it:'تصحيح بين الوجبات',pend:NS.h?1:undefined});save('fz_log',LOG);drawLog();calc();sync()}
  else if(b.id==='advTres'){save('fz_tres',new Date().toDateString());advise()}
  else if(b.closest('#evb')){evForm(b.dataset.ev)}
- else if(b.id==='evX'){$('evf').innerHTML=''}
- else if(b.id==='evSave'){const e=evRead(b.dataset.k);if(!e){b.textContent='كمّل البيانات الأول';return}if(NS.h)e.pend=1;EV.push(e);save('fz_ev',EV);applyBody();
-  if(e.k==='tres'&&new Date(e.t).getHours()<3)save('fz_tres',new Date().toDateString());$('evf').innerHTML='';drawEv();advise();(async()=>{await evPush(e);save('fz_ev',EV);drawEv()})()}
- else if(b.closest('#evl')){const e=EV.find(x=>x.t==b.dataset.et&&x.k==b.dataset.ek);if(e&&!confirmDel(b))return;EV=EV.filter(x=>x!==e);save('fz_ev',EV);drawEv();if(e&&e.id&&NS.h)api('/api/v1/treatments/'+e.id,{method:'DELETE'}).catch(()=>{})}
+ else if(b.id==='evX'){ovClose()}
+ else if(b.id==='evSave'){const e=evRead(b.dataset.k);if(!e){b.textContent='كمّل البيانات الأول';return}const wk=e.wk;delete e.wk;if(NS.h)e.pend=1;EV.push(e);if(wk){const w={t:wk,k:'wake'};if(NS.h)w.pend=1;EV.push(w);(async()=>{await evPush(w);save('fz_ev',EV);drawEv()})()}save('fz_ev',EV);applyBody();
+  if(e.k==='tres'&&new Date(e.t).getHours()<3)save('fz_tres',new Date().toDateString());ovClose();toast('اتسجل ✓ '+(EVN[e.k]||''));drawEv();advise();(async()=>{await evPush(e);save('fz_ev',EV);drawEv()})()}
+ else if(b.dataset.et&&b.dataset.ek){const e=EV.find(x=>x.t==b.dataset.et&&x.k==b.dataset.ek);if(e&&!confirmDel(b))return;EV=EV.filter(x=>x!==e);save('fz_ev',EV);drawEv();if(e&&e.id&&NS.h)api('/api/v1/treatments/'+e.id,{method:'DELETE'}).catch(()=>{})}
  else if(b.closest('#nav')){showTab(b.dataset.tab)}
  else if(b.id==='lrnGo'){learnRun()}
  else if(b.dataset.adj){const k=b.dataset.adj,to=+b.dataset.to,from=+b.dataset.from;if(!(to>0)||Math.abs(to-from)/from>.12)return;if(!confirmDel(b))return;S[k]=to;save('fz_settings',S);fillSettings();save('fz_adj_last',Date.now());const e={t:Date.now(),k:'adj',key:k,from,to};if(NS.h)e.pend=1;EV.push(e);save('fz_ev',EV);drawEv();calc();(async()=>{await evPush(e);save('fz_ev',EV)})();learnRun()}
  else if(b.id==='pfSave'){PF={name:$('pf_name').value.trim(),dob:$('pf_dob').value,dx:$('pf_dx').value};save('fz_pf',PF);const e={t:Date.now(),k:'pf',name:PF.name,dob:PF.dob,dx:PF.dx};if(NS.h)e.pend=1;EV.push(e);save('fz_ev',EV);applyPF();b.textContent='اتحفظ ✓';(async()=>{await evPush(e);save('fz_ev',EV)})()}
- else if(b.id==='qaBtn'){qaForm('r')}
- else if(b.dataset.qt&&b.closest('#qa .seg')){qaForm(b.dataset.qt)}
- else if(b.id==='qaX'){$('qa').innerHTML=''}
+  else if(b.dataset.qt&&b.closest('#qa .seg')){qaForm(b.dataset.qt)}
+ else if(b.id==='qaX'){ovClose()}
  else if(b.id==='qaSave'){const u=num($('qa_u').value),t=Date.parse($('qa_t').value)||Date.now();if(!(u>0)){b.textContent='اكتب الوحدات';return}
   if(b.dataset.qt==='b'){const e={t,k:'tres',u};if(NS.h)e.pend=1;EV.push(e);save('fz_ev',EV);if(new Date(t).getHours()<3)save('fz_tres',new Date().toDateString());(async()=>{await evPush(e);save('fz_ev',EV);drawEv()})()}
   else{const c=num($('qa_c').value)||0,bgv=CGM&&Math.abs(CGM.t-t)<15*6e4?CGM.v:null;const l={t,u,rec:u,bg:bgv,gt:'Sensor',c,m:$('qa_m').value,it:'متسجلة يدوي'};if(NS.h)l.pend=1;LOG.push(l);LOG.sort((a,c2)=>a.t-c2.t);save('fz_log',LOG);sync()}
-  $('qa').innerHTML='';drawLog();drawEv();calc();drawLive()}
- else if(b.dataset.lh){LIVEH=+b.dataset.lh;drawLive()}
+  ovClose();toast('اتسجلت ✓ '+f(u)+' '+(u===1?'وحدة':'وحدات'));drawLog();drawEv();calc();drawLive()}
+ else if(b.dataset.lh){VW.span=+b.dataset.lh*36e5;VW.end=null;LSEL=null;drawLive()}
+ else if(b.id==='lback'){VW.end=null;drawLive()}
+ else if(b.id==='chPlus'){PRESET=null;openSheet()}
+ else if(b.id==='lpX'){POPM=null;$('lpop').hidden=true}
  else if(b.dataset.rd){REP.days=+b.dataset.rd;repLoad()}
  else if(b.id==='repR'){repLoad()}
  else if(b.id==='repP'){if(window.Capacitor?.isNativePlatform?.()){$('repMsg').textContent='الطباعة من جوه التطبيق مش متاحة: افتح https://maliorabie-maker.github.io/dose/ في Chrome، ومن التقرير دوس اطبع واختار "حفظ PDF".'}else print()}
  else if(b.id==='useCgm'){if(CGM){$('bg').value=CGM.v;bgAuto=true;calc()}}
- else if(b.id==='nsGo'){(async()=>{const u=$('nsUrl').value.trim(),s=$('nsSec').value.trim();if(!/^https:\/\//.test(u)){$('nsMsg').textContent='العنوان لازم يبدأ بـ https://';return}if(s.length<12){$('nsMsg').textContent='الباسورد ١٢ حرف على الأقل.';return}
+ else if(b.id==='nsGo'){(async()=>{const u=$('nsUrl').value.trim(),s=$('nsSec').value.trim();if(!/^https:\/\//.test(u)){$('nsMsg').textContent='العنوان لازم يبدأ بـ https://';return}if(s.length<12){$('nsMsg').textContent='الباسورد 12 حرف على الأقل.';return}
   NS={url:u,h:await sha1(s)};$('nsMsg').textContent='بيجرب...';try{await api('/api/v1/verifyauth');const v=await api('/api/v1/treatments.json?count=1');save('fz_ns',NS);$('nsSec').value='';$('nsMsg').textContent='اتربط ✓';sync();bgConfig()}catch(e){NS={url:u,h:''};$('nsMsg').textContent=String(e.message).includes('401')?'الباسورد غلط.':'مش قادر يوصل. افتح عنوان الدفتر في المتصفح الأول علشان السيرفر يصحى، وجرّب تاني بعد دقيقة.'}drawCGM();drawSync()})()}
  else if(b.id==='nsOff'){NS={url:NS.url,h:''};save('fz_ns',NS);CGM=null;$('nsMsg').textContent='اتفصل. الجرعات القديمة فاضلة على الموبايل.';drawCGM();drawSync()}
- else if(b.id==='copy'){const cut=Date.now()-3*864e5;const txt='السجل الصحي (آخر ٣ أيام)\n'+LOG.filter(l=>l.t>=cut).map(l=>{const d=new Date(l.t);return `${d.toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'numeric'})} ${d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})} | ${MN[l.m]||''} | سكر ${l.bg??'-'} | كارب ${Math.round(l.c||0)} | دهون ${['قليلة','متوسطة','كتير'][l.fl??0]} | جرعة ${l.u}${l.u2?' + '+l.u2+' بعدين':''} | بعد ساعتين ${l.bg2??'-'}${l.hy?' | هبوط: '+l.hy:''}${l.nt?' | '+l.nt:''}${l.it?' | '+l.it:''}`}).join('\n');navigator.clipboard.writeText(txt).then(()=>$('copyMsg').textContent='اتنسخ ✓ الصقه في الشات.',()=>$('copyMsg').textContent='النسخ مش متاح هنا.')}
+ else if(b.id==='copy'){const cut=Date.now()-3*864e5;const txt='السجل الصحي (آخر 3 أيام)\n'+LOG.filter(l=>l.t>=cut).map(l=>{const d=new Date(l.t);return `${d.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'short',day:'numeric',month:'numeric'})} ${d.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'})} | ${MN[l.m]||''} | سكر ${l.bg??'-'} | كارب ${Math.round(l.c||0)} | دهون ${['قليلة','متوسطة','كتير'][l.fl??0]} | جرعة ${l.u}${l.u2?' + '+l.u2+' بعدين':''} | بعد ساعتين ${l.bg2??'-'}${l.hy?' | هبوط: '+l.hy:''}${l.nt?' | '+l.nt:''}${l.it?' | '+l.it:''}`}).join('\n');navigator.clipboard.writeText(txt).then(()=>$('copyMsg').textContent='اتنسخ ✓ الصقه في الشات.',()=>$('copyMsg').textContent='النسخ مش متاح هنا.')}
  else if(b.id==='reset'){S=Object.assign({},DEF);save('fz_settings',S);fillSettings();calc()}
 });
 document.addEventListener('input',e=>{const t=e.target;if(t.closest&&t.closest('#evf')){labLive();return}if(t.id==='actU'||t.closest('#log'))return;if(t.id==='bg'){bgAuto=false;st.flash=null}
  if(t.classList.contains('fq')){st.rows[+t.dataset.i].q=t.value;t.closest('.row').querySelector('.q b').textContent=f(Math.round(rowCarb(st.rows[+t.dataset.i])))}
  calc()});
-document.addEventListener('change',e=>{const t=e.target;if(t.closest&&t.closest('#evf')){uriLive();labLive();return}
+document.addEventListener('change',e=>{const t=e.target;if(t.type==='file'&&t.files&&t.files[0]){const fl=t.files[0];phResize(fl).then(u=>{if(t.id==='mealPh'){st.img=u;const im=$('mealPhP');im.src=u;im.hidden=false}else if(t.dataset.pht){phSave(t.dataset.pht,u);const d=$('lpImg');if(d)d.innerHTML=`<img src="${u}" alt="صورة الوجبة">`;toast('الصورة اتحفظت ✓')}}).catch(()=>toast('مش قادر يقرا الصورة'));t.value='';return}if(t.id&&t.id.startsWith('ui_')){UI[t.id.slice(3)]=t.value;try{localStorage.setItem('fz_ui',JSON.stringify(UI))}catch(x){}applyUI();if(t.id==='ui_snd'||t.id==='ui_wp')bgConfig();drawLive();return}
+ if(t.id==='skinSel'){document.documentElement.dataset.skin=t.value;try{localStorage.setItem('fz_skin',t.value)}catch(x){}return}if(t.id&&t.id.startsWith('al_')){readSettings();bgConfig();return}if(t.closest&&t.closest('#evf')){uriLive();labLive();return}
  if(t.dataset.k&&t.closest('#log')){const l=LOG.find(x=>x.t==t.dataset.t);if(l){const k=t.dataset.k;if(k==='hy'||k==='nt')l[k]=t.value.trim();else{const v=num(t.value);l[k]=v;if(k==='u2')l.t2=v?Date.now():undefined}save('fz_log',LOG);calc();(async()=>{if(k==='u2')await setPart2(l);await putOne(l);save('fz_log',LOG);drawSync()})()}}
  if(t.classList.contains('fs')){st.rows[+t.dataset.i].f=+t.value;drawRows();calc()}else if(t.type==='checkbox')calc()});
 
@@ -664,8 +912,8 @@ const H=36e5,D=864e5;
 function q(a,p){if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)}
 const r0=x=>x==null||isNaN(x)?'–':f(Math.round(x));
 const r1=x=>x==null||isNaN(x)?'–':f(Math.round(x*10)/10);
-const hm=t=>new Date(t).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
-const dname=t=>new Date(t).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'numeric'});
+const hm=t=>new Date(t).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'});
+const dname=t=>new Date(t).toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'numeric'});
 function dayStart(t){const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
 function minOfDay(t){const d=new Date(t);return d.getHours()*60+d.getMinutes()}
 async function repLoad(){const el=$('t-rep');
@@ -673,7 +921,7 @@ async function repLoad(){const el=$('t-rep');
  if(REP.busy)return;REP.busy=true;REP.err='';repDraw(true);
  try{const to=Date.now(),from=dayStart(to-(REP.days-1)*D);
   const ent=await api('/api/v1/entries/sgv.json?count='+(REP.days*300+100)+'&find[date][$gte]='+from);
-  const tr=await api('/api/v1/treatments.json?count=3000&find[created_at][$gte]='+encodeURIComponent(new Date(from).toISOString()));
+  const tr=(await api('/api/v1/treatments.json?count=3000&find[eventType][$ne]=FzPhoto&find[created_at][$gte]='+encodeURIComponent(new Date(from).toISOString()))||[]).filter(d=>d.eventType!=='FzPhoto');
   REP.data={from,to,ent:(ent||[]).filter(e=>e.sgv>0).map(e=>({t:e.date,v:e.sgv})).sort((a,b)=>a.t-b.t),tr:(tr||[]).map(d=>Object.assign({},d,{t:Date.parse(d.created_at)})).sort((a,b)=>a.t-b.t)}}
  catch(e){REP.err=String(e.message||e)}finally{REP.busy=false;repDraw()}}
 function stats(E){const v=E.map(e=>e.v),n=v.length;if(!n)return null;const avg=v.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(v.reduce((a,b)=>a+(b-avg)**2,0)/n);
@@ -684,9 +932,9 @@ function nearCgm(E,t,win=10*6e4){let best=null,bd=win;for(const e of E){const d=
 const Y=(v,h,top=10,bot=30)=>{const lv=Math.log(Math.max(40,Math.min(400,v)));return top+(h-top-bot)*(1-(lv-Math.log(40))/(Math.log(400)-Math.log(40)))};
 function grid(w,h,x0){let g='';for(const[v,c]of[[54,'#b42318'],[70,'#c2410c'],[180,'#b45309'],[250,'#b42318']])g+=`<line x1="${x0}" x2="${w}" y1="${Y(v,h)}" y2="${Y(v,h)}" stroke="${c}" stroke-dasharray="3 3" stroke-width="1" opacity=".55"/><text x="${x0-4}" y="${Y(v,h)+4}" font-size="17" text-anchor="end" fill="currentColor" opacity=".75">${v}</text>`;
  g+=`<rect x="${x0}" y="${Y(180,h)}" width="${w-x0}" height="${Y(70,h)-Y(180,h)}" fill="#0b7a4b" opacity=".08"/>`;
- for(let hh=0;hh<=24;hh+=6){const x=x0+(w-x0)*hh/24;g+=`<line x1="${x}" x2="${x}" y1="8" y2="${h-30}" stroke="currentColor" opacity=".12"/><text x="${x}" y="${h-4}" font-size="17" text-anchor="middle" fill="currentColor" opacity=".75">${hh===0||hh===24?'١٢ص':hh===12?'١٢ض':hh<12?f(hh)+'ص':f(hh-12)+'م'}</text>`}return g}
+ for(let hh=0;hh<=24;hh+=6){const x=x0+(w-x0)*hh/24;g+=`<line x1="${x}" x2="${x}" y1="8" y2="${h-30}" stroke="currentColor" opacity=".12"/><text x="${x}" y="${h-4}" font-size="17" text-anchor="middle" fill="currentColor" opacity=".75">${hh===0||hh===24?'12ص':hh===12?'12ض':hh<12?f(hh)+'ص':f(hh-12)+'م'}</text>`}return g}
 function agpSVG(E){const w=680,h=300,x0=52,B=48,bins=Array.from({length:B},()=>[]);E.forEach(e=>bins[Math.floor(minOfDay(e.t)/30)%B].push(e.v));
- const P=[.05,.25,.5,.75,.95].map(p=>bins.map(b=>b.length>=2?q(b,p):(b.length?b[0]:null)));
+ const P=[.1,.25,.5,.75,.9].map(p=>bins.map(b=>b.length>=2?q(b,p):(b.length?b[0]:null)));
  const X=i=>x0+(w-x0)*(i+.5)/B;
  const band=(lo,hi,op)=>{let pts=[],back=[];for(let i=0;i<B;i++)if(P[lo][i]!=null){pts.push(`${X(i)},${Y(P[hi][i],h)}`);back.unshift(`${X(i)},${Y(P[lo][i],h)}`)}return pts.length>1?`<polygon points="${pts.concat(back).join(' ')}" fill="#1f3a93" opacity="${op}"/>`:''};
  let med='';for(let i=0;i<B;i++)if(P[2][i]!=null)med+=(med?'L':'M')+X(i)+','+Y(P[2][i],h);
@@ -702,53 +950,60 @@ function daySVG(E,T,ds){const w=680,h=230,x0=52,X=t=>x0+(w-x0)*(t-ds)/D;let p=''
   if(fz.kind==='sleep'||fz.kind==='wake')m+=`<text x="${x}" y="62" font-size="18" text-anchor="middle" fill="currentColor" opacity=".7">${fz.kind==='sleep'?'☾':'☀'}</text>`;
   if(fz.kind==='ex')m+=`<text x="${x}" y="62" font-size="16" text-anchor="middle" fill="#0b7a4b">رياضة</text>`});
  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img">${grid(w,h,x0)}<path d="${p}" fill="none" stroke="currentColor" stroke-width="2.2"/>${m}</svg>`}
-function tirBar(s){const seg=[[s.vhigh,'#b42318','فوق ٢٥٠'],[s.high,'#f59e0b','١٨١–٢٥٠'],[s.tir,'#0b7a4b','٧٠–١٨٠'],[s.low,'#e4572e','٥٤–٦٩'],[s.vlow,'#7f1d1d','تحت ٥٤']];
- return `<div class="tirw"><div class="tirb">${seg.map(([v,c])=>`<i style="height:${Math.max(v,0)}%;background:${c}"></i>`).join('')}</div><table class="tirt">${seg.map(([v,c,l])=>`<tr><td><span style="background:${c}"></span>${l}</td><td><b>${r0(v)}٪</b></td><td class="small">${r0(v*14.4)} دقيقة/يوم</td></tr>`).join('')}</table></div>`}
+function tirRing(seg){const R=70,C=2*Math.PI*R;let off=0,arcs='';seg.slice().reverse().forEach(([v,c])=>{const L=C*Math.max(0,v)/100;if(L>0)arcs+=`<circle r="${R}" cx="90" cy="90" fill="none" stroke="${c}" stroke-width="26" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"/>`;off+=L});const tir=seg[2][0];return `<svg viewBox="0 0 180 180" width="170" height="170" role="img" aria-label="الوقت في النطاق">${arcs}<text x="90" y="92" text-anchor="middle" font-size="34" font-weight="800" fill="currentColor">${r0(tir)}%</text><text x="90" y="118" text-anchor="middle" font-size="14" fill="currentColor" opacity=".7">في النطاق</text></svg>`}
+function tirBar(s){const seg=[[s.vhigh,'#b42318','فوق 250'],[s.high,'#f59e0b','181–250'],[s.tir,'#0b7a4b','70–180'],[s.low,'#e4572e','54–69'],[s.vlow,'#7f1d1d','تحت 54']];
+ return `<div class="tirw"><div>${tirRing(seg)}</div><table class="tirt">${seg.map(([v,c,l])=>`<tr><td><span style="background:${c}"></span>${l}</td><td><b>${r0(v)}%</b></td><td class="small">${r0(v*14.4)} دقيقة/يوم</td></tr>`).join('')}</table></div>`}
 function mealRows(E,T){const rows=T.filter(d=>+d.insulin>0&&+d.carbs>0&&!(d.fz&&d.fz.part2)).map(d=>{const fz=d.fz||{},pre=+d.glucose||nearCgm(E,d.t),p2=nearCgm(E,d.t+2*H),p3=nearCgm(E,d.t+3*H);
   const h=new Date(d.t).getHours(),k=h>=5&&h<13?'b':h>=13&&h<19?'l':'d';return{t:d.t,k,c:+d.carbs,u:+d.insulin+(+fz.u2||0),pre,p2,p3,fl:fz.fl,it:fz.it||''}});return rows}
-function repDraw(loading){const el=$('t-rep');const btn=[1,3,7,14,30].map(n=>`<button data-rd="${n}" aria-pressed="${REP.days===n}">${n===1?'النهارده':f(n)+' أيام'}</button>`).join('');
+function repDraw(loading){const el=$('t-rep');const btn=[1,7,14,30,90].map(n=>`<button data-rd="${n}" aria-pressed="${REP.days===n}">${n===1?'النهارده':f(n)+(n<=10?' أيام':' يوم')}</button>`).join('');
  let h=`<h2>تقرير الدكتورة</h2><p class="small">بيتحسب لحظي من السيرفر: كل قراية وكل جرعة لحد دلوقتي.</p><div class="seg noprint" id="rdays">${btn}</div><div class="seg noprint" style="margin-top:8px"><button id="repR">تحديث ↻</button><button id="repP">اطبع / PDF</button></div><p class="small noprint" id="repMsg"></p>`;
  if(loading){el.innerHTML=h+'<p>بيحمّل البيانات...</p>';return}
  if(REP.err){el.innerHTML=h+`<p style="color:var(--warn)">مش قادر يجيب البيانات (${esc(REP.err)}). لو السيرفر نايم استنى دقيقة ودوس تحديث.</p>`;return}
  const R=REP.data;if(!R){el.innerHTML=h;return}
  const E=R.ent,T=R.tr,s=stats(E),exp=(Math.min(R.to,Date.now())-Math.max(R.from,E.length?E[0].t:R.from))/(5*6e4),act=E.length&&exp>0?Math.min(100,100*E.length/exp):0;
  const d0=new Date(R.from),d1=new Date(R.to);
- h+=`<div class="rp"><div class="rhead"><b>${esc(PF.name||'')}</b>${PF.dob?'، مواليد '+esc(PF.dob):''}، ${f(S.wt)} كجم${PF.dx?'، سكر نوع أول من '+esc(PF.dx):''}<br><span class="small">من ${d0.toLocaleDateString('ar-EG')} لحد ${d1.toLocaleDateString('ar-EG')} ${hm(R.to)}، حساس Syai</span></div>`;
+ h+=`<div class="rp"><div class="rhead"><b>${esc(PF.name||'')}</b>${PF.dob?'، مواليد '+esc(PF.dob):''}، ${f(S.wt)} كجم${PF.dx?'، سكر نوع أول من '+esc(PF.dx):''}<br><span class="small">من ${d0.toLocaleDateString('ar-EG-u-nu-latn')} لحد ${d1.toLocaleDateString('ar-EG-u-nu-latn')} ${hm(R.to)}، حساس Syai</span></div>`;
  if(!s){el.innerHTML=h+'<p>مفيش قرايات حساس في الفترة دي.</p></div>';return}
  const RI=T.filter(d=>+d.insulin>0).reduce((a,d)=>a+(+d.insulin),0),TR=T.filter(d=>d.fz&&d.fz.kind==='tres').reduce((a,d)=>a+(+d.fz.u||0),0),CB=T.filter(d=>+d.carbs>0&&d.eventType!=='Carb Correction').reduce((a,d)=>a+(+d.carbs),0);
  const ndays=Math.max(1,(Math.min(R.to,Date.now())-R.from)/D);
  const hy=hypos(E);
  h+=`<h3>الملخص</h3><div class="kpi">
- <div><span>الوقت في النطاق ٧٠–١٨٠</span><b style="color:${s.tir>=70?'var(--ok)':'var(--warn)'}">${r0(s.tir)}٪</b><small>الهدف أكتر من ٧٠٪</small></div>
+ <div><span>الوقت في النطاق 70–180</span><b style="color:${s.tir>=70?'var(--ok)':'var(--warn)'}">${r0(s.tir)}%</b><small>الهدف أكتر من 70%</small></div>
  <div><span>متوسط السكر</span><b>${r0(s.avg)}</b><small>mg/dL</small></div>
- <div><span>التراكمي المتوقع (GMI)</span><b>${r1(s.gmi)}٪</b><small>تقدير من الحساس</small></div>
- <div><span>التذبذب (CV)</span><b style="color:${s.cv<=36?'var(--ok)':'var(--warn)'}">${r0(s.cv)}٪</b><small>الهدف ٣٦٪ أو أقل</small></div>
- <div><span>تحت ٧٠</span><b style="color:${s.low+s.vlow<4?'var(--ok)':'var(--warn)'}">${r1(s.low+s.vlow)}٪</b><small>الهدف أقل من ٤٪، ${f(hy.length)} مرة</small></div>
- <div><span>الحساس شغال</span><b>${r0(act)}٪</b><small>${f(E.length)} قراية</small></div>
- <div><span>نطاق ضيق ٧٠–١٤٠</span><b>${r0(s.tight)}٪</b><small>أعلى/أقل: ${r0(s.max)} / ${r0(s.min)}</small></div>
+ <div><span>التراكمي المتوقع (GMI)</span><b>${r1(s.gmi)}%</b><small>تقدير من الحساس</small></div>
+ <div><span>التذبذب (CV)</span><b style="color:${s.cv<=36?'var(--ok)':'var(--warn)'}">${r0(s.cv)}%</b><small>الهدف 36% أو أقل</small></div>
+ <div><span>تحت 70</span><b style="color:${s.low+s.vlow<4?'var(--ok)':'var(--warn)'}">${r1(s.low+s.vlow)}%</b><small>الهدف أقل من 4%، ${f(hy.length)} مرة</small></div>
+ <div><span>الحساس شغال</span><b>${r0(act)}%</b><small>${f(E.length)} قراية</small></div>
+ <div><span>نطاق ضيق 70–140</span><b>${r0(s.tight)}%</b><small>أعلى/أقل: ${r0(s.max)} / ${r0(s.min)}</small></div>
  <div><span>أنسولين في اليوم</span><b>${r1((RI+TR)/ndays)}</b><small>سريع ${r1(RI/ndays)} + تريسيبا ${r1(TR/ndays)}</small></div>
  <div><span>كارب في اليوم</span><b>${r0(CB/ndays)}</b><small>جم (المتسجل بس)</small></div></div>`;
  h+=`<h3>توزيع السكر</h3>${tirBar(s)}`;
- h+=`<h3>منحنى اليوم المجمّع (AGP)</h3><p class="small">الخط الغامق: النص (الوسيط). الضل الغامق: نص الأيام. الفاتح: ٩٠٪ من الأيام. الأخضر: النطاق.</p>${agpSVG(E)}`;
+ h+=`<h3>منحنى اليوم المجمّع (AGP)</h3><p class="small">الخط الغامق: النص (الوسيط). الضل الغامق: نص الأيام (25–75%). الفاتح: 80% من الأيام (10–90%). الأخضر: النطاق.</p>${agpSVG(E)}`;
+ {const B=8,lo=Array(B).fill(0),hiT=Array(B).fill(0),nT=Array(B).fill(0);hy.forEach(x=>lo[Math.floor(new Date(x.s).getHours()/3)]++);E.forEach(e=>{const i=Math.floor(new Date(e.t).getHours()/3);nT[i]++;if(e.v>250)hiT[i]++});
+  const lab=['12–3ص','3–6ص','6–9ص','9–12ض','12–3م','3–6م','6–9م','9–12م'],mx=Math.max(1,...lo);
+  h+=`<h3>الهبوط والارتفاع على مدار اليوم</h3><p class="small">العمود الأحمر: عدد مرات الهبوط اللي بدأت في الفترة دي. البرتقالي: نسبة الوقت فوق 250.</p><table class="rt"><tr><th>الوقت</th><th>هبوط</th><th></th><th>فوق 250</th><th></th></tr>${lab.map((l,i)=>`<tr><td style="white-space:nowrap">${l}</td><td style="width:30%"><div style="height:12px;border-radius:6px;background:#b42318;width:${100*lo[i]/mx}%;min-width:${lo[i]?6:0}px"></div></td><td>${f(lo[i])}</td><td style="width:30%"><div style="height:12px;border-radius:6px;background:#f59e0b;width:${nT[i]?100*hiT[i]/nT[i]:0}%"></div></td><td>${nT[i]?r0(100*hiT[i]/nT[i])+'%':'–'}</td></tr>`).join('')}</table>`}
+ if(REP.days>1){const w=680,hh=280,x0=52;let ov='';const ds0=dayStart(R.to),cols=['#5b3fd6','#0e7490','#be185d','#0b7a4b','#c2410c','#7c3aed','#a16207'];let i=0;
+  for(let ds=ds0;ds>=R.from&&i<7;ds-=D,i++){let pth='',last=null;E.filter(e=>e.t>=ds&&e.t<ds+D).forEach(e=>{const x=x0+(w-x0)*(e.t-ds)/D,gap=last&&e.t-last>20*6e4;pth+=(pth&&!gap?'L':'M')+x.toFixed(1)+','+Y(e.v,hh).toFixed(1);last=e.t});if(pth)ov+=`<path d="${pth}" fill="none" stroke="${cols[i]}" stroke-width="1.8" opacity=".8"/>`}
+  h+=`<h3>آخر ${f(Math.min(7,REP.days))} أيام فوق بعض</h3><p class="small">كل يوم بلون: لو الخطوط بتعلى أو بتنزل في نفس الساعة كل يوم، يبقى ده نمط محتاج تعديل.</p><svg viewBox="0 0 ${w} ${hh}" width="100%" role="img">${grid(w,hh,x0)}${ov}</svg><p class="small">${Array.from({length:Math.min(7,REP.days)},(_,k)=>`<span style="color:${cols[k]};font-weight:800">■</span> ${dname(ds0-k*D)}`).join('، ')}</p>`}
  const M=mealRows(E,T),MN2={b:'الصبح',l:'الضهر',d:'الليل'};
  if(M.length){const g={b:[],l:[],d:[]};M.forEach(m=>g[m.k].push(m));
-  h+=`<h3>الوجبات: السكر بعد الأكل</h3><table class="rt"><tr><th>الوقت</th><th>عدد</th><th>كارب</th><th>قبل</th><th>بعد ساعتين</th><th>بعد ٣</th><th>جم لكل وحدة</th></tr>${Object.keys(g).filter(k=>g[k].length).map(k=>{const a=g[k],av=fn=>{const v=a.map(fn).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};return `<tr><td>${MN2[k]}</td><td>${f(a.length)}</td><td>${r0(av(m=>m.c))}</td><td>${r0(av(m=>m.pre))}</td><td>${r0(av(m=>m.p2))}</td><td>${r0(av(m=>m.p3))}</td><td>${r0(av(m=>m.c/m.u))}</td></tr>`}).join('')}</table>
+  h+=`<h3>الوجبات: السكر بعد الأكل</h3><table class="rt"><tr><th>الوقت</th><th>عدد</th><th>كارب</th><th>قبل</th><th>بعد ساعتين</th><th>بعد 3</th><th>جم لكل وحدة</th></tr>${Object.keys(g).filter(k=>g[k].length).map(k=>{const a=g[k],av=fn=>{const v=a.map(fn).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};return `<tr><td>${MN2[k]}</td><td>${f(a.length)}</td><td>${r0(av(m=>m.c))}</td><td>${r0(av(m=>m.pre))}</td><td>${r0(av(m=>m.p2))}</td><td>${r0(av(m=>m.p3))}</td><td>${r0(av(m=>m.c/m.u))}</td></tr>`}).join('')}</table>
   <details class="noprint"><summary>كل وجبة لوحدها</summary><table class="rt">${M.slice().reverse().map(m=>`<tr><td>${dname(m.t)} ${hm(m.t)}</td><td>${r0(m.c)} جم</td><td>${r1(m.u)} و</td><td>${r0(m.pre)} ← ${r0(m.p2)} ← ${r0(m.p3)}</td><td class="small">${esc(m.it)}</td></tr>`).join('')}</table></details>`}
  if(hy.length)h+=`<h3>الهبوطات</h3><table class="rt">${hy.slice().reverse().map(x=>`<tr><td>${dname(x.s)}</td><td>${hm(x.s)}</td><td>أقل رقم ${r0(x.min)}</td><td>${r0((x.e-x.s)/6e4+5)} دقيقة</td></tr>`).join('')}</table>`;
- const days=[];for(let ds=dayStart(R.to);ds>=R.from;ds-=D)days.push(ds);
- h+=`<h3>الأيام</h3><p class="small">▲ أنسولين سريع (الرقم بالوحدات)، ● كارب، ✕ صباع، ت تريسيبا، ☾ نوم، ☀ صحيان</p>`;
+ const days=[];for(let ds=dayStart(R.to);ds>=R.from&&days.length<14;ds-=D)days.push(ds);
+ h+=`<h3>الأيام${REP.days>14?' (آخر 14 يوم)':''}</h3><p class="small">▲ أنسولين سريع (الرقم بالوحدات)، ● كارب، ✕ صباع، ت تريسيبا، ☾ نوم، ☀ صحيان</p>`;
  days.forEach(ds=>{const E1=E.filter(e=>e.t>=ds&&e.t<ds+D),T1=T.filter(d=>d.t>=ds&&d.t<ds+D),s1=stats(E1);
   const ri=T1.filter(d=>+d.insulin>0).reduce((a,d)=>a+(+d.insulin),0),cb=T1.filter(d=>+d.carbs>0&&d.eventType!=='Carb Correction').reduce((a,d)=>a+(+d.carbs),0);
-  h+=`<div class="dayc"><div class="dh"><b>${dname(ds)}</b><span>${s1?`في النطاق ${r0(s1.tir)}٪، متوسط ${r0(s1.avg)}، تحت ٧٠ ${r0(s1.low+s1.vlow)}٪`:'مفيش قرايات'}، أنسولين ${r1(ri)}، كارب ${r0(cb)}</span></div>${E1.length?daySVG(E1,T1,ds):''}</div>`});
+  h+=`<div class="dayc"><div class="dh"><b>${dname(ds)}</b><span>${s1?`في النطاق ${r0(s1.tir)}%، متوسط ${r0(s1.avg)}، تحت 70 ${r0(s1.low+s1.vlow)}%`:'مفيش قرايات'}، أنسولين ${r1(ri)}، كارب ${r0(cb)}</span></div>${E1.length?daySVG(E1,T1,ds):''}</div>`});
  const K={med:'الأدوية',urine:'تحليل البول',lab:'تحاليل الدم',body:'الوزن والطول',sick:'تعب / مرض',ex:'الرياضة',note:'ملاحظات',hypo:'علاج الهبوط',finger:'الصباع',sleep:'النوم',wake:'الصحيان'};
  const evs=T.filter(d=>d.fz&&d.fz.kind&&K[d.fz.kind]);
  const sl=[];T.filter(d=>d.fz&&d.fz.kind==='sleep').forEach(a=>{const w=T.find(d=>d.fz&&d.fz.kind==='wake'&&d.t>a.t&&d.t-a.t<16*H);if(w)sl.push({s:a.t,w:w.t})});
  if(sl.length)h+=`<h3>النوم</h3><table class="rt">${sl.slice().reverse().map(x=>`<tr><td>${dname(x.s)}</td><td>نامت ${hm(x.s)}</td><td>صحيت ${hm(x.w)}</td><td>${r1((x.w-x.s)/H)} ساعة</td><td>سكر النوم ${r0(nearCgm(E,x.s,20*6e4))} ← الصحيان ${r0(nearCgm(E,x.w,20*6e4))}</td></tr>`).join('')}</table>`;
- const fg=evs.filter(d=>d.fz.kind==='finger'&&d.fz.cgm);if(fg.length){const df=fg.map(d=>Math.abs(d.fz.bg-d.fz.cgm)/d.fz.bg*100);h+=`<h3>الصباع مقابل الحساس</h3><p>${f(fg.length)} مقارنة، متوسط الفرق ${r0(df.reduce((a,b)=>a+b,0)/df.length)}٪</p>`}
+ const fg=evs.filter(d=>d.fz.kind==='finger'&&d.fz.cgm);if(fg.length){const df=fg.map(d=>Math.abs(d.fz.bg-d.fz.cgm)/d.fz.bg*100);h+=`<h3>الصباع مقابل الحساس</h3><p>${f(fg.length)} مقارنة، متوسط الفرق ${r0(df.reduce((a,b)=>a+b,0)/df.length)}%</p>`}
  const groups={};evs.filter(d=>!['sleep','wake','finger'].includes(d.fz.kind)).forEach(d=>{(groups[d.fz.kind]=groups[d.fz.kind]||[]).push(d)});
  delete groups.lab;Object.keys(groups).forEach(k=>{h+=`<h3>${K[k]}</h3><table class="rt">${groups[k].slice().reverse().map(d=>`<tr><td>${dname(d.t)} ${hm(d.t)}</td><td>${esc(d.notes||'')}</td></tr>`).join('')}</table>`});
  h+=`<h3>التحاليل (كل التاريخ)</h3>${labsHTML()}`;
- h+=`<h3>المعاملات الحالية</h3><table class="rt"><tr><th></th><th>الصبح</th><th>الضهر</th><th>الليل</th></tr><tr><td>١ وحدة لكل (جم)</td><td>${f(S.icr_b)}</td><td>${f(S.icr_l)}</td><td>${f(S.icr_d)}</td></tr><tr><td>١ وحدة بتنزّل</td><td>${f(S.isf_b)}</td><td>${f(S.isf_l)}</td><td>${f(S.isf_d)}</td></tr><tr><td>الهدف</td><td>${f(S.tg_b)}</td><td>${f(S.tg_l)}</td><td>${f(S.tg_d)}</td></tr></table><p class="small">أنسولين سريع: Truvelog (aspart)، قاعدي: Tresiba ١٢:٣٠ بالليل.</p></div>`;
+ h+=`<h3>المعاملات الحالية</h3><table class="rt"><tr><th></th><th>الصبح</th><th>الضهر</th><th>الليل</th></tr><tr><td>1 وحدة لكل (جم)</td><td>${f(S.icr_b)}</td><td>${f(S.icr_l)}</td><td>${f(S.icr_d)}</td></tr><tr><td>1 وحدة بتنزّل</td><td>${f(S.isf_b)}</td><td>${f(S.isf_l)}</td><td>${f(S.isf_d)}</td></tr><tr><td>الهدف</td><td>${f(S.tg_b)}</td><td>${f(S.tg_l)}</td><td>${f(S.tg_d)}</td></tr></table><p class="small">أنسولين سريع: Truvelog (aspart)، قاعدي: Tresiba 12:30 بالليل.</p></div>`;
  el.innerHTML=h}
 
 
@@ -759,7 +1014,7 @@ function med(a){return a.length?q(a,.5):null}
 async function learnRun(){if(!NS.h||LEARN.busy)return;LEARN.busy=true;LEARN.err='';drawLearn(true);
  try{const from=Date.now()-14*D;
   const ent=await api('/api/v1/entries/sgv.json?count=4300&find[date][$gte]='+from);
-  const tr=await api('/api/v1/treatments.json?count=3000&find[created_at][$gte]='+encodeURIComponent(new Date(from).toISOString()));
+  const tr=(await api('/api/v1/treatments.json?count=3000&find[eventType][$ne]=FzPhoto&find[created_at][$gte]='+encodeURIComponent(new Date(from).toISOString()))||[]).filter(d=>d.eventType!=='FzPhoto');
   const E=(ent||[]).filter(e=>e.sgv>0).map(e=>({t:e.date,v:e.sgv})).sort((a,b)=>a.t-b.t);
   const T=(tr||[]).map(d=>Object.assign({},d,{t:Date.parse(d.created_at)})).sort((a,b)=>a.t-b.t);
   LEARN.res=analyze(E,T)}catch(e){LEARN.err=String(e.message||e)}finally{LEARN.busy=false;drawLearn()}}
@@ -780,32 +1035,32 @@ function analyze(E,T){
  for(const k of['b','l','d']){const M=meals.filter(m=>m.k===k),C=M.filter(m=>m.clean);const icr=S['icr_'+k],isf=S['isf_'+k];
   const rise=C.map(m=>m.p3-m.pre),hy=M.filter(m=>m.hypo).length,hiN=C.filter(m=>m.p3-m.pre>50&&m.p3>180).length,loN=C.filter(m=>m.p3-m.pre<-60).length;
   out.by[k]={n:M.length,clean:C.length,rise:med(rise),hy,p2:med(C.map(m=>m.p2).filter(x=>x!=null)),p3:med(C.map(m=>m.p3))};
-  if(hy>=2&&hy/Math.max(1,M.length)>=.25)out.sug.push({id:'icr_'+k+'_w',key:'icr_'+k,from:icr,to:Math.round(icr*1.1*2)/2,why:`${BL[k]}: ${f(hy)} هبوط في ${f(M.length)} وجبة خلال ٤ ساعات بعد الأكل. الجرعة قوية: كل وحدة تغطي كارب أكتر.`,pri:3});
-  else if(C.length>=5&&hiN/C.length>=.6)out.sug.push({id:'icr_'+k+'_s',key:'icr_'+k,from:icr,to:Math.round(icr*.9*2)/2,why:`${BL[k]}: في ${f(hiN)} من ${f(C.length)} وجبة السكر بعد ٣ ساعات أعلى من قبل الأكل بأكتر من ٥٠ (الوسيط +${f(Math.round(med(rise)))}). الجرعة ضعيفة: كل وحدة تغطي كارب أقل.`,pri:2});
-  else if(C.length>=5&&loN/C.length>=.6)out.sug.push({id:'icr_'+k+'_w2',key:'icr_'+k,from:icr,to:Math.round(icr*1.1*2)/2,why:`${BL[k]}: في ${f(loN)} من ${f(C.length)} وجبة السكر بعد ٣ ساعات أقل من قبل الأكل بأكتر من ٦٠. الجرعة قوية شوية.`,pri:2});
+  if(hy>=2&&hy/Math.max(1,M.length)>=.25)out.sug.push({id:'icr_'+k+'_w',key:'icr_'+k,from:icr,to:Math.round(icr*1.1*2)/2,why:`${BL[k]}: ${f(hy)} هبوط في ${f(M.length)} وجبة خلال 4 ساعات بعد الأكل. الجرعة قوية: كل وحدة تغطي كارب أكتر.`,pri:3});
+  else if(C.length>=5&&hiN/C.length>=.6)out.sug.push({id:'icr_'+k+'_s',key:'icr_'+k,from:icr,to:Math.round(icr*.9*2)/2,why:`${BL[k]}: في ${f(hiN)} من ${f(C.length)} وجبة السكر بعد 3 ساعات أعلى من قبل الأكل بأكتر من 50 (الوسيط +${f(Math.round(med(rise)))}). الجرعة ضعيفة: كل وحدة تغطي كارب أقل.`,pri:2});
+  else if(C.length>=5&&loN/C.length>=.6)out.sug.push({id:'icr_'+k+'_w2',key:'icr_'+k,from:icr,to:Math.round(icr*1.1*2)/2,why:`${BL[k]}: في ${f(loN)} من ${f(C.length)} وجبة السكر بعد 3 ساعات أقل من قبل الأكل بأكتر من 60. الجرعة قوية شوية.`,pri:2});
   const CR=cors.filter(c=>c.k===k);if(CR.length>=3){const obs=med(CR.map(c=>c.drop/c.u));out.by[k].isfObs=obs;
    if(obs>0&&Math.abs(obs-isf)/isf>.2){const to=Math.round(isf+(obs>isf?1:-1)*isf*.1);out.sug.push({id:'isf_'+k,key:'isf_'+k,from:isf,to,why:`${BL[k]}: في ${f(CR.length)} تصحيحات من غير أكل، الوحدة نزّلت فعلياً حوالي ${f(Math.round(obs))} مش ${f(isf)}.`,pri:1})}}}
  const fat=meals.filter(m=>m.fl===2&&m.early!=null);if(fat.length>=3){const dip=fat.filter(m=>m.early<100).length,late=fat.filter(m=>m.p4!=null&&m.p4>250).length;
-  if(dip/fat.length>=.5)out.notes.push(`الأكل الدسم: في ${f(dip)} من ${f(fat.length)} وجبة السكر نزل تحت ١٠٠ في أول ساعة ونص. الجزء الأول ممكن يبقى أقل (حوالي الثلث بدل ٤٠٪)، والباقي بعد ساعتين.`);
-  if(late/fat.length>=.5)out.notes.push(`الأكل الدسم: في ${f(late)} من ${f(fat.length)} وجبة السكر فوق ٢٥٠ بعد ٤ ساعات. الجزء التاني محتاج يتاخد كامل في ميعاده.`)}
+  if(dip/fat.length>=.5)out.notes.push(`الأكل الدسم: في ${f(dip)} من ${f(fat.length)} وجبة السكر نزل تحت 100 في أول ساعة ونص. الجزء الأول ممكن يبقى أقل (حوالي الثلث بدل 40%)، والباقي بعد ساعتين.`);
+  if(late/fat.length>=.5)out.notes.push(`الأكل الدسم: في ${f(late)} من ${f(fat.length)} وجبة السكر فوق 250 بعد 4 ساعات. الجزء التاني محتاج يتاخد كامل في ميعاده.`)}
  const nights=[];for(let ds=dayStart(Date.now()-13*D);ds<Date.now()-D;ds+=D){const a=ds+D+0*H,b=ds+D+6*H,bed=nearCgm(E,a,30*6e4),wake=nearCgm(E,b,30*6e4);
   const busy=T.some(d=>(+d.insulin>0&&!(d.fz&&d.fz.kind))||+d.carbs>0?d.t>a-4*H&&d.t<b:false);if(bed!=null&&wake!=null&&!busy&&bed>=120&&bed<=250)nights.push(wake-bed)}
- if(nights.length>=3){const m=med(nights);out.night={n:nights.length,m};if(m<-60)out.notes.push(`الليل: في ${f(nights.length)} ليالي نضيفة السكر بينزل حوالي ${f(Math.round(-m))} من ١٢ لـ٦ الصبح. ده للدكتورة: التريسيبا ممكن تكون كتير شوية. (التطبيق مش بيغيّر التريسيبا.)`);else if(m>60)out.notes.push(`الليل: في ${f(nights.length)} ليالي نضيفة السكر بيطلع حوالي ${f(Math.round(m))} من ١٢ لـ٦ الصبح. ده للدكتورة: التريسيبا ممكن تكون قليلة. (التطبيق مش بيغيّر التريسيبا.)`)}
+ if(nights.length>=3){const m=med(nights);out.night={n:nights.length,m};if(m<-60)out.notes.push(`الليل: في ${f(nights.length)} ليالي نضيفة السكر بينزل حوالي ${f(Math.round(-m))} من 12 لـ6 الصبح. ده للدكتورة: التريسيبا ممكن تكون كتير شوية. (التطبيق مش بيغيّر التريسيبا.)`);else if(m>60)out.notes.push(`الليل: في ${f(nights.length)} ليالي نضيفة السكر بيطلع حوالي ${f(Math.round(m))} من 12 لـ6 الصبح. ده للدكتورة: التريسيبا ممكن تكون قليلة. (التطبيق مش بيغيّر التريسيبا.)`)}
  out.sug.sort((a,b)=>b.pri-a.pri);return out}
 function drawLearn(loading){const el=$('learn');if(!el)return;const last=load('fz_adj_last',0),wait=Math.ceil((7*D-(Date.now()-last))/D);
- let h=`<h2>مراجعة المعاملات (تعلم ذاتي)</h2><p class="small">بيراجع آخر ١٤ يوم: كل وجبة وكل تصحيح والليل. الاقتراح مش بيتطبق غير لما توافق، وتعديل واحد في الأسبوع، ومش أكتر من ١٠٪. التريسيبا مبيلمسهاش.</p><button id="lrnGo">راجع دلوقتي</button>`;
+ let h=`<p class="small">بيراجع آخر 14 يوم: كل وجبة وكل تصحيح والليل. الاقتراح مش بيتطبق غير لما توافق، وتعديل واحد في الأسبوع، ومش أكتر من 10%. التريسيبا مبيلمسهاش.</p><button id="lrnGo">راجع دلوقتي</button>`;
  if(loading){el.innerHTML=h+'<p>بيراجع...</p>';return}if(LEARN.err){el.innerHTML=h+`<p style="color:var(--warn)">${esc(LEARN.err)}</p>`;return}
  const R=LEARN.res;if(!R){el.innerHTML=h;return}
- h+=`<table class="rt" style="margin-top:10px"><tr><th></th><th>وجبات</th><th>نضيفة</th><th>تغيّر ٣ ساعات</th><th>هبوط</th></tr>${['b','l','d'].map(k=>{const b=R.by[k];return `<tr><td>${BL[k]}</td><td>${f(b.n)}</td><td>${f(b.clean)}</td><td>${b.rise==null?'–':(b.rise>0?'+':'')+f(Math.round(b.rise))}</td><td>${f(b.hy)}</td></tr>`}).join('')}</table><p class="small">"نضيفة" = وجبة من غير أنسولين أو أكل تاني قبلها بـ٣ ساعات أو بعدها بـ٣. دي اللي بنتعلم منها.</p>`;
- if(!R.sug.length&&!R.notes.length)h+=`<p><b>مفيش اقتراح دلوقتي.</b> ${R.meals<15?'لسه البيانات قليلة: محتاجين ٥ وجبات نضيفة على الأقل في كل توقيت.':'المعاملات ماشية كويس.'}</p>`;
+ h+=`<table class="rt" style="margin-top:10px"><tr><th></th><th>وجبات</th><th>نضيفة</th><th>تغيّر 3 ساعات</th><th>هبوط</th></tr>${['b','l','d'].map(k=>{const b=R.by[k];return `<tr><td>${BL[k]}</td><td>${f(b.n)}</td><td>${f(b.clean)}</td><td>${b.rise==null?'–':(b.rise>0?'+':'')+f(Math.round(b.rise))}</td><td>${f(b.hy)}</td></tr>`}).join('')}</table><p class="small">"نضيفة" = وجبة من غير أنسولين أو أكل تاني قبلها بـ3 ساعات أو بعدها بـ3. دي اللي بنتعلم منها.</p>`;
+ if(!R.sug.length&&!R.notes.length)h+=`<p><b>مفيش اقتراح دلوقتي.</b> ${R.meals<15?'لسه البيانات قليلة: محتاجين 5 وجبات نضيفة على الأقل في كل توقيت.':'المعاملات ماشية كويس.'}</p>`;
  R.sug.slice(0,3).forEach((s,i)=>{const can=i===0&&wait<=0;h+=`<div class="c ${i?'':'amb'}" style="margin-top:10px"><h3>${s.key.startsWith('icr')?'معامل الكارب':'معامل التصحيح'} ${BL[s.key.slice(-1)]}: ${f(s.from)} ← ${f(s.to)}</h3><p>${s.why}</p>${i===0?(can?`<button data-adj="${s.key}" data-to="${s.to}" data-from="${s.from}">طبّق التعديل ده</button>`:`<p class="small">${wait>0?'آخر تعديل كان من أقل من أسبوع: استنى '+f(wait)+' يوم.':''}</p>`):'<p class="small">بعد ما الأول يتجرب أسبوع.</p>'}</div>`});
  R.notes.forEach(n=>{h+=`<div class="c" style="margin-top:10px"><p>${n}</p></div>`});
- const A=EV.filter(e=>e.k==='adj').slice(-5).reverse();if(A.length)h+=`<h3>تعديلات اتعملت</h3><ul>${A.map(e=>`<li>${new Date(e.t).toLocaleDateString('ar-EG')}: ${esc(evText(e))}</li>`).join('')}</ul>`;
+ const A=EV.filter(e=>e.k==='adj').slice(-5).reverse();if(A.length)h+=`<h3>تعديلات اتعملت</h3><ul>${A.map(e=>`<li>${new Date(e.t).toLocaleDateString('ar-EG-u-nu-latn')}: ${esc(evText(e))}</li>`).join('')}</ul>`;
  el.innerHTML=h}
 
-function showTab(k){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+k));document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===k?'page':'false'));scrollTo(0,0);if(k==='rep')repLoad();if(k==='set'&&!LEARN.res)learnRun()}
+function showTab(k){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+k));document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===k?'page':'false'));scrollTo(0,0);$('fab').hidden=k!=='log';if(k==='log'){LDAY=null;drawLog()}if(k==='rep')repLoad();if(k==='set'&&!LEARN.res)learnRun()}
 function start(d){
- fillSettings();
+ fillSettings();if($('skinSel'))$('skinSel').value=document.documentElement.dataset.skin||'a';['ch','acc','snd','wp'].forEach(k=>{const e=$('ui_'+k);if(e)e.value=UI[k]});drawFlt();
  if(d&&d.v){st.meal=d.meal??null;st.rows=d.rows||[];$('hypo').checked=!!d.hypo;ids.forEach((i,j)=>$(i).value=d.v[j]??'')}
  if(!st.rows.length)st.rows=[{f:0,q:''}];
  lnInit();bgConfig();applyBody();applyPF();runImport();drawEv();$('nsUrl').value=NS.url;drawRows();drawLog();drawCGM();drawSync();calc();
