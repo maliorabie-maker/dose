@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة جرعة فيروز</title>
+<meta name="claude:search" content="حاسبة جرعة إنسولين للوجبات بالعربي: تدخل السكر الحالي والأكل بالوزن أو بالجرامات، وتطلع جرعة الأكل والتصحيح مع طرح الإنسولين اللي لسه شغال وتقسيم الجرعة للأكل الدسم. صفحة موبايل بسيطة بألوان أزرق وأبيض وزر تسجيل للجرعات. تشبه آلة حساب البولص في تطبيقات السكر.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1424);--ink:light-dark(#111827,#eef2ff);--mut:light-dark(#5b6475,#a3adc4);--blue:light-dark(#1f3a93,#7d9cff);--band:light-dark(#1f3a93,#16244d);--acc:#e4572e;--soft:light-dark(#eef2fb,#16203a);--line:light-dark(#d7ddea,#2a3657);--ok:light-dark(#0b7a4b,#4fd39a);--warn:light-dark(#b42318,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,Tahoma,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:auto;padding:0 16px 40px}
+h2{font-size:20px;margin:24px 0 8px}
+input,select,button{font:inherit;font-size:16px}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{min-height:44px;border-radius:10px;border:1.5px solid var(--blue);background:var(--bg);color:var(--blue);padding:6px 14px;cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{flex:1 1 0}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+.small{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:22px 16px 26px}
+header div{max-width:720px;margin:auto}
+header h1{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.05;font-weight:800}
+header p{margin:6px 0 0;opacity:.85}
+</style>
+<header><div><h1>جرعة فيروز</h1><p>السكر + الأكل = الجرعة دلوقتي، والباقي بعد ساعتين</p></div></header>
+<main>
+
+<style>
+.big{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#bg{font-size:34px;font-weight:800;text-align:center;min-height:64px}
+.cgm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:600}.cgm:empty{display:none}.cgm .w{color:var(--warn);flex-basis:100%;font-size:14px}
+#sync{font-size:13px;margin:6px 0 0}#sync.ok{color:var(--ok)}#sync.bad{color:var(--warn)}
+</style>
+<h2>١. السكر دلوقتي</h2>
+<div class="big">
+<div><label for="bg">السكر (صباع أو حساس)</label><input id="bg" inputmode="decimal" placeholder="مثلاً ٢١٠"></div>
+<div id="cgm" class="cgm"></div>
+<div><label>الوجبة</label><div class="seg" id="meal">
+<button data-v="b">فطار</button><button data-v="l">غدا</button><button data-v="d">عشا</button><button data-v="s">سناك</button></div></div>
+</div>
+<p class="small" id="mealNote"></p>
+
+<style>
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,.9fr) 44px;gap:6px;align-items:center;margin-bottom:6px}
+.row b{text-align:center}
+.row button{padding:0;border-color:var(--line);color:var(--mut)}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:10px;font-weight:800;font-size:20px}
+</style>
+<h2>٢. الأكل</h2>
+<div class="seg" id="snacks"><button data-g="15">سناك ١٥ جم</button><button data-g="30">٣٠ جم</button><button data-g="50">٥٠ جم</button><button data-g="65">٦٥ جم</button></div>
+<label for="direct">كارب بالجرامات مباشرة (اختياري)</label>
+<input id="direct" inputmode="decimal" placeholder="من الكيس أو الحسبة">
+<label>أو اختار الأكل والكمية</label>
+<div id="rows"></div>
+<button id="add">+ أكلة</button>
+<div class="tot"><span>إجمالي الكارب</span><span id="carbTot">٠ جم</span></div>
+<p id="fatTot" style="font-weight:600;margin:8px 0 0"></p>
+<p class="small">اكتب الوجبة كلها، حتى البيض والجبنة واللحمة: الدهون بتتحسب منها وبتحدد تقسيم الجرعة. أرقام الكارب تقريبية، والميزان ورقم الكيس أدق.</p>
+
+<style>
+.iob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600}
+.chk input{width:24px;min-height:24px}
+</style>
+<h2>٣. إنسولين لسه شغال</h2>
+<p id="iobLog" class="small"></p>
+<div class="iob">
+<div><label for="xu">حقنة سريع مش متسجلة (وحدات)</label><input id="xu" inputmode="decimal" placeholder="٠"></div>
+<div><label for="xm">من كام دقيقة؟</label><input id="xm" inputmode="decimal" placeholder="مثلاً ٩٠"></div>
+</div>
+<label class="chk"><input type="checkbox" id="hypo"> حصل هبوط في آخر ٣ ساعات</label>
+
+<style>
+#res{margin-top:24px;border-radius:16px;background:var(--band);color:#fff;padding:20px 18px}
+#res .n{font-size:64px;font-weight:800;line-height:1}
+#res h3{margin:0 0 4px;font-size:18px;opacity:.9}
+#res .later{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff44}
+#res ul{margin:10px 0 0;padding-inline-start:18px}
+#res .alert{background:var(--acc);color:#fff;border-radius:10px;padding:10px 12px;margin-top:12px;font-weight:600}
+#res table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+#res td{padding:4px 2px;border-bottom:1px solid #ffffff33}
+#give{margin-top:14px;width:100%;background:#fff;color:var(--band);border-color:#fff;font-size:18px}
+</style>
+<section id="res" aria-live="polite"><h3>اكتب السكر علشان تطلع الجرعة</h3></section>
+
+<style>
+#log{list-style:none;padding:0;margin:0}
+#log li{padding:12px 0;border-bottom:1px solid var(--line)}
+#log .hd{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+#log .hd button{min-height:36px;padding:0 10px;border-color:var(--line);color:var(--mut)}
+#log .fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+#log .fl label{margin:0;font-size:13px;font-weight:600}
+#log .fl input{min-height:40px}
+#log .ok{color:var(--ok)}#log .bad{color:var(--warn)}
+#copy{margin-top:10px;width:100%}
+</style>
+<h2>سجل الوجبات</h2>
+<p class="small">بعد كل وجبة: اكتبي السكر بعد ساعتين. ولو اتاخد الجزء التاني أو علاج هبوط، اكتبيه هنا.</p>
+<ul id="log"></ul>
+<p id="sync" class="small"></p>
+
+
+<style>
+details{margin-top:24px;border:1.5px solid var(--line);border-radius:12px;padding:6px 14px}
+summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.set{width:100%;border-collapse:collapse}.set td,.set th{padding:4px}.set th{text-align:start;font-size:14px}
+.set input{min-height:40px;text-align:center}
+</style>
+<details>
+<summary>الإعدادات (معاملات فيروز)</summary>
+<table class="set"><thead><tr><th></th><th>فطار</th><th>غدا</th><th>عشا</th></tr></thead><tbody>
+<tr><th>١ وحدة تغطي (جم)</th><td><input id="icr_b" inputmode="decimal"></td><td><input id="icr_l" inputmode="decimal"></td><td><input id="icr_d" inputmode="decimal"></td></tr>
+<tr><th>١ وحدة تنزّل</th><td><input id="isf_b" inputmode="decimal"></td><td><input id="isf_l" inputmode="decimal"></td><td><input id="isf_d" inputmode="decimal"></td></tr>
+<tr><th>الهدف</th><td><input id="tg_b" inputmode="decimal"></td><td><input id="tg_l" inputmode="decimal"></td><td><input id="tg_d" inputmode="decimal"></td></tr>
+</tbody></table>
+<div class="iob">
+<div><label for="wt">الوزن (كجم)</label><input id="wt" inputmode="decimal"></div>
+<div><label for="mx">أقصى جرعة مرة واحدة</label><input id="mx" inputmode="decimal"></div>
+<div><label for="dur">مدة الإنسولين السريع (ساعات)</label><input id="dur" inputmode="decimal"></div>
+<div><label for="age">العمر</label><input id="age" inputmode="decimal"></div>
+</div>
+<label class="chk"><input type="checkbox" id="half"> عندي قلم أو سرنجة بنص وحدة</label>
+<p class="small">المعاملات دي من خطة فيروز. أي تغيير فيها يكون بعد الدكتورة. الإعدادات محفوظة على الموبايل ده. الجرعات بتتزامن لو الربط شغال.</p>
+<button id="reset">رجّع الإعدادات الأصلية</button>
+<h3 style="margin:20px 0 4px">الربط بالحساس والمزامنة</h3>
+<p class="small">مرة واحدة على كل موبايل: اكتب عنوان الدفتر وباسورده. بعدها السكر هيظهر لوحده، والجرعات هتتسجل عندكم انتو الاتنين.</p>
+<label for="nsUrl">عنوان الدفتر</label><input id="nsUrl" dir="ltr" inputmode="url" autocomplete="off">
+<label for="nsSec">باسورد الدفتر (API Secret)</label><input id="nsSec" type="password" dir="ltr" autocomplete="off" placeholder="مش بيتحفظ كنص، بيتحفظ مشفّر">
+<div class="seg" style="margin-top:10px"><button id="nsGo">اربط</button><button id="nsOff">افصل</button></div>
+<p class="small" id="nsMsg"></p>
+</details>
+<p class="small">الحاسبة بتساعد في الحسبة، مش بديل عن الدكتورة. لو الجرعة شكلها غريب، راجع الأرقام قبل الحقن.</p>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const AR='٠١٢٣٤٥٦٧٨٩';
+const num=s=>{s=String(s??'').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace('٫','.').replace(',','.');const n=parseFloat(s);return isNaN(n)?null:n};
+const f=n=>(+n).toLocaleString('ar-EG',{maximumFractionDigits:1});
+// [الاسم، كارب/100جم، كارب/قطعة، دهون/100جم أو /قطعة، بطيء (محمّر/عجين/سجق)]
+const FOODS=[
+['توست (شريحة)',0,16,1,0],['عيش بلدي / حبة كاملة',50,0,2,0],['فينو (قطعة)',0,30,3,0],['رز مطبوخ',28,0,1,0],['مكرونة مطبوخة',28,0,1,0],['كشري',28,0,5,0],
+['بطاطس مسلوقة',17,0,0,0],['بطاطس محمرة',33,0,15,1],['عدس مطبوخ',20,0,2,0],['فول مدمس',15,0,5,0],['طعمية (قرص)',0,8,4,1],['بانيه',10,0,12,1],
+['لبن (مل)',5,0,3.3,0],['زبادي سادة / يوناني',5,0,5,0],['موز',23,0,0.3,0],['تفاح',14,0,0.2,0],['برتقال',12,0,0,0],['تمر (حبة)',0,7,0,0],
+['معمول عجوة',62,0,20,1],['كنافة',50,0,20,1],['بسبوسة',55,0,15,1],['شيكولاتة عادية',60,0,30,1],['شيكولاتة ستيفيا (مربع)',0,1,2,0],['شيبسي',50,0,33,1],['عصير (مل)',11,0,0,0],['سكر (معلقة صغيرة)',0,4.5,0,0],
+['بيض (حبة)',0,0.5,5,0],['جبنة بيضا',2,0,15,0],['جبنة مثلثات (قطعة)',0,1,3,0],['جبنة رومي / شيدر',1,0,30,0],['لحمة مشوية / مسلوقة',0,0,10,0],['كفتة',4,0,18,0],
+['فراخ مشوية',0,0,8,0],['تونة مصفّاة',0,0,6,0],['سجق',3,0,28,1],['سمك مشوي',0,0,4,0],['خيار / خس / سلطة',3,0,0,0],['طماطم',3,0,0,0],['شوربة (كوباية)',0,6,3,0],['زبدة / سمنة (معلقة)',0,0,5,0]];
+const DEF={icr_b:12,icr_l:20,icr_d:12,isf_b:120,isf_l:250,isf_d:150,tg_b:150,tg_l:150,tg_d:180,wt:20,mx:8,dur:4,age:8,half:false};
+const SK=Object.keys(DEF);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S=Object.assign({},DEF,load('fz_settings',{}));
+let LOG=load('fz_log',[]);
+let st={meal:null,rows:[]};
+let NS=load('fz_ns',{url:'https://fairouz-ns.onrender.com',h:''});
+let CGM=null,SYNC={ok:null,at:0,err:''},busy=false;
+const ARW={DoubleUp:'⇈',SingleUp:'↑',FortyFiveUp:'↗',Flat:'→',FortyFiveDown:'↘',SingleDown:'↓',DoubleDown:'⇊'};
+async function sha1(x){const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(x));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+async function api(path,opt={}){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),60000);
+ try{const r=await fetch(NS.url.replace(/\/+$/,'')+path,{method:opt.method||'GET',body:opt.body?JSON.stringify(opt.body):undefined,headers:{'api-secret':NS.h,'Content-Type':'application/json','Accept':'application/json'},cache:'no-store',signal:ctl.signal});
+ if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();return t?JSON.parse(t):null}finally{clearTimeout(tm)}}
+const FZK=['m','fl','pl','it','bg2','u2','t2','u2id','hy','nt'];
+function toTr(l){const fz={};FZK.forEach(k=>{if(l[k]!=null&&l[k]!=='')fz[k]=l[k]});
+ const n=[MN[l.m]||'',l.it||'',l.hy?'هبوط: '+l.hy:'',l.nt||''].filter(Boolean).join(' | ');
+ const d={eventType:l.c>0?'Meal Bolus':'Correction Bolus',created_at:new Date(l.t).toISOString(),insulin:l.u,enteredBy:'fairouz-calc',notes:n,fz};
+ if(l.c>0)d.carbs=Math.round(l.c);if(l.bg!=null){d.glucose=l.bg;d.glucoseType=l.gt||'Finger';d.units='mg/dl'}if(l.id)d._id=l.id;return d}
+function fromTr(d){const fz=d.fz||{};const l={id:d._id,t:Date.parse(d.created_at),u:+d.insulin||0,bg:d.glucose??null,c:+d.carbs||0,gt:d.glucoseType};
+ if(d.enteredBy==='fairouz-calc')Object.assign(l,fz);else{l.m='';l.ext=1;l.it=[d.eventType,d.notes].filter(Boolean).join(' – ')}return l}
+async function pushOne(l){const r=await api('/api/v1/treatments',{method:'POST',body:toTr(l)});const id=Array.isArray(r)?r[0]?._id:r?._id;if(id){l.id=id;delete l.pend}}
+async function putOne(l){if(!NS.h)return;if(!l.id){l.pend=1;return}try{await api('/api/v1/treatments',{method:'PUT',body:toTr(l)})}catch(e){l.dirty=1}}
+async function setPart2(l){if(!NS.h)return;try{
+ if(l.u2>0){const d={eventType:'Correction Bolus',created_at:new Date(l.t2||Date.now()).toISOString(),insulin:l.u2,enteredBy:'fairouz-calc',notes:'الجزء التاني من '+(MN[l.m]||'الوجبة'),fz:{part2:1}};
+  if(l.u2id){d._id=l.u2id;await api('/api/v1/treatments',{method:'PUT',body:d})}else{const r=await api('/api/v1/treatments',{method:'POST',body:d});l.u2id=Array.isArray(r)?r[0]?._id:r?._id}}
+ else if(l.u2id){await api('/api/v1/treatments/'+l.u2id,{method:'DELETE'});delete l.u2id}
+ }catch(e){l.dirty=1}}
+async function sync(){if(!NS.h||busy)return;busy=true;try{
+ for(const l of LOG.filter(x=>x.pend&&!x.id)){await pushOne(l);if(l.u2>0)await setPart2(l)}
+ for(const l of LOG.filter(x=>x.dirty&&x.id)){delete l.dirty;await putOne(l)}
+ const since=new Date(Date.now()-4*864e5).toISOString();
+ const tr=await api('/api/v1/treatments.json?count=200&find[created_at][$gte]='+encodeURIComponent(since));
+ const srv=(tr||[]).filter(d=>+d.insulin>0&&!(d.fz&&d.fz.part2)).map(fromTr);
+ const local=LOG.filter(x=>!x.id);
+ LOG=srv.concat(local).sort((a,b)=>a.t-b.t).slice(-80);save('fz_log',LOG);
+ const e=await api('/api/v1/entries/sgv.json?count=1');if(e&&e[0])CGM={v:e[0].sgv,t:e[0].date,d:e[0].direction};
+ SYNC={ok:true,at:Date.now(),err:''}}
+ catch(err){SYNC={ok:false,at:SYNC.at,err:String(err.message||err)}}
+ finally{busy=false;save('fz_log',LOG);drawCGM();drawSync();if(!document.activeElement||!document.activeElement.closest('#log'))drawLog();autoBG();calc()}}
+let bgAuto=false;
+function autoBG(){if(!CGM||(st.flash&&Date.now()<st.flashT))return;const age=(Date.now()-CGM.t)/6e4;if(age<15&&(!$('bg').value||bgAuto)){$('bg').value=CGM.v;bgAuto=true}}
+function drawCGM(){const el=$('cgm');if(!NS.h){el.innerHTML='';return}
+ if(!CGM){el.innerHTML='<span>الحساس: لسه مفيش قراءة</span>';return}
+ const age=Math.round((Date.now()-CGM.t)/6e4),a=ARW[CGM.d]||'';
+ const w=age>=15?'القراءة قديمة: الحساس أو الموبايل بتاعها مش باعت. قيس بالصباع.':(CGM.d==='DoubleUp'||CGM.d==='DoubleDown')?'السهم سريع: أكّد بالصباع قبل الحقن.':CGM.v<80||CGM.v>300?'الرقم بعيد: أكّد بالصباع قبل الحقن.':'';
+ el.innerHTML=`<span>الحساس: <b style="font-size:22px">${f(CGM.v)}</b> ${a} من ${f(age)} دقيقة</span><button id="useCgm">استخدمه</button>${w?`<span class="w">${w}</span>`:''}`}
+function drawSync(){const el=$('sync');if(!NS.h){el.className='small';el.textContent='الجرعات متسجلة على الموبايل ده بس. اربط من الإعدادات علشان تتزامن.';return}
+ const pend=LOG.filter(x=>x.pend||x.dirty).length;
+ if(SYNC.ok){el.className='ok';el.textContent='متزامن ✓ آخر تحديث '+new Date(SYNC.at).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})+(pend?` (${f(pend)} مستني يتبعت)`:'')}
+ else if(SYNC.ok===false){el.className='bad';el.textContent='مش قادر يوصل للدفتر'+(SYNC.err.includes('401')?': الباسورد غلط.':': هيحاول تاني لوحده.')+(pend?` ${f(pend)} جرعة مستنية تتبعت.`:'')}
+ else{el.className='small';el.textContent='بيتصل بالدفتر...'}}
+
+function autoMeal(){const h=new Date().getHours();return h>=5&&h<14?'b':h>=14&&h<19?'l':'d'}
+function fillSettings(){SK.forEach(k=>{const e=$(k);if(k==='half')e.checked=!!S.half;else e.value=S[k]})}
+function readSettings(){SK.forEach(k=>{const e=$(k);if(k==='half')S.half=e.checked;else{const v=num(e.value);if(v!=null&&v>0)S[k]=v}});save('fz_settings',S)}
+
+function rowHTML(r,i){return `<div class="row"><select data-i="${i}" class="fs">${FOODS.map((x,j)=>`<option value="${j}"${j==r.f?' selected':''}>${x[0]}</option>`).join('')}</select><input data-i="${i}" class="fq" inputmode="decimal" value="${r.q??''}" placeholder="${isPiece(FOODS[r.f])?'عدد':'جرام'}"><b>${f(rowCarb(r))}</b><button data-i="${i}" class="fx" aria-label="شيل">✕</button></div>`}
+function isPiece(x){return x[2]>0||x[0].includes('(قطعة)')||x[0].includes('(حبة)')||x[0].includes('(معلقة')||x[0].includes('(كوباية)')||x[0].includes('(مربع)')||x[0].includes('(شريحة)')||x[0].includes('(قرص)')}
+function rowCarb(r){const x=FOODS[r.f],q=num(r.q)||0;return isPiece(x)?q*x[2]:q*x[1]/100}
+function rowFat(r){const x=FOODS[r.f],q=num(r.q)||0;return isPiece(x)?q*x[3]:q*x[3]/100}
+function fatLevel(){let g=0,slow=false;st.rows.forEach(r=>{const v=rowFat(r);g+=v;if(FOODS[r.f][4]&&v>0)slow=true});const lv=g>=30||(slow&&g>=15)?2:g>=10?1:0;return{g,lv}}
+function drawRows(){$('rows').innerHTML=st.rows.map(rowHTML).join('')}
+function carbs(){return (num($('direct').value)||0)+st.rows.reduce((a,r)=>a+rowCarb(r),0)}
+
+function iob(){const dur=S.dur*60,now=Date.now();let t=0,last=null;
+ const add=(u,ts)=>{const m=(now-ts)/6e4;if(u>0&&m>=0&&m<dur){t+=u*(1-m/dur);last=last==null?m:Math.min(last,m)}};
+ LOG.forEach(l=>{add(l.u,l.t);if(l.u2)add(l.u2,l.t2||l.t)});
+ const xu=num($('xu').value)||0,xm=num($('xm').value);
+ if(xu>0){const m=xm??0;if(m<dur){t+=xu*(1-m/dur);last=last==null?m:Math.min(last,m)}}
+ return{t,last}}
+
+function rnd(x,step,mode){return mode==='down'?Math.floor(x/step+1e-9)*step:Math.round(x/step)*step}
+
+function calc(){calc0();if(st.flash&&Date.now()<st.flashT)$('res').insertAdjacentHTML('beforeend',st.flash)}
+function calc0(){
+ readSettings();
+ const meal=st.meal||autoMeal(),k=meal==='s'?autoMeal():meal;
+ const h=new Date().getHours(),night=h>=21||h<6;
+ $('mealNote').textContent=(st.meal?'':'الوجبة اتحددت من الساعة. ')+(meal==='s'?'السناك محسوب بمعاملات '+{b:'الفطار',l:'الغدا',d:'العشا'}[k]+'.':'');
+ document.querySelectorAll('#meal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===meal));
+ const C=carbs(),FL=fatLevel();$('carbTot').textContent=f(Math.round(C))+' جم';
+ $('fatTot').textContent='الدهون: '+['قليلة','متوسطة','كتير'][FL.lv]+' (~'+f(Math.round(FL.g))+' جم)'+(FL.lv?(FL.lv===2?' ← الجرعة هتتقسم: ~٤٠٪ دلوقتي والباقي بعد ساعتين':' ← الجرعة هتتقسم: ثلثين دلوقتي وتلت بعد ساعتين'):' ← الجرعة كلها قبل الأكل');
+ const I=iob();$('iobLog').textContent=I.t>0.05?`إنسولين لسه شغال: ~${f(Math.round(I.t*10)/10)} وحدة (آخر حقنة من ${f(Math.round(I.last))} دقيقة).`:'مفيش إنسولين سريع شغال حسب المسجل.';
+ const bg=num($('bg').value),R=$('res');
+ if(bg==null){R.innerHTML=st.flash&&Date.now()<st.flashT?'':'<h3>اكتب السكر علشان تطلع الجرعة</h3>';return}
+ const icr=S['icr_'+k],isf=S['isf_'+k],tg=S['tg_'+k],step=S.half?.5:1,w=S.wt;
+ if(bg<70){const g=Math.round(.3*w);R.innerHTML=`<h3>هبوط: من غير إنسولين</h3><div class="n">٠</div><div class="alert">اديها ${f(g)} جم سكر بس (حوالي معلقة صغيرة ونص في ميه). صباع بعد ١٥ دقيقة. لو لسه أقل من ٨٠ كرر. متدّيش تمر ومعمول وبسكوت.</div><p>بعد ما السكر يطلع فوق ١٠٠، احسب الوجبة من جديد.</p>`;return}
+ const food=C/icr;let corr=(bg-tg)/isf;
+ const notes=[];
+ if($('hypo').checked&&corr>0){corr/=2;notes.push('التصحيح اتقسم نصين علشان الهبوط الأخير.')}
+ let corrNet=corr-I.t;
+ if(corr>0&&corrNet<0)corrNet=0;
+ if(corr<=0)corrNet=corr-(I.t>0?I.t:0);
+ let total=food+corrNet;
+ const mode=night||k==='l'||meal==='s'||(k==='d'&&bg<200)||$('hypo').checked?'down':'near';
+ let warn='';
+ if(C<1){
+  const hrs=I.last==null?99:I.last/60;
+  if(bg<300||hrs<3){R.innerHTML=`<h3>تصحيح من غير أكل</h3><div class="n">٠</div><p>${bg<300?'السكر أقل من ٣٠٠: مفيش تصحيح بين الوجبات. خلّيه مع الوجبة الجاية.':'آخر حقنة من أقل من ٣ ساعات: استنى، والإنسولين اللي شغال هيكمل.'}</p>${bg>=250?'<div class="alert">فوق ٢٥٠ من ساعات؟ اعمل كيتون بول.</div>':''}`;return}
+  let u=Math.max(0,rnd(corrNet,step,'down'));if(night)u=Math.min(u,1);
+  R.innerHTML=`<h3>تصحيح بس</h3><div class="n">${f(u)}</div><p>وحدة. صباع بعد ٣ ساعات.${night?' بالليل أقصى تصحيح وحدة واحدة.':''}</p><div class="alert">فوق ٣٠٠: اعمل كيتون بول. متوسط أو عالي: الطوارئ.</div><button id="give" data-u="${u}">اتاخدت ✓ (${f(u)} وحدة)</button>`;return}
+ let all=Math.max(0,rnd(total,step,mode));
+ if(all>S.mx){warn=`الجرعة المحسوبة (${f(all)}) أكبر من أقصى جرعة (${f(S.mx)}). اتأكد من الكارب، وقلّل الأكل، أو كلّم الدكتورة.`;all=S.mx}
+ const fat=FL.lv;let now=all,later=0;
+ if(fat===1){now=rnd(all*2/3,step,'near');later=all-now}
+ if(fat===2){now=Math.max(step,rnd(all*.4,step,'near'));later=all-now}
+ if(all===0)now=0;
+ const pre=bg<100?'مع أول لقمة':fat===2?'قبل الأكل بـ٥ دقايق':bg>250?'قبل الأكل بـ٢٠ دقيقة':'قبل الأكل بـ١٥ دقيقة';
+ if(bg>=300)notes.push('فوق ٣٠٠: اعمل كيتون بول.');
+ if(bg<100)notes.push('السكر قليل: احقن مع أول لقمة، ولو أكلت أقل من المحسوب كلّمني بالحسبة الجديدة.');
+ if(night)notes.push('بالليل: التقريب لتحت، والتريسيبا بتنزّلها ~١٠٠ لحد الصبح.');
+ notes.push('لو أكلت أقل من المحسوب: الجزء التاني يقل بنفس النسبة. لو مش متأكدين هتاكل قد إيه: احقن بعد الأكل على اللي اتاكل فعلاً.');
+ R.innerHTML=`<h3>دلوقتي (${pre})</h3><div class="n">${f(now)}</div><p>${now===1?'وحدة':'وحدات'}</p>
+ ${later>0?`<div class="later"><h3>بعد ساعتين: لحد ${f(later)} على حسب الحساس</h3><table><tr><td>فوق ١٨٠ وطالع</td><td>${f(later)}</td></tr><tr><td>١٥٠–١٨٠ وطالع</td><td>${f(rnd(later/2,step,'down'))}</td></tr><tr><td>ثابت أو نازل أو أقل من ١٥٠</td><td>ولا حاجة</td></tr></table></div>`:''}
+ ${warn?`<div class="alert">${warn}</div>`:''}
+ <ul><li>الأكل: ${f(Math.round(C))} ÷ ${f(icr)} = ${f(Math.round(food*10)/10)}</li><li>التصحيح: (${f(bg)} − ${f(tg)}) ÷ ${f(isf)} = ${f(Math.round(corr*10)/10)}</li>${I.t>0.05?`<li>ناقص إنسولين شغال: ${f(Math.round(I.t*10)/10)}</li>`:''}<li>الإجمالي ${f(Math.round(total*10)/10)} ← ${mode==='down'?'تقريب لتحت':'لأقرب '+(S.half?'نص وحدة':'وحدة')} = ${f(all)}</li>${notes.map(n=>`<li>${n}</li>`).join('')}</ul>
+ ${now>0?`<button id="give" data-u="${now}" data-l="${later}">اتاخدت ✓ (${f(now)} ${now===1?'وحدة':'وحدات'})</button>`:''}`;
+}
+
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const MN={b:'فطار',l:'غدا',d:'عشا',s:'سناك'};
+function confirmDel(b){if(b.dataset.c){return true}b.dataset.c=1;b.textContent='متأكد؟';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='شيل'}},4000);return false}
+function bgClass(v){return v==null?'':v<70||v>250?'bad':v<=180?'ok':''}
+function drawLog(){const L=LOG.slice(-14).reverse();$('log').innerHTML=L.length?L.map(l=>{const d=new Date(l.t);return `<li><div class="hd"><span>${esc(MN[l.m]||'')} ${d.toLocaleDateString('ar-EG',{weekday:'short'})} ${d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}: ${f(l.u)} وحدة${l.bg!=null?' على '+f(l.bg):''}${l.c?'، '+f(Math.round(l.c))+' جم':''}${l.bg2!=null?` ← <span class="${bgClass(l.bg2)}">${f(l.bg2)} بعد ساعتين</span>`:''}</span><button data-t="${l.t}">شيل</button></div>${l.it?`<div class="small">${esc(l.it)}</div>`:''}
+<div class="fl"><div><label>السكر بعد ساعتين</label><input data-t="${l.t}" data-k="bg2" inputmode="decimal" value="${l.bg2??''}"></div>
+<div><label>الجزء التاني (وحدات)${l.pl?' مقترح لحد '+f(l.pl):''}</label><input data-t="${l.t}" data-k="u2" inputmode="decimal" value="${l.u2??''}"></div>
+<div><label>علاج هبوط (إيه وكام)</label><input data-t="${l.t}" data-k="hy" value="${esc(l.hy)}"></div>
+<div><label>ملاحظة</label><input data-t="${l.t}" data-k="nt" value="${esc(l.nt)}" placeholder="تعبانة، أكلت أقل..."></div></div></li>`}).join(''):'<li class="small">لسه مفيش.</li>'}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.closest('#meal')){st.meal=b.dataset.v;calc()}
+ else if(b.closest('#snacks')){$('direct').value=b.dataset.g;st.rows=[];drawRows();if(!st.meal)st.meal='s';calc()}
+ else if(b.id==='add'){st.rows.push({f:0,q:''});drawRows();calc()}
+ else if(b.classList.contains('fx')){st.rows.splice(+b.dataset.i,1);drawRows();calc()}
+ else if(b.id==='give'){const k0=st.meal||autoMeal();LOG.push({t:Date.now(),u:+b.dataset.u,bg:num($('bg').value),c:carbs(),m:k0,fl:fatLevel().lv,pl:+(b.dataset.l||0),it:st.rows.filter(r=>num(r.q)).map(r=>FOODS[r.f][0].replace(/ \(.*\)/,'')+' '+r.q).join('، ')});LOG[LOG.length-1].gt=bgAuto?'Sensor':'Finger';if(NS.h)LOG[LOG.length-1].pend=1;LOG=LOG.slice(-80);save('fz_log',LOG);sync();$('xu').value='';$('xm').value='';$('bg').value='';$('direct').value='';$('hypo').checked=false;bgAuto=false;st.rows=[{f:0,q:''}];st.meal=null;drawRows();drawLog();const tt=new Date(Date.now()+2*36e5).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});st.flash=`<div class="alert">اتسجلت ✓ اعملي منبه الساعة ${tt}: قيسي السكر واكتبيه في سجل الوجبات.</div>`;st.flashT=Date.now()+6e5;calc()}
+ else if(b.closest('#log .hd')){const l=LOG.find(x=>x.t==b.dataset.t);if(l&&!confirmDel(b))return;LOG=LOG.filter(x=>x!==l);save('fz_log',LOG);drawLog();calc();if(l&&l.id&&NS.h)(async()=>{try{await api('/api/v1/treatments/'+l.id,{method:'DELETE'});if(l.u2id)await api('/api/v1/treatments/'+l.u2id,{method:'DELETE'})}catch(e){}sync()})()}
+ else if(b.id==='useCgm'){if(CGM){$('bg').value=CGM.v;bgAuto=true;calc()}}
+ else if(b.id==='nsGo'){(async()=>{const u=$('nsUrl').value.trim(),s=$('nsSec').value.trim();if(!/^https:\/\//.test(u)){$('nsMsg').textContent='العنوان لازم يبدأ بـ https://';return}if(s.length<12){$('nsMsg').textContent='الباسورد ١٢ حرف على الأقل.';return}
+  NS={url:u,h:await sha1(s)};$('nsMsg').textContent='بيجرب...';try{await api('/api/v1/verifyauth');const v=await api('/api/v1/treatments.json?count=1');save('fz_ns',NS);$('nsSec').value='';$('nsMsg').textContent='اتربط ✓';sync()}catch(e){NS={url:u,h:''};$('nsMsg').textContent=String(e.message).includes('401')?'الباسورد غلط.':'مش قادر يوصل. افتح عنوان الدفتر في المتصفح الأول علشان السيرفر يصحى، وجرّب تاني بعد دقيقة.'}drawCGM();drawSync()})()}
+ else if(b.id==='nsOff'){NS={url:NS.url,h:''};save('fz_ns',NS);CGM=null;$('nsMsg').textContent='اتفصل. الجرعات القديمة فاضلة على الموبايل.';drawCGM();drawSync()}
+ else if(b.id==='copy'){const cut=Date.now()-3*864e5;const txt='سجل فيروز (آخر ٣ أيام)\n'+LOG.filter(l=>l.t>=cut).map(l=>{const d=new Date(l.t);return `${d.toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'numeric'})} ${d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})} | ${MN[l.m]||''} | سكر ${l.bg??'-'} | كارب ${Math.round(l.c||0)} | دهون ${['قليلة','متوسطة','كتير'][l.fl??0]} | جرعة ${l.u}${l.u2?' + '+l.u2+' بعدين':''} | بعد ساعتين ${l.bg2??'-'}${l.hy?' | هبوط: '+l.hy:''}${l.nt?' | '+l.nt:''}${l.it?' | '+l.it:''}`}).join('\n');navigator.clipboard.writeText(txt).then(()=>$('copyMsg').textContent='اتنسخ ✓ الصقه في الشات.',()=>$('copyMsg').textContent='النسخ مش متاح هنا.')}
+ else if(b.id==='reset'){S=Object.assign({},DEF);save('fz_settings',S);fillSettings();calc()}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='bg'){bgAuto=false;st.flash=null}
+ if(t.classList.contains('fq')){st.rows[+t.dataset.i].q=t.value;t.parentElement.querySelector('b').textContent=f(rowCarb(st.rows[+t.dataset.i]))}
+ calc()});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.k&&t.closest('#log')){const l=LOG.find(x=>x.t==t.dataset.t);if(l){const k=t.dataset.k;if(k==='hy'||k==='nt')l[k]=t.value.trim();else{const v=num(t.value);l[k]=v;if(k==='u2')l.t2=v?Date.now():undefined}save('fz_log',LOG);calc();(async()=>{if(k==='u2')await setPart2(l);await putOne(l);save('fz_log',LOG);drawSync()})()}}
+ if(t.classList.contains('fs')){st.rows[+t.dataset.i].f=+t.value;drawRows();calc()}else if(t.type==='checkbox')calc()});
+
+const ids=['bg','direct','xu','xm'];
+const getState=()=>({meal:st.meal,rows:st.rows,hypo:$('hypo').checked,v:ids.map(i=>$(i).value)});
+function start(d){
+ fillSettings();
+ if(d&&d.v){st.meal=d.meal??null;st.rows=d.rows||[];$('hypo').checked=!!d.hypo;ids.forEach((i,j)=>$(i).value=d.v[j]??'')}
+ if(!st.rows.length)st.rows=[{f:0,q:''}];
+ $('nsUrl').value=NS.url;drawRows();drawLog();drawCGM();drawSync();calc();
+ if(!window.__fzLoop){window.__fzLoop=1;sync();setInterval(sync,60000);setInterval(drawCGM,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
+ window.claude?.hot?.snapshot?.(getState);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
