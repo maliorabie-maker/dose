@@ -33,8 +33,19 @@ header div{max-width:720px;margin:auto}
 header h1{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.05;font-weight:800}
 header p{margin:6px 0 0;opacity:.85}
 </style>
-<header><div><h1>جرعة فيروز</h1><p>السكر + الأكل = الجرعة دلوقتي، والباقي بعد ساعتين</p></div></header>
+<header><div><h1>جرعة فيروز</h1><p id="hdrBg">السكر + الأكل = الجرعة دلوقتي، والباقي بعد ساعتين</p></div></header>
+<style>
+body{padding-bottom:84px}
+.tab{display:none}.tab.on{display:block}
+#nav{position:fixed;inset-inline:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+#nav button{border:0;border-radius:10px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--mut);background:transparent}
+#nav button b{font-size:20px;line-height:1}
+#nav button[aria-current=page]{background:var(--soft);color:var(--blue)}
+@media print{#nav,header,.noprint{display:none!important}.tab{display:none!important}#t-rep{display:block!important}body{padding:0}}
+</style>
+<nav id="nav" aria-label="أقسام التطبيق"><button data-tab="calc" aria-current="page"><b>＋</b>الجرعة</button><button data-tab="log"><b>☰</b>السجل</button><button data-tab="rep"><b>◔</b>التقرير</button><button data-tab="set"><b>⚙</b>الإعدادات</button></nav>
 <main>
+<div class="tab on" id="t-calc">
 <style>
 #adv:empty{display:none}
 #adv{margin-top:16px;display:grid;gap:10px}
@@ -46,6 +57,19 @@ header p{margin:6px 0 0;opacity:.85}
 #adv .c .big{font-size:34px;font-weight:800;line-height:1.1}
 #adv .c button{margin-top:8px;width:100%}
 </style>
+<style>
+#live{margin-top:14px;border:1.5px solid var(--line);border-radius:16px;padding:12px 12px 6px}
+#live:empty{display:none}
+#live .top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+#live .v{font-size:52px;font-weight:800;line-height:1}
+#live .v small{font-size:28px}
+#live .meta{text-align:start;font-size:14px;color:var(--mut)}
+#live .pred{margin-top:6px;font-weight:700}
+#live .rng{display:flex;gap:6px;margin-top:4px}#live .rng button{min-height:34px;padding:0 10px;font-size:13px}
+#live .rng button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#live svg{display:block;margin-top:6px;color:var(--ink)}
+</style>
+<section id="live" aria-live="polite"></section>
 <section id="adv" aria-live="polite"></section>
 
 <style>
@@ -109,6 +133,8 @@ header p{margin:6px 0 0;opacity:.85}
 .gv{margin-top:14px}.gv input{font-size:24px;font-weight:800;text-align:center;background:#fff;color:#111}
 </style>
 <section id="res" aria-live="polite"><h3>اكتب السكر علشان تطلع الجرعة</h3></section>
+</div>
+<div class="tab" id="t-log">
 
 <style>
 #log{list-style:none;padding:0;margin:0}
@@ -149,15 +175,16 @@ header p{margin:6px 0 0;opacity:.85}
 <div id="evf"></div>
 <ul id="evl"></ul>
 
-
+</div>
+<div class="tab" id="t-set">
 <style>
 details{margin-top:24px;border:1.5px solid var(--line);border-radius:12px;padding:6px 14px}
 summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}
 .set{width:100%;border-collapse:collapse}.set td,.set th{padding:4px}.set th{text-align:start;font-size:14px}
 .set input{min-height:40px;text-align:center}
 </style>
-<details>
-<summary>الإعدادات (معاملات فيروز)</summary>
+<details open>
+<summary>معاملات فيروز</summary>
 <table class="set"><thead><tr><th></th><th>فطار</th><th>غدا</th><th>عشا</th></tr></thead><tbody>
 <tr><th>١ وحدة تغطي (جم)</th><td><input id="icr_b" inputmode="decimal"></td><td><input id="icr_l" inputmode="decimal"></td><td><input id="icr_d" inputmode="decimal"></td></tr>
 <tr><th>١ وحدة تنزّل</th><td><input id="isf_b" inputmode="decimal"></td><td><input id="isf_l" inputmode="decimal"></td><td><input id="isf_d" inputmode="decimal"></td></tr>
@@ -180,6 +207,24 @@ summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:p
 <p class="small" id="nsMsg"></p>
 </details>
 <p class="small">الحاسبة بتساعد في الحسبة، مش بديل عن الدكتورة. لو الجرعة شكلها غريب، راجع الأرقام قبل الحقن.</p>
+</div>
+<style>
+#rdays button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.rp h3{margin:22px 0 8px;font-size:18px}
+.rhead{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kpi div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.kpi span{font-size:13px;color:var(--mut)}.kpi b{font-size:26px;line-height:1.2}.kpi small{font-size:12px;color:var(--mut)}
+.tirw{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:stretch}
+.tirb{display:flex;flex-direction:column;border-radius:8px;overflow:hidden;min-height:180px;border:1px solid var(--line)}.tirb i{display:block}
+.tirt{width:100%;border-collapse:collapse}.tirt td{padding:6px 4px;border-bottom:1px solid var(--line)}.tirt span{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
+.rt{width:100%;border-collapse:collapse;font-size:14px}.rt th,.rt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start}.rt th{color:var(--mut);font-weight:600}
+.dayc{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px;break-inside:avoid}
+.dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px}.dh span{color:var(--mut)}
+.rp svg{color:var(--ink);display:block;margin-top:6px}
+@media print{.rp{font-size:12px}.kpi b{font-size:20px}}
+</style>
+<div class="tab" id="t-rep"></div>
 </main>
 
 <script>
@@ -238,10 +283,10 @@ async function sync(){if(!NS.h||busy)return;busy=true;try{
  LOG=srv.concat(local).sort((a,b)=>a.t-b.t).slice(-80);save('fz_log',LOG);
  for(const l of LOG.filter(x=>x.id&&x.bg2==null&&x.c>0&&Date.now()-x.t>=125*6e4&&Date.now()-x.t<12*36e5).slice(-3)){const a=l.t+115*6e4,b=l.t+125*6e4;
   const r=await api('/api/v1/entries/sgv.json?count=3&find[date][$gte]='+a+'&find[date][$lte]='+b);if(r&&r.length){r.sort((x,y)=>Math.abs(x.date-l.t-72e5)-Math.abs(y.date-l.t-72e5));l.bg2=r[0].sgv;l.bg2a=1;await putOne(l)}}
- const e=await api('/api/v1/entries/sgv.json?count=1');if(e&&e[0])CGM={v:e[0].sgv,t:e[0].date,d:e[0].direction};
+ const e=await api('/api/v1/entries/sgv.json?count=300&find[date][$gte]='+(Date.now()-12*36e5));if(e&&e[0]){CGM={v:e[0].sgv,t:e[0].date,d:e[0].direction};RECENT=e.filter(x=>x.sgv>0).map(x=>({t:x.date,v:x.sgv})).sort((a,b)=>a.t-b.t)}
  SYNC={ok:true,at:Date.now(),err:''}}
  catch(err){SYNC={ok:false,at:SYNC.at,err:String(err.message||err)}}
- finally{busy=false;save('fz_log',LOG);drawEv();drawCGM();drawSync();if(!document.activeElement||!document.activeElement.closest('#log'))drawLog();autoBG();calc()}}
+ finally{busy=false;save('fz_log',LOG);drawEv();drawLive();drawCGM();drawSync();if(!document.activeElement||!document.activeElement.closest('#log'))drawLog();autoBG();calc()}}
 let bgAuto=false;
 function autoBG(){if(!CGM||(st.flash&&Date.now()<st.flashT))return;const age=(Date.now()-CGM.t)/6e4;if(age<15&&(!$('bg').value||bgAuto)){$('bg').value=CGM.v;bgAuto=true}}
 
@@ -298,15 +343,40 @@ function drawEv(){const cut=Date.now()-2*864e5,L=EV.filter(e=>e.t>=cut).sort((a,
  $('evl').innerHTML=L.length?L.map(e=>{const d=new Date(e.t);return `<li><span>${d.toLocaleDateString('ar-EG',{weekday:'short'})} ${d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}: ${esc(evText(e))}${e.pend?' ⏳':''}</span><button data-et="${e.t}" data-ek="${e.k}">شيل</button></li>`}).join(''):''}
 function applyBody(){const b=EV.filter(e=>e.k==='body'&&e.wt).sort((a,c)=>c.t-a.t)[0];if(b&&b.wt&&b.wt!==S.wt){S.wt=b.wt;save('fz_settings',S);fillSettings()}const h=EV.filter(e=>e.k==='body'&&e.ht).sort((a,c)=>c.t-a.t)[0];if(h)save('fz_ht',h.ht)}
 async function evPush(e){if(!NS.h)return;try{const r=await api('/api/v1/treatments',{method:'POST',body:evTr(e)});const id=Array.isArray(r)?r[0]?._id:r?._id;if(id){e.id=id;delete e.pend}}catch(x){e.pend=1}}
+
+let RECENT=[],LIVEH=3;
+function trend(){const R=RECENT.filter(e=>Date.now()-e.t<40*6e4).sort((a,b)=>a.t-b.t);const last=R[R.length-1];if(!last||Date.now()-last.t>15*6e4)return null;
+ const W=R.filter(e=>last.t-e.t<=20*6e4);if(W.length<3)return{v:last.v,t:last.t,rate:null};
+ const n=W.length,mx=W.reduce((a,e)=>a+e.t,0)/n,my=W.reduce((a,e)=>a+e.v,0)/n;let num=0,den=0;W.forEach(e=>{num+=(e.t-mx)*(e.v-my);den+=(e.t-mx)**2});
+ const rate=den?num/den*6e4:0;const p20=last.v+rate*(20+(Date.now()-last.t)/6e4);return{v:last.v,t:last.t,rate,p20,p30:last.v+rate*(30+(Date.now()-last.t)/6e4)}}
+function liveSVG(tr){const w=680,h=260,x0=48,now=Date.now(),t0=now-LIVEH*36e5,t1=now+25*6e4,X=t=>x0+(w-x0)*(t-t0)/(t1-t0),lo=40,hi=350,Yl=v=>10+(h-40)*(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo));
+ let g=`<rect x="${x0}" y="${Yl(180)}" width="${w-x0}" height="${Yl(70)-Yl(180)}" fill="#0b7a4b" opacity=".10"/>`;
+ for(const v of[70,180,250])g+=`<line x1="${x0}" x2="${w}" y1="${Yl(v)}" y2="${Yl(v)}" stroke="${v===70?'#c2410c':'#b45309'}" stroke-dasharray="4 4" opacity=".6"/><text x="${x0-6}" y="${Yl(v)+6}" font-size="17" text-anchor="end" fill="currentColor" opacity=".75">${v}</text>`;
+ const step=LIVEH<=3?36e5/2:LIVEH<=6?36e5:3*36e5;for(let t=Math.ceil(t0/step)*step;t<=now;t+=step)g+=`<line x1="${X(t)}" x2="${X(t)}" y1="10" y2="${h-30}" stroke="currentColor" opacity=".1"/><text x="${X(t)}" y="${h-6}" font-size="16" text-anchor="middle" fill="currentColor" opacity=".7">${new Date(t).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}</text>`;
+ g+=`<line x1="${X(now)}" x2="${X(now)}" y1="10" y2="${h-30}" stroke="currentColor" opacity=".35"/>`;
+ const col=v=>v<70?'#b42318':v>250?'#b45309':v>180?'#d97706':'#0b7a4b';
+ RECENT.filter(e=>e.t>=t0).forEach(e=>{g+=`<circle cx="${X(e.t).toFixed(1)}" cy="${Yl(e.v).toFixed(1)}" r="4.5" fill="${col(e.v)}"/>`});
+ LOG.concat([]).filter(l=>l.t>=t0).forEach(l=>{const x=X(l.t);g+=`<polygon points="${x-8},${h-30} ${x+8},${h-30} ${x},${h-44}" fill="#1f3a93"/><text x="${x}" y="${h-48}" font-size="16" font-weight="700" text-anchor="middle" fill="#1f3a93">${f(l.u)}</text>`;if(l.c>0)g+=`<circle cx="${x}" cy="18" r="7" fill="#e4572e"/><text x="${x}" y="44" font-size="16" font-weight="700" text-anchor="middle" fill="#e4572e">${f(Math.round(l.c))}</text>`});
+ if(tr&&tr.rate!=null){const tp=now+20*6e4;g+=`<line x1="${X(tr.t)}" y1="${Yl(tr.v)}" x2="${X(tp)}" y2="${Yl(tr.p20)}" stroke="${col(tr.p20)}" stroke-width="3" stroke-dasharray="6 5"/><circle cx="${X(tp)}" cy="${Yl(tr.p20)}" r="7" fill="none" stroke="${col(tr.p20)}" stroke-width="3"/>`}
+ return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="رسم السكر آخر ${LIVEH} ساعات">${g}</svg>`}
+function drawLive(){const el=$('live');if(!el)return;if(!NS.h||!RECENT.length){el.innerHTML='';return}
+ const tr=trend(),last=RECENT[RECENT.length-1],age=Math.round((Date.now()-last.t)/6e4),a=ARW[CGM?.d]||'';
+ let pred='';if(!tr)pred=`<p class="pred" style="color:var(--warn)">آخر قراية من ${f(age)} دقيقة: الحساس مش باعت. قيس صباع.</p>`;
+ else if(tr.rate!=null){const r=tr.rate,p=Math.round(tr.p20),c=p<70?'var(--warn)':p>250?'#b45309':'var(--ok)';
+  pred=`<p class="pred" style="color:${c}">${Math.abs(r)<0.5?'ثابت تقريباً':(r<0?'نازل ':'طالع ')+f(Math.round(Math.abs(r)*10)/10)+' في الدقيقة'}، بعد ٢٠ دقيقة حوالي ${f(Math.max(40,p))}</p>`}
+ el.innerHTML=`<div class="top"><div class="v" style="color:${last.v<70?'var(--warn)':'inherit'}">${f(last.v)} <small>${a}</small></div><div class="meta">من ${f(age)} دقيقة<br>mg/dL</div></div>${pred}${liveSVG(tr)}<div class="rng">${[3,6,12].map(n=>`<button data-lh="${n}" aria-pressed="${LIVEH===n}">${f(n)} ساعات</button>`).join('')}</div><p class="small">النقط: الحساس، الخط المتقطع: التوقع ٢٠ دقيقة، ▲ جرعة، ● كارب</p>`}
 const FALL=['SingleDown','DoubleDown','FortyFiveDown'],RISE=['SingleUp','DoubleUp','FortyFiveUp'];
 let ADV={};
 function advise(){const el=$('adv');if(!el)return;const cards=[];ADV={};
  const now=Date.now(),hr=new Date().getHours(),night=hr>=21||hr<6,k=autoMeal(),step=S.half?.5:1;
  const age=CGM?(now-CGM.t)/6e4:999,v=CGM&&age<15?CGM.v:null,dir=CGM?CGM.d:'';
  const fall=FALL.includes(dir),rise=RISE.includes(dir),a=ARW[dir]||'';
+ const TR=trend();
+ if(TR&&TR.rate!=null&&v!=null&&v>=70&&TR.p20<70){const mins=Math.max(1,Math.round((v-70)/Math.abs(TR.rate)));cards.push(`<div class="c red"><h3>هبوط متوقع خلال ~${f(mins)} دقيقة</h3><p>دلوقتي ${f(v)} ${a} ونازل ${f(Math.round(Math.abs(TR.rate)*10)/10)} في الدقيقة، يعني بعد ٢٠ دقيقة حوالي ${f(Math.max(40,Math.round(TR.p20)))}.</p><p><b>صباع دلوقتي.</b> لو أقل من ١٠٠: ${f(Math.round(.3*S.wt))} جم سكر وقيس بعد ١٥ دقيقة. ومتدّيش أنسولين.</p></div>`);lnNow('pl'+Math.floor(now/9e5),'هبوط متوقع: '+v+' ونازل','بعد ٢٠ دقيقة حوالي '+Math.max(40,Math.round(TR.p20))+'. قيس صباع.')}
+ else if(TR&&TR.rate!=null&&v!=null&&TR.rate>=2&&TR.p20>250&&v<300)cards.push(`<div class="c amb"><h3>طالع بسرعة</h3><p>${f(v)} وطالع ${f(Math.round(TR.rate*10)/10)} في الدقيقة، يعني بعد ٢٠ دقيقة حوالي ${f(Math.round(TR.p20))}. راقب، ومتصححش قبل ما يعدّي ٣ ساعات من آخر أنسولين.</p></div>`);
  // 1) hypo / dropping
  if(v!=null&&v<70){const g=Math.round(.3*S.wt);cards.push(`<div class="c red"><h3>هبوط: ${f(v)} ${a}</h3><p class="big">${f(g)} جم سكر</p><p>حوالي معلقة صغيرة ونص في ميه. صباع بعد ١٥ دقيقة، ولو لسه أقل من ٨٠ كرّر. من غير تمر ولا بسكوت ولا عصير كتير. ومن غير أنسولين.</p></div>`)}
- else if(v!=null&&v<100&&(dir==='SingleDown'||dir==='DoubleDown'||(v<90&&fall))){cards.push(`<div class="c amb"><h3>نازل: ${f(v)} ${a}</h3><p>صباع دلوقتي. لو أقل من ٨٠: ٦ جم سكر وقيس بعد ١٥ دقيقة. لو فوق ٨٠: راقب كل ١٠ دقايق.</p></div>`)}
+ else if(v!=null&&v<100&&!cards.length&&(dir==='SingleDown'||dir==='DoubleDown'||(v<90&&fall))){cards.push(`<div class="c amb"><h3>نازل: ${f(v)} ${a}</h3><p>صباع دلوقتي. لو أقل من ٨٠: ٦ جم سكر وقيس بعد ١٥ دقيقة. لو فوق ٨٠: راقب كل ١٠ دقايق.</p></div>`)}
  // 2) second part of a meal
  const cand=LOG.filter(l=>l.pl>0&&(now-l.t)/6e4>=100&&(now-l.t)/6e4<=250).slice(-1)[0];
  if(cand&&!(v!=null&&v<100)){const m=(now-cand.t)/6e4,[s1,s2]=splitLater(cand.pl,step),done=cand.u2||0,left=cand.pl-done;
@@ -329,7 +399,7 @@ function advise(){const el=$('adv');if(!el)return;const cards=[];ADV={};
  const tk=new Date().toDateString();if(hr<2&&load('fz_tres','')!==tk)cards.push(`<div class="c"><h3>ميعاد التريسيبا</h3><p>جرعة الليل المعتادة (٣ وحدات) الساعة ١٢:٣٠.</p><button id="advTres">اتاخدت ✓</button></div>`);
  el.innerHTML=cards.join('');
  if(v!=null&&v<70)lnNow('lo'+Math.floor(now/9e5),'هبوط: '+v,'اديها '+Math.round(.3*S.wt)+' جم سكر وقيس بعد ١٥ دقيقة.');else if(v!=null&&v>=300)lnNow('hi'+Math.floor(now/36e5),'عالي: '+v,'افتح الحاسبة: كيتون بول، وشوف التصحيح.')}
-function drawCGM(){advise();const el=$('cgm');if(!NS.h){el.innerHTML='';return}
+function drawCGM(){advise();const hb=$('hdrBg');if(hb){if(CGM&&(Date.now()-CGM.t)<15*6e4)hb.textContent=`السكر دلوقتي ${f(CGM.v)} ${ARW[CGM.d]||''}، من ${f(Math.round((Date.now()-CGM.t)/6e4))} دقيقة`;else hb.textContent='السكر + الأكل = الجرعة دلوقتي، والباقي بعد ساعتين'}const el=$('cgm');if(!NS.h){el.innerHTML='';return}
  if(!CGM){el.innerHTML='<span>الحساس: لسه مفيش قراءة</span>';return}
  const age=Math.round((Date.now()-CGM.t)/6e4),a=ARW[CGM.d]||'';
  const w=age>=15?'القراءة قديمة: الحساس أو الموبايل بتاعها مش باعت. قيس بالصباع.':(CGM.d==='DoubleUp'||CGM.d==='DoubleDown')?'السهم سريع: أكّد بالصباع قبل الحقن.':CGM.v<80||CGM.v>300?'الرقم بعيد: أكّد بالصباع قبل الحقن.':'';
@@ -437,6 +507,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='evSave'){const e=evRead(b.dataset.k);if(!e){b.textContent='كمّل البيانات الأول';return}if(NS.h)e.pend=1;EV.push(e);save('fz_ev',EV);applyBody();
   if(e.k==='tres'&&new Date(e.t).getHours()<3)save('fz_tres',new Date().toDateString());$('evf').innerHTML='';drawEv();advise();(async()=>{await evPush(e);save('fz_ev',EV);drawEv()})()}
  else if(b.closest('#evl')){const e=EV.find(x=>x.t==b.dataset.et&&x.k==b.dataset.ek);if(e&&!confirmDel(b))return;EV=EV.filter(x=>x!==e);save('fz_ev',EV);drawEv();if(e&&e.id&&NS.h)api('/api/v1/treatments/'+e.id,{method:'DELETE'}).catch(()=>{})}
+ else if(b.closest('#nav')){showTab(b.dataset.tab)}
+ else if(b.dataset.lh){LIVEH=+b.dataset.lh;drawLive()}
+ else if(b.dataset.rd){REP.days=+b.dataset.rd;repLoad()}
+ else if(b.id==='repR'){repLoad()}
+ else if(b.id==='repP'){if(window.Capacitor?.isNativePlatform?.()){$('repMsg').textContent='الطباعة من جوه التطبيق مش متاحة: افتح https://maliorabie-maker.github.io/dose/ في Chrome، ومن التقرير دوس اطبع واختار "حفظ PDF".'}else print()}
  else if(b.id==='useCgm'){if(CGM){$('bg').value=CGM.v;bgAuto=true;calc()}}
  else if(b.id==='nsGo'){(async()=>{const u=$('nsUrl').value.trim(),s=$('nsSec').value.trim();if(!/^https:\/\//.test(u)){$('nsMsg').textContent='العنوان لازم يبدأ بـ https://';return}if(s.length<12){$('nsMsg').textContent='الباسورد ١٢ حرف على الأقل.';return}
   NS={url:u,h:await sha1(s)};$('nsMsg').textContent='بيجرب...';try{await api('/api/v1/verifyauth');const v=await api('/api/v1/treatments.json?count=1');save('fz_ns',NS);$('nsSec').value='';$('nsMsg').textContent='اتربط ✓';sync()}catch(e){NS={url:u,h:''};$('nsMsg').textContent=String(e.message).includes('401')?'الباسورد غلط.':'مش قادر يوصل. افتح عنوان الدفتر في المتصفح الأول علشان السيرفر يصحى، وجرّب تاني بعد دقيقة.'}drawCGM();drawSync()})()}
@@ -453,12 +528,107 @@ document.addEventListener('change',e=>{const t=e.target;
 
 const ids=['bg','direct','xu','xm'];
 const getState=()=>({meal:st.meal,rows:st.rows,hypo:$('hypo').checked,v:ids.map(i=>$(i).value)});
+
+let REP={days:7,data:null,busy:false,err:''};
+const H=36e5,D=864e5;
+function q(a,p){if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)}
+const r0=x=>x==null||isNaN(x)?'–':f(Math.round(x));
+const r1=x=>x==null||isNaN(x)?'–':f(Math.round(x*10)/10);
+const hm=t=>new Date(t).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
+const dname=t=>new Date(t).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'numeric'});
+function dayStart(t){const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+function minOfDay(t){const d=new Date(t);return d.getHours()*60+d.getMinutes()}
+async function repLoad(){const el=$('t-rep');
+ if(!NS.h){el.innerHTML='<h2>تقرير الدكتورة</h2><p>التقرير محتاج الربط بالدفتر: من الإعدادات اكتب باسورد الدفتر ودوس "اربط".</p>';return}
+ if(REP.busy)return;REP.busy=true;REP.err='';repDraw(true);
+ try{const to=Date.now(),from=dayStart(to-(REP.days-1)*D);
+  const ent=await api('/api/v1/entries/sgv.json?count='+(REP.days*300+100)+'&find[date][$gte]='+from);
+  const tr=await api('/api/v1/treatments.json?count=3000&find[created_at][$gte]='+encodeURIComponent(new Date(from).toISOString()));
+  REP.data={from,to,ent:(ent||[]).filter(e=>e.sgv>0).map(e=>({t:e.date,v:e.sgv})).sort((a,b)=>a.t-b.t),tr:(tr||[]).map(d=>Object.assign({},d,{t:Date.parse(d.created_at)})).sort((a,b)=>a.t-b.t)}}
+ catch(e){REP.err=String(e.message||e)}finally{REP.busy=false;repDraw()}}
+function stats(E){const v=E.map(e=>e.v),n=v.length;if(!n)return null;const avg=v.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(v.reduce((a,b)=>a+(b-avg)**2,0)/n);
+ const pc=fn=>100*v.filter(fn).length/n;
+ return{n,avg,sd,cv:100*sd/avg,gmi:3.31+0.02392*avg,vlow:pc(x=>x<54),low:pc(x=>x>=54&&x<70),tir:pc(x=>x>=70&&x<=180),high:pc(x=>x>180&&x<=250),vhigh:pc(x=>x>250),tight:pc(x=>x>=70&&x<=140),min:Math.min(...v),max:Math.max(...v)}}
+function hypos(E){const out=[];let cur=null;for(const e of E){if(e.v<70){if(!cur)cur={s:e.t,e:e.t,min:e.v};else{cur.e=e.t;cur.min=Math.min(cur.min,e.v)}}else if(cur){if(cur.e-cur.s>=10*6e4)out.push(cur);cur=null}}if(cur&&cur.e-cur.s>=10*6e4)out.push(cur);return out}
+function nearCgm(E,t,win=10*6e4){let best=null,bd=win;for(const e of E){const d=Math.abs(e.t-t);if(d<=bd){bd=d;best=e}}return best?best.v:null}
+const Y=(v,h,top=10,bot=30)=>{const lv=Math.log(Math.max(40,Math.min(400,v)));return top+(h-top-bot)*(1-(lv-Math.log(40))/(Math.log(400)-Math.log(40)))};
+function grid(w,h,x0){let g='';for(const[v,c]of[[54,'#b42318'],[70,'#c2410c'],[180,'#b45309'],[250,'#b42318']])g+=`<line x1="${x0}" x2="${w}" y1="${Y(v,h)}" y2="${Y(v,h)}" stroke="${c}" stroke-dasharray="3 3" stroke-width="1" opacity=".55"/><text x="${x0-4}" y="${Y(v,h)+4}" font-size="17" text-anchor="end" fill="currentColor" opacity=".75">${v}</text>`;
+ g+=`<rect x="${x0}" y="${Y(180,h)}" width="${w-x0}" height="${Y(70,h)-Y(180,h)}" fill="#0b7a4b" opacity=".08"/>`;
+ for(let hh=0;hh<=24;hh+=6){const x=x0+(w-x0)*hh/24;g+=`<line x1="${x}" x2="${x}" y1="8" y2="${h-30}" stroke="currentColor" opacity=".12"/><text x="${x}" y="${h-4}" font-size="17" text-anchor="middle" fill="currentColor" opacity=".75">${hh===0||hh===24?'١٢ص':hh===12?'١٢ض':hh<12?f(hh)+'ص':f(hh-12)+'م'}</text>`}return g}
+function agpSVG(E){const w=680,h=300,x0=52,B=48,bins=Array.from({length:B},()=>[]);E.forEach(e=>bins[Math.floor(minOfDay(e.t)/30)%B].push(e.v));
+ const P=[.05,.25,.5,.75,.95].map(p=>bins.map(b=>b.length>=2?q(b,p):(b.length?b[0]:null)));
+ const X=i=>x0+(w-x0)*(i+.5)/B;
+ const band=(lo,hi,op)=>{let pts=[],back=[];for(let i=0;i<B;i++)if(P[lo][i]!=null){pts.push(`${X(i)},${Y(P[hi][i],h)}`);back.unshift(`${X(i)},${Y(P[lo][i],h)}`)}return pts.length>1?`<polygon points="${pts.concat(back).join(' ')}" fill="#1f3a93" opacity="${op}"/>`:''};
+ let med='';for(let i=0;i<B;i++)if(P[2][i]!=null)med+=(med?'L':'M')+X(i)+','+Y(P[2][i],h);
+ return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="منحنى اليوم المجمّع">${grid(w,h,x0)}${band(0,4,.13)}${band(1,3,.28)}<path d="${med}" fill="none" stroke="#1f3a93" stroke-width="3.5"/></svg>`}
+function daySVG(E,T,ds){const w=680,h=230,x0=52,X=t=>x0+(w-x0)*(t-ds)/D;let p='',last=null;
+ E.forEach(e=>{const gap=last&&e.t-last>20*6e4;p+=(p&&!gap?'L':'M')+X(e.t).toFixed(1)+','+Y(e.v,h).toFixed(1);last=e.t});
+ let m='';T.forEach(d=>{const x=X(d.t),fz=d.fz||{};
+  if(+d.insulin>0&&!fz.part2)m+=`<polygon points="${x-8},${h-30} ${x+8},${h-30} ${x},${h-44}" fill="#1f3a93"/><text x="${x}" y="${h-48}" font-size="17" font-weight="700" text-anchor="middle" fill="#1f3a93">${f(+d.insulin)}${fz.u2?'+'+f(fz.u2):''}</text>`;
+  if(+d.carbs>0&&d.eventType!=='Carb Correction')m+=`<circle cx="${x}" cy="16" r="7" fill="#e4572e"/><text x="${x}" y="42" font-size="17" font-weight="700" text-anchor="middle" fill="#e4572e">${f(+d.carbs)}</text>`;
+  if(fz.kind==='hypo')m+=`<circle cx="${x}" cy="16" r="7" fill="#b42318"/><text x="${x}" y="42" font-size="16" text-anchor="middle" fill="#b42318">هبوط</text>`;
+  if(fz.kind==='finger'||(d.eventType==='BG Check'&&d.glucose))m+=`<text x="${x}" y="${Y(+d.glucose,h)+4}" font-size="20" text-anchor="middle" fill="#7c3aed">✕</text>`;
+  if(fz.kind==='tres')m+=`<text x="${x}" y="${h-34}" font-size="16" font-weight="700" text-anchor="middle" fill="#0b7a4b">ت${f(fz.u)}</text>`;
+  if(fz.kind==='sleep'||fz.kind==='wake')m+=`<text x="${x}" y="62" font-size="18" text-anchor="middle" fill="currentColor" opacity=".7">${fz.kind==='sleep'?'☾':'☀'}</text>`;
+  if(fz.kind==='ex')m+=`<text x="${x}" y="62" font-size="16" text-anchor="middle" fill="#0b7a4b">رياضة</text>`});
+ return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img">${grid(w,h,x0)}<path d="${p}" fill="none" stroke="currentColor" stroke-width="2.2"/>${m}</svg>`}
+function tirBar(s){const seg=[[s.vhigh,'#b42318','فوق ٢٥٠'],[s.high,'#f59e0b','١٨١–٢٥٠'],[s.tir,'#0b7a4b','٧٠–١٨٠'],[s.low,'#e4572e','٥٤–٦٩'],[s.vlow,'#7f1d1d','تحت ٥٤']];
+ return `<div class="tirw"><div class="tirb">${seg.map(([v,c])=>`<i style="height:${Math.max(v,0)}%;background:${c}"></i>`).join('')}</div><table class="tirt">${seg.map(([v,c,l])=>`<tr><td><span style="background:${c}"></span>${l}</td><td><b>${r0(v)}٪</b></td><td class="small">${r0(v*14.4)} دقيقة/يوم</td></tr>`).join('')}</table></div>`}
+function mealRows(E,T){const rows=T.filter(d=>+d.insulin>0&&+d.carbs>0&&!(d.fz&&d.fz.part2)).map(d=>{const fz=d.fz||{},pre=+d.glucose||nearCgm(E,d.t),p2=nearCgm(E,d.t+2*H),p3=nearCgm(E,d.t+3*H);
+  const h=new Date(d.t).getHours(),k=h>=5&&h<13?'b':h>=13&&h<19?'l':'d';return{t:d.t,k,c:+d.carbs,u:+d.insulin+(+fz.u2||0),pre,p2,p3,fl:fz.fl,it:fz.it||''}});return rows}
+function repDraw(loading){const el=$('t-rep');const btn=[1,3,7,14,30].map(n=>`<button data-rd="${n}" aria-pressed="${REP.days===n}">${n===1?'النهارده':f(n)+' أيام'}</button>`).join('');
+ let h=`<h2>تقرير الدكتورة</h2><p class="small">بيتحسب لحظي من السيرفر: كل قراية وكل جرعة لحد دلوقتي.</p><div class="seg noprint" id="rdays">${btn}</div><div class="seg noprint" style="margin-top:8px"><button id="repR">تحديث ↻</button><button id="repP">اطبع / PDF</button></div><p class="small noprint" id="repMsg"></p>`;
+ if(loading){el.innerHTML=h+'<p>بيحمّل البيانات...</p>';return}
+ if(REP.err){el.innerHTML=h+`<p style="color:var(--warn)">مش قادر يجيب البيانات (${esc(REP.err)}). لو السيرفر نايم استنى دقيقة ودوس تحديث.</p>`;return}
+ const R=REP.data;if(!R){el.innerHTML=h;return}
+ const E=R.ent,T=R.tr,s=stats(E),exp=(Math.min(R.to,Date.now())-Math.max(R.from,E.length?E[0].t:R.from))/(5*6e4),act=E.length&&exp>0?Math.min(100,100*E.length/exp):0;
+ const d0=new Date(R.from),d1=new Date(R.to);
+ h+=`<div class="rp"><div class="rhead"><b>فيروز</b>، ${f(8)} سنين، ${f(S.wt)} كجم، سكر نوع أول من ١٦ نوفمبر ٢٠٢٦<br><span class="small">من ${d0.toLocaleDateString('ar-EG')} لحد ${d1.toLocaleDateString('ar-EG')} ${hm(R.to)}، حساس Syai</span></div>`;
+ if(!s){el.innerHTML=h+'<p>مفيش قرايات حساس في الفترة دي.</p></div>';return}
+ const RI=T.filter(d=>+d.insulin>0).reduce((a,d)=>a+(+d.insulin),0),TR=T.filter(d=>d.fz&&d.fz.kind==='tres').reduce((a,d)=>a+(+d.fz.u||0),0),CB=T.filter(d=>+d.carbs>0&&d.eventType!=='Carb Correction').reduce((a,d)=>a+(+d.carbs),0);
+ const ndays=Math.max(1,(Math.min(R.to,Date.now())-R.from)/D);
+ const hy=hypos(E);
+ h+=`<h3>الملخص</h3><div class="kpi">
+ <div><span>الوقت في النطاق ٧٠–١٨٠</span><b style="color:${s.tir>=70?'var(--ok)':'var(--warn)'}">${r0(s.tir)}٪</b><small>الهدف أكتر من ٧٠٪</small></div>
+ <div><span>متوسط السكر</span><b>${r0(s.avg)}</b><small>mg/dL</small></div>
+ <div><span>التراكمي المتوقع (GMI)</span><b>${r1(s.gmi)}٪</b><small>تقدير من الحساس</small></div>
+ <div><span>التذبذب (CV)</span><b style="color:${s.cv<=36?'var(--ok)':'var(--warn)'}">${r0(s.cv)}٪</b><small>الهدف ٣٦٪ أو أقل</small></div>
+ <div><span>تحت ٧٠</span><b style="color:${s.low+s.vlow<4?'var(--ok)':'var(--warn)'}">${r1(s.low+s.vlow)}٪</b><small>الهدف أقل من ٤٪، ${f(hy.length)} مرة</small></div>
+ <div><span>الحساس شغال</span><b>${r0(act)}٪</b><small>${f(E.length)} قراية</small></div>
+ <div><span>نطاق ضيق ٧٠–١٤٠</span><b>${r0(s.tight)}٪</b><small>أعلى/أقل: ${r0(s.max)} / ${r0(s.min)}</small></div>
+ <div><span>أنسولين في اليوم</span><b>${r1((RI+TR)/ndays)}</b><small>سريع ${r1(RI/ndays)} + تريسيبا ${r1(TR/ndays)}</small></div>
+ <div><span>كارب في اليوم</span><b>${r0(CB/ndays)}</b><small>جم (المتسجل بس)</small></div></div>`;
+ h+=`<h3>توزيع السكر</h3>${tirBar(s)}`;
+ h+=`<h3>منحنى اليوم المجمّع (AGP)</h3><p class="small">الخط الغامق: النص (الوسيط). الضل الغامق: نص الأيام. الفاتح: ٩٠٪ من الأيام. الأخضر: النطاق.</p>${agpSVG(E)}`;
+ const M=mealRows(E,T),MN2={b:'الصبح',l:'الضهر',d:'الليل'};
+ if(M.length){const g={b:[],l:[],d:[]};M.forEach(m=>g[m.k].push(m));
+  h+=`<h3>الوجبات: السكر بعد الأكل</h3><table class="rt"><tr><th>الوقت</th><th>عدد</th><th>كارب</th><th>قبل</th><th>بعد ساعتين</th><th>بعد ٣</th><th>جم لكل وحدة</th></tr>${Object.keys(g).filter(k=>g[k].length).map(k=>{const a=g[k],av=fn=>{const v=a.map(fn).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};return `<tr><td>${MN2[k]}</td><td>${f(a.length)}</td><td>${r0(av(m=>m.c))}</td><td>${r0(av(m=>m.pre))}</td><td>${r0(av(m=>m.p2))}</td><td>${r0(av(m=>m.p3))}</td><td>${r0(av(m=>m.c/m.u))}</td></tr>`}).join('')}</table>
+  <details class="noprint"><summary>كل وجبة لوحدها</summary><table class="rt">${M.slice().reverse().map(m=>`<tr><td>${dname(m.t)} ${hm(m.t)}</td><td>${r0(m.c)} جم</td><td>${r1(m.u)} و</td><td>${r0(m.pre)} ← ${r0(m.p2)} ← ${r0(m.p3)}</td><td class="small">${esc(m.it)}</td></tr>`).join('')}</table></details>`}
+ if(hy.length)h+=`<h3>الهبوطات</h3><table class="rt">${hy.slice().reverse().map(x=>`<tr><td>${dname(x.s)}</td><td>${hm(x.s)}</td><td>أقل رقم ${r0(x.min)}</td><td>${r0((x.e-x.s)/6e4+5)} دقيقة</td></tr>`).join('')}</table>`;
+ const days=[];for(let ds=dayStart(R.to);ds>=R.from;ds-=D)days.push(ds);
+ h+=`<h3>الأيام</h3><p class="small">▲ أنسولين سريع (الرقم بالوحدات)، ● كارب، ✕ صباع، ت تريسيبا، ☾ نوم، ☀ صحيان</p>`;
+ days.forEach(ds=>{const E1=E.filter(e=>e.t>=ds&&e.t<ds+D),T1=T.filter(d=>d.t>=ds&&d.t<ds+D),s1=stats(E1);
+  const ri=T1.filter(d=>+d.insulin>0).reduce((a,d)=>a+(+d.insulin),0),cb=T1.filter(d=>+d.carbs>0&&d.eventType!=='Carb Correction').reduce((a,d)=>a+(+d.carbs),0);
+  h+=`<div class="dayc"><div class="dh"><b>${dname(ds)}</b><span>${s1?`في النطاق ${r0(s1.tir)}٪، متوسط ${r0(s1.avg)}، تحت ٧٠ ${r0(s1.low+s1.vlow)}٪`:'مفيش قرايات'}، أنسولين ${r1(ri)}، كارب ${r0(cb)}</span></div>${E1.length?daySVG(E1,T1,ds):''}</div>`});
+ const K={med:'الأدوية',urine:'تحليل البول',lab:'تحاليل الدم',body:'الوزن والطول',sick:'تعب / مرض',ex:'الرياضة',note:'ملاحظات',hypo:'علاج الهبوط',finger:'الصباع',sleep:'النوم',wake:'الصحيان'};
+ const evs=T.filter(d=>d.fz&&d.fz.kind&&K[d.fz.kind]);
+ const sl=[];T.filter(d=>d.fz&&d.fz.kind==='sleep').forEach(a=>{const w=T.find(d=>d.fz&&d.fz.kind==='wake'&&d.t>a.t&&d.t-a.t<16*H);if(w)sl.push({s:a.t,w:w.t})});
+ if(sl.length)h+=`<h3>النوم</h3><table class="rt">${sl.slice().reverse().map(x=>`<tr><td>${dname(x.s)}</td><td>نامت ${hm(x.s)}</td><td>صحيت ${hm(x.w)}</td><td>${r1((x.w-x.s)/H)} ساعة</td><td>سكر النوم ${r0(nearCgm(E,x.s,20*6e4))} ← الصحيان ${r0(nearCgm(E,x.w,20*6e4))}</td></tr>`).join('')}</table>`;
+ const fg=evs.filter(d=>d.fz.kind==='finger'&&d.fz.cgm);if(fg.length){const df=fg.map(d=>Math.abs(d.fz.bg-d.fz.cgm)/d.fz.bg*100);h+=`<h3>الصباع مقابل الحساس</h3><p>${f(fg.length)} مقارنة، متوسط الفرق ${r0(df.reduce((a,b)=>a+b,0)/df.length)}٪</p>`}
+ const groups={};evs.filter(d=>!['sleep','wake','finger'].includes(d.fz.kind)).forEach(d=>{(groups[d.fz.kind]=groups[d.fz.kind]||[]).push(d)});
+ Object.keys(groups).forEach(k=>{h+=`<h3>${K[k]}</h3><table class="rt">${groups[k].slice().reverse().map(d=>`<tr><td>${dname(d.t)} ${hm(d.t)}</td><td>${esc(d.notes||'')}</td></tr>`).join('')}</table>`});
+ const labs=EV.filter(e=>e.k==='lab'&&e.t<R.from);if(labs.length)h+=`<h3>تحاليل قبل الفترة دي</h3><table class="rt">${labs.slice(-12).reverse().map(e=>`<tr><td>${new Date(e.t).toLocaleDateString('ar-EG')}</td><td>${esc(evText(e))}</td></tr>`).join('')}</table>`;
+ h+=`<h3>المعاملات الحالية</h3><table class="rt"><tr><th></th><th>الصبح</th><th>الضهر</th><th>الليل</th></tr><tr><td>١ وحدة لكل (جم)</td><td>${f(S.icr_b)}</td><td>${f(S.icr_l)}</td><td>${f(S.icr_d)}</td></tr><tr><td>١ وحدة بتنزّل</td><td>${f(S.isf_b)}</td><td>${f(S.isf_l)}</td><td>${f(S.isf_d)}</td></tr><tr><td>الهدف</td><td>${f(S.tg_b)}</td><td>${f(S.tg_l)}</td><td>${f(S.tg_d)}</td></tr></table><p class="small">أنسولين سريع: Truvelog (aspart)، قاعدي: Tresiba ١٢:٣٠ بالليل.</p></div>`;
+ el.innerHTML=h}
+
+
+function showTab(k){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+k));document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===k?'page':'false'));scrollTo(0,0);if(k==='rep')repLoad()}
 function start(d){
  fillSettings();
  if(d&&d.v){st.meal=d.meal??null;st.rows=d.rows||[];$('hypo').checked=!!d.hypo;ids.forEach((i,j)=>$(i).value=d.v[j]??'')}
  if(!st.rows.length)st.rows=[{f:0,q:''}];
  lnInit();applyBody();drawEv();$('nsUrl').value=NS.url;drawRows();drawLog();drawCGM();drawSync();calc();
- if(!window.__fzLoop){window.__fzLoop=1;sync();setInterval(sync,60000);setInterval(drawCGM,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
+ if(!window.__fzLoop){window.__fzLoop=1;sync();setInterval(sync,60000);setInterval(()=>{drawCGM();drawLive()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
  window.claude?.hot?.snapshot?.(getState);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
