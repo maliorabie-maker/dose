@@ -30,7 +30,7 @@ jobs:
           npx cap add android
           npx cap sync android
           J=android/app/src/main/java/com/fairouz/dose
-          cp ../FzWatchPlugin.java ../WatchService.java ../MainActivity.java $J/
+          cp ../*.java $J/
           python3 ../patch_manifest.py android/app/src/main/AndroidManifest.xml
           RES=android/app/src/main/res
           rm -rf $RES/mipmap-anydpi-v26
