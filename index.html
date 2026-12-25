@@ -177,6 +177,7 @@ body{padding-bottom:84px}
 
 </div>
 <div class="tab" id="t-set">
+<section id="learn"></section>
 <style>
 details{margin-top:24px;border:1.5px solid var(--line);border-radius:12px;padding:6px 14px}
 summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}
@@ -299,6 +300,9 @@ async function lnMeal(l){if(!LN)return;try{const base=Math.floor(l.t/1000)%10000
   if(l.pl>2)n.push({id:base+2,title:'باقي '+nm,body:'عدّى ٣ ساعات: افتح الحاسبة وشوف محتاجة الجزء الأخير ولا لأ.',at:l.t+3*36e5})}
  else if(l.c>0)n.push({id:base+1,title:'قيسي السكر بعد '+nm,body:'عدّى ساعتين: اكتبي السكر في سجل الوجبات.',at:l.t+2*36e5});
  if(n.length)await LN.schedule({notifications:n.map(x=>({id:x.id,title:x.title,body:x.body,channelId:'fz',schedule:{at:new Date(x.at),allowWhileIdle:true}}))})}catch(e){}}
+
+async function bgConfig(){const BR=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins?.BackgroundRunner:null;if(!BR||!NS.h)return;
+ try{await BR.requestPermissions({apis:['notifications']});await BR.dispatchEvent({label:'com.fairouz.dose.check',event:'fzConfig',details:{url:NS.url.replace(/\/+$/,''),h:NS.h,wt:S.wt}})}catch(e){}}
 let lastAlert='';
 async function lnNow(key,title,body){if(!LN||key===lastAlert)return;lastAlert=key;try{await LN.schedule({notifications:[{id:800000+Math.floor(Math.random()*9999),title,body,channelId:'fz',schedule:{at:new Date(Date.now()+1000)}}]})}catch(e){}}
 
@@ -314,8 +318,8 @@ function evForm(k){const t=`<label for="e_t">الوقت</label><input id="e_t" t
  if(k==='hypo')b=`<div class="two"><div><label for="e_bg">السكر قبل العلاج</label><input id="e_bg" inputmode="decimal"></div><div><label for="e_g">كام جرام سكر</label><input id="e_g" inputmode="decimal" value="${Math.round(.3*S.wt)}"></div></div><label for="e_w">اتعالجت بإيه</label><input id="e_w" placeholder="سكر في ميه، عصير...">`;
  if(k==='ex')b=`<div class="two"><div><label for="e_w">النوع</label><input id="e_w" placeholder="جري، لعب، سباحة..."></div><div><label for="e_d">المدة (دقايق)</label><input id="e_d" inputmode="decimal"></div></div><label for="e_l">المجهود</label>${sel('e_l',['1','2','3'],['خفيف','متوسط','عالي'],'2')}`;
  if(k==='urine')b=`<p class="small">شريط Medi-Test Combi 10: قارن لون كل مربع بالعلبة.</p><div class="two"><div><label for="e_k">الكيتون</label>${sel('e_k',UK,UKL,'neg')}</div><div><label for="e_ug">السكر في البول</label>${sel('e_ug',UG,UGL,'neg')}</div></div><label for="e_w">أي حاجة تانية في الشريط (اختياري)</label><input id="e_w" placeholder="بروتين، كرات بيضا...">`;
- if(k==='med')b=`<div class="two"><div><label for="e_w">اسم الدوا</label><input id="e_w"></div><div><label for="e_d">الجرعة</label><input id="e_d" placeholder="٥ مل، قرص..."></div></div>`;
- if(k==='lab')b=`<label for="e_w">التحليل</label><input id="e_w" list="labs" placeholder="التراكمي، TSH..."><datalist id="labs"><option>التراكمي HbA1c</option><option>TSH</option><option>Free T4</option><option>C-peptide</option><option>Anti-GAD</option><option>tTG IgA</option><option>Total IgA</option><option>فيتامين د</option><option>دهون</option></datalist><div class="two"><div><label for="e_v">النتيجة</label><input id="e_v" inputmode="decimal"></div><div><label for="e_d">الوحدة</label><input id="e_d" placeholder="٪، mIU/L..."></div></div>`;
+ if(k==='med')b=`<div class="two"><div><label for="e_w">اسم الدوا</label><input id="e_w" list="medl"><datalist id="medl">${[...new Set(EV.filter(e=>e.k==='med').map(e=>e.w))].map(x=>`<option>${esc(x)}</option>`).join('')}</datalist></div><div><label for="e_d">الجرعة</label><input id="e_d" placeholder="٥ مل، قرص..."></div></div>`;
+ if(k==='lab')b=`<label for="e_w">التحليل</label><input id="e_w" list="labs" placeholder="التراكمي، TSH..."><datalist id="labs"><option>التراكمي HbA1c</option><option>TSH</option><option>Free T4</option><option>C-peptide</option><option>Anti-GAD</option><option>tTG IgA</option><option>Total IgA</option><option>فيتامين د</option><option>دهون</option>${[...new Set(EV.filter(e=>e.k==='lab').map(e=>e.w))].map(x=>`<option>${esc(x)}</option>`).join('')}</datalist><div class="two"><div><label for="e_v">النتيجة</label><input id="e_v" inputmode="decimal"></div><div><label for="e_d">الوحدة</label><input id="e_d" placeholder="٪، mIU/L..."></div></div>`;
  if(k==='body')b=`<div class="two"><div><label for="e_wt">الوزن (كجم)</label><input id="e_wt" inputmode="decimal" value="${S.wt}"></div><div><label for="e_ht">الطول (سم)</label><input id="e_ht" inputmode="decimal" value="${load('fz_ht',122)}"></div></div><p class="small">الوزن الجديد بيعدّل جرعة علاج الهبوط لوحده.</p>`;
  if(k==='sick'||k==='note')b=`<label for="e_w">${k==='sick'?'إيه اللي عندها':'الملاحظة'}</label><input id="e_w" placeholder="${k==='sick'?'سخونية، ترجيع، برد...':''}">`;
  $('evf').innerHTML=`<h3>${EVN[k]}</h3>${b}${t}<div class="acts"><button id="evSave" data-k="${k}">سجّل ✓</button><button id="evX">إلغاء</button></div>`;
@@ -331,7 +335,7 @@ function evRead(k){const v=i=>$(i)?$(i).value.trim():'',n=i=>num(v(i));const t=D
  if(k==='body'){e.wt=n('e_wt');e.ht=n('e_ht')}
  if(k==='sick'||k==='note'){e.w=v('e_w');if(!e.w)return null}
  return e}
-function evText(e){switch(e.k){case 'tres':return `تريسيبا ${f(e.u)} وحدات`;case 'finger':return `صباع ${f(e.bg)}${e.cgm?` (الحساس ${f(e.cgm)})`:''}`;case 'hypo':return `هبوط${e.bg?' '+f(e.bg):''}: ${e.g?f(e.g)+' جم ':''}${e.w||''}`;case 'ex':return `رياضة: ${e.w||''}${e.d?' '+f(e.d)+' دقيقة':''}`;case 'urine':return `بول: كيتون ${UKL[UK.indexOf(e.ket)]||e.ket}، سكر ${UGL[UG.indexOf(e.ug)]||e.ug}${e.w?'، '+e.w:''}`;case 'med':return `دوا: ${e.w} ${e.d||''}`;case 'lab':return `${e.w}: ${e.v} ${e.d||''}`;case 'body':return `وزن ${f(e.wt)} كجم${e.ht?'، طول '+f(e.ht)+' سم':''}`;default:return (EVN[e.k]||'')+(e.w?': '+e.w:'')}}
+function evText(e){switch(e.k){case 'tres':return `تريسيبا ${f(e.u)} وحدات`;case 'finger':return `صباع ${f(e.bg)}${e.cgm?` (الحساس ${f(e.cgm)})`:''}`;case 'hypo':return `هبوط${e.bg?' '+f(e.bg):''}: ${e.g?f(e.g)+' جم ':''}${e.w||''}`;case 'ex':return `رياضة: ${e.w||''}${e.d?' '+f(e.d)+' دقيقة':''}`;case 'urine':return `بول: كيتون ${UKL[UK.indexOf(e.ket)]||e.ket}، سكر ${UGL[UG.indexOf(e.ug)]||e.ug}${e.w?'، '+e.w:''}`;case 'med':return `دوا: ${e.w} ${e.d||''}`;case 'lab':return `${e.w}: ${e.v} ${e.d||''}`;case 'body':return `وزن ${f(e.wt)} كجم${e.ht?'، طول '+f(e.ht)+' سم':''}`;case 'adj':return `تعديل ${e.key&&e.key.startsWith('icr')?'معامل الكارب':'معامل التصحيح'} ${({b:'الصبح',l:'الضهر',d:'الليل'})[(e.key||'').slice(-1)]||''}: ${f(e.from)} ← ${f(e.to)}`;default:return (EVN[e.k]||'')+(e.w?': '+e.w:'')}}
 function evTr(e){const fz=Object.assign({},e);delete fz.id;delete fz.pend;delete fz.t;fz.kind=e.k;delete fz.k;
  const d={eventType:'Note',created_at:new Date(e.t).toISOString(),enteredBy:'fairouz-calc',notes:evText(e),fz};
  if(e.k==='finger'){d.eventType='BG Check';d.glucose=e.bg;d.glucoseType='Finger';d.units='mg/dl'}
@@ -508,13 +512,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(e.k==='tres'&&new Date(e.t).getHours()<3)save('fz_tres',new Date().toDateString());$('evf').innerHTML='';drawEv();advise();(async()=>{await evPush(e);save('fz_ev',EV);drawEv()})()}
  else if(b.closest('#evl')){const e=EV.find(x=>x.t==b.dataset.et&&x.k==b.dataset.ek);if(e&&!confirmDel(b))return;EV=EV.filter(x=>x!==e);save('fz_ev',EV);drawEv();if(e&&e.id&&NS.h)api('/api/v1/treatments/'+e.id,{method:'DELETE'}).catch(()=>{})}
  else if(b.closest('#nav')){showTab(b.dataset.tab)}
+ else if(b.id==='lrnGo'){learnRun()}
+ else if(b.dataset.adj){const k=b.dataset.adj,to=+b.dataset.to,from=+b.dataset.from;if(!(to>0)||Math.abs(to-from)/from>.12)return;if(!confirmDel(b))return;S[k]=to;save('fz_settings',S);fillSettings();save('fz_adj_last',Date.now());const e={t:Date.now(),k:'adj',key:k,from,to};if(NS.h)e.pend=1;EV.push(e);save('fz_ev',EV);drawEv();calc();(async()=>{await evPush(e);save('fz_ev',EV)})();learnRun()}
  else if(b.dataset.lh){LIVEH=+b.dataset.lh;drawLive()}
  else if(b.dataset.rd){REP.days=+b.dataset.rd;repLoad()}
  else if(b.id==='repR'){repLoad()}
  else if(b.id==='repP'){if(window.Capacitor?.isNativePlatform?.()){$('repMsg').textContent='الطباعة من جوه التطبيق مش متاحة: افتح https://maliorabie-maker.github.io/dose/ في Chrome، ومن التقرير دوس اطبع واختار "حفظ PDF".'}else print()}
  else if(b.id==='useCgm'){if(CGM){$('bg').value=CGM.v;bgAuto=true;calc()}}
  else if(b.id==='nsGo'){(async()=>{const u=$('nsUrl').value.trim(),s=$('nsSec').value.trim();if(!/^https:\/\//.test(u)){$('nsMsg').textContent='العنوان لازم يبدأ بـ https://';return}if(s.length<12){$('nsMsg').textContent='الباسورد ١٢ حرف على الأقل.';return}
-  NS={url:u,h:await sha1(s)};$('nsMsg').textContent='بيجرب...';try{await api('/api/v1/verifyauth');const v=await api('/api/v1/treatments.json?count=1');save('fz_ns',NS);$('nsSec').value='';$('nsMsg').textContent='اتربط ✓';sync()}catch(e){NS={url:u,h:''};$('nsMsg').textContent=String(e.message).includes('401')?'الباسورد غلط.':'مش قادر يوصل. افتح عنوان الدفتر في المتصفح الأول علشان السيرفر يصحى، وجرّب تاني بعد دقيقة.'}drawCGM();drawSync()})()}
+  NS={url:u,h:await sha1(s)};$('nsMsg').textContent='بيجرب...';try{await api('/api/v1/verifyauth');const v=await api('/api/v1/treatments.json?count=1');save('fz_ns',NS);$('nsSec').value='';$('nsMsg').textContent='اتربط ✓';sync();bgConfig()}catch(e){NS={url:u,h:''};$('nsMsg').textContent=String(e.message).includes('401')?'الباسورد غلط.':'مش قادر يوصل. افتح عنوان الدفتر في المتصفح الأول علشان السيرفر يصحى، وجرّب تاني بعد دقيقة.'}drawCGM();drawSync()})()}
  else if(b.id==='nsOff'){NS={url:NS.url,h:''};save('fz_ns',NS);CGM=null;$('nsMsg').textContent='اتفصل. الجرعات القديمة فاضلة على الموبايل.';drawCGM();drawSync()}
  else if(b.id==='copy'){const cut=Date.now()-3*864e5;const txt='سجل فيروز (آخر ٣ أيام)\n'+LOG.filter(l=>l.t>=cut).map(l=>{const d=new Date(l.t);return `${d.toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'numeric'})} ${d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})} | ${MN[l.m]||''} | سكر ${l.bg??'-'} | كارب ${Math.round(l.c||0)} | دهون ${['قليلة','متوسطة','كتير'][l.fl??0]} | جرعة ${l.u}${l.u2?' + '+l.u2+' بعدين':''} | بعد ساعتين ${l.bg2??'-'}${l.hy?' | هبوط: '+l.hy:''}${l.nt?' | '+l.nt:''}${l.it?' | '+l.it:''}`}).join('\n');navigator.clipboard.writeText(txt).then(()=>$('copyMsg').textContent='اتنسخ ✓ الصقه في الشات.',()=>$('copyMsg').textContent='النسخ مش متاح هنا.')}
  else if(b.id==='reset'){S=Object.assign({},DEF);save('fz_settings',S);fillSettings();calc()}
@@ -622,12 +628,63 @@ function repDraw(loading){const el=$('t-rep');const btn=[1,3,7,14,30].map(n=>`<b
  el.innerHTML=h}
 
 
-function showTab(k){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+k));document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===k?'page':'false'));scrollTo(0,0);if(k==='rep')repLoad()}
+let LEARN={busy:false,res:null,err:''};
+const BL={b:'الصبح',l:'الضهر',d:'الليل'};
+function blockOf(t){const h=new Date(t).getHours();return h>=5&&h<13?'b':h>=13&&h<19?'l':'d'}
+function med(a){return a.length?q(a,.5):null}
+async function learnRun(){if(!NS.h||LEARN.busy)return;LEARN.busy=true;LEARN.err='';drawLearn(true);
+ try{const from=Date.now()-14*D;
+  const ent=await api('/api/v1/entries/sgv.json?count=4300&find[date][$gte]='+from);
+  const tr=await api('/api/v1/treatments.json?count=3000&find[created_at][$gte]='+encodeURIComponent(new Date(from).toISOString()));
+  const E=(ent||[]).filter(e=>e.sgv>0).map(e=>({t:e.date,v:e.sgv})).sort((a,b)=>a.t-b.t);
+  const T=(tr||[]).map(d=>Object.assign({},d,{t:Date.parse(d.created_at)})).sort((a,b)=>a.t-b.t);
+  LEARN.res=analyze(E,T)}catch(e){LEARN.err=String(e.message||e)}finally{LEARN.busy=false;drawLearn()}}
+function analyze(E,T){
+ const ins=T.filter(d=>+d.insulin>0),hyp=T.filter(d=>(d.fz&&d.fz.kind==='hypo')||d.eventType==='Carb Correction'),food=T.filter(d=>+d.carbs>0&&d.eventType!=='Carb Correction');
+ const minIn=(a,b)=>{const v=E.filter(e=>e.t>=a&&e.t<=b).map(e=>e.v);return v.length?Math.min(...v):null};
+ const meals=[],cors=[];
+ T.filter(d=>+d.insulin>0&&+d.carbs>0&&!(d.fz&&d.fz.part2)).forEach(d=>{const fz=d.fz||{},t=d.t;
+  const other=ins.some(x=>x!==d&&!(x.fz&&x.fz.part2)&&x.t>t-3*H&&x.t<t+4*H&&!(x.fz&&x.fz.part2&&false));
+  const moreFood=food.some(x=>x!==d&&x.t>t+20*6e4&&x.t<t+3*H);
+  const pre=+d.glucose||nearCgm(E,t),p2=nearCgm(E,t+2*H),p3=nearCgm(E,t+3*H),p4=nearCgm(E,t+4*H),mn=minIn(t,t+4*H),early=minIn(t,t+90*6e4);
+  const treated=hyp.some(x=>x.t>t&&x.t<t+4*H);
+  meals.push({t,k:blockOf(t),c:+d.carbs,u:+d.insulin+(+fz.u2||0),pre,p2,p3,p4,mn,early,fl:fz.fl||0,clean:!other&&!moreFood&&pre!=null&&p3!=null,hypo:treated||(mn!=null&&mn<70)})});
+ T.filter(d=>+d.insulin>0&&!(+d.carbs>0)&&!(d.fz&&d.fz.part2)).forEach(d=>{const t=d.t,pre=+d.glucose||nearCgm(E,t),p3=nearCgm(E,t+3*H);
+  const clean=!food.some(x=>x.t>t-2*H&&x.t<t+3*H)&&!ins.some(x=>x!==d&&x.t>t-3*H&&x.t<t+3*H);
+  if(clean&&pre!=null&&p3!=null)cors.push({t,k:blockOf(t),u:+d.insulin,drop:pre-p3,pre,p3})});
+ const out={meals:meals.length,sug:[],notes:[],by:{}};
+ for(const k of['b','l','d']){const M=meals.filter(m=>m.k===k),C=M.filter(m=>m.clean);const icr=S['icr_'+k],isf=S['isf_'+k];
+  const rise=C.map(m=>m.p3-m.pre),hy=M.filter(m=>m.hypo).length,hiN=C.filter(m=>m.p3-m.pre>50&&m.p3>180).length,loN=C.filter(m=>m.p3-m.pre<-60).length;
+  out.by[k]={n:M.length,clean:C.length,rise:med(rise),hy,p2:med(C.map(m=>m.p2).filter(x=>x!=null)),p3:med(C.map(m=>m.p3))};
+  if(hy>=2&&hy/Math.max(1,M.length)>=.25)out.sug.push({id:'icr_'+k+'_w',key:'icr_'+k,from:icr,to:Math.round(icr*1.1*2)/2,why:`${BL[k]}: ${f(hy)} هبوط في ${f(M.length)} وجبة خلال ٤ ساعات بعد الأكل. الجرعة قوية: كل وحدة تغطي كارب أكتر.`,pri:3});
+  else if(C.length>=5&&hiN/C.length>=.6)out.sug.push({id:'icr_'+k+'_s',key:'icr_'+k,from:icr,to:Math.round(icr*.9*2)/2,why:`${BL[k]}: في ${f(hiN)} من ${f(C.length)} وجبة السكر بعد ٣ ساعات أعلى من قبل الأكل بأكتر من ٥٠ (الوسيط +${f(Math.round(med(rise)))}). الجرعة ضعيفة: كل وحدة تغطي كارب أقل.`,pri:2});
+  else if(C.length>=5&&loN/C.length>=.6)out.sug.push({id:'icr_'+k+'_w2',key:'icr_'+k,from:icr,to:Math.round(icr*1.1*2)/2,why:`${BL[k]}: في ${f(loN)} من ${f(C.length)} وجبة السكر بعد ٣ ساعات أقل من قبل الأكل بأكتر من ٦٠. الجرعة قوية شوية.`,pri:2});
+  const CR=cors.filter(c=>c.k===k);if(CR.length>=3){const obs=med(CR.map(c=>c.drop/c.u));out.by[k].isfObs=obs;
+   if(obs>0&&Math.abs(obs-isf)/isf>.2){const to=Math.round(isf+(obs>isf?1:-1)*isf*.1);out.sug.push({id:'isf_'+k,key:'isf_'+k,from:isf,to,why:`${BL[k]}: في ${f(CR.length)} تصحيحات من غير أكل، الوحدة نزّلت فعلياً حوالي ${f(Math.round(obs))} مش ${f(isf)}.`,pri:1})}}}
+ const fat=meals.filter(m=>m.fl===2&&m.early!=null);if(fat.length>=3){const dip=fat.filter(m=>m.early<100).length,late=fat.filter(m=>m.p4!=null&&m.p4>250).length;
+  if(dip/fat.length>=.5)out.notes.push(`الأكل الدسم: في ${f(dip)} من ${f(fat.length)} وجبة السكر نزل تحت ١٠٠ في أول ساعة ونص. الجزء الأول ممكن يبقى أقل (حوالي الثلث بدل ٤٠٪)، والباقي بعد ساعتين.`);
+  if(late/fat.length>=.5)out.notes.push(`الأكل الدسم: في ${f(late)} من ${f(fat.length)} وجبة السكر فوق ٢٥٠ بعد ٤ ساعات. الجزء التاني محتاج يتاخد كامل في ميعاده.`)}
+ const nights=[];for(let ds=dayStart(Date.now()-13*D);ds<Date.now()-D;ds+=D){const a=ds+D+0*H,b=ds+D+6*H,bed=nearCgm(E,a,30*6e4),wake=nearCgm(E,b,30*6e4);
+  const busy=T.some(d=>(+d.insulin>0&&!(d.fz&&d.fz.kind))||+d.carbs>0?d.t>a-4*H&&d.t<b:false);if(bed!=null&&wake!=null&&!busy&&bed>=120&&bed<=250)nights.push(wake-bed)}
+ if(nights.length>=3){const m=med(nights);out.night={n:nights.length,m};if(m<-60)out.notes.push(`الليل: في ${f(nights.length)} ليالي نضيفة السكر بينزل حوالي ${f(Math.round(-m))} من ١٢ لـ٦ الصبح. ده للدكتورة: التريسيبا ممكن تكون كتير شوية. (التطبيق مش بيغيّر التريسيبا.)`);else if(m>60)out.notes.push(`الليل: في ${f(nights.length)} ليالي نضيفة السكر بيطلع حوالي ${f(Math.round(m))} من ١٢ لـ٦ الصبح. ده للدكتورة: التريسيبا ممكن تكون قليلة. (التطبيق مش بيغيّر التريسيبا.)`)}
+ out.sug.sort((a,b)=>b.pri-a.pri);return out}
+function drawLearn(loading){const el=$('learn');if(!el)return;const last=load('fz_adj_last',0),wait=Math.ceil((7*D-(Date.now()-last))/D);
+ let h=`<h2>مراجعة المعاملات (تعلم ذاتي)</h2><p class="small">بيراجع آخر ١٤ يوم: كل وجبة وكل تصحيح والليل. الاقتراح مش بيتطبق غير لما توافق، وتعديل واحد في الأسبوع، ومش أكتر من ١٠٪. التريسيبا مبيلمسهاش.</p><button id="lrnGo">راجع دلوقتي</button>`;
+ if(loading){el.innerHTML=h+'<p>بيراجع...</p>';return}if(LEARN.err){el.innerHTML=h+`<p style="color:var(--warn)">${esc(LEARN.err)}</p>`;return}
+ const R=LEARN.res;if(!R){el.innerHTML=h;return}
+ h+=`<table class="rt" style="margin-top:10px"><tr><th></th><th>وجبات</th><th>نضيفة</th><th>تغيّر ٣ ساعات</th><th>هبوط</th></tr>${['b','l','d'].map(k=>{const b=R.by[k];return `<tr><td>${BL[k]}</td><td>${f(b.n)}</td><td>${f(b.clean)}</td><td>${b.rise==null?'–':(b.rise>0?'+':'')+f(Math.round(b.rise))}</td><td>${f(b.hy)}</td></tr>`}).join('')}</table><p class="small">"نضيفة" = وجبة من غير أنسولين أو أكل تاني قبلها بـ٣ ساعات أو بعدها بـ٣. دي اللي بنتعلم منها.</p>`;
+ if(!R.sug.length&&!R.notes.length)h+=`<p><b>مفيش اقتراح دلوقتي.</b> ${R.meals<15?'لسه البيانات قليلة: محتاجين ٥ وجبات نضيفة على الأقل في كل توقيت.':'المعاملات ماشية كويس.'}</p>`;
+ R.sug.slice(0,3).forEach((s,i)=>{const can=i===0&&wait<=0;h+=`<div class="c ${i?'':'amb'}" style="margin-top:10px"><h3>${s.key.startsWith('icr')?'معامل الكارب':'معامل التصحيح'} ${BL[s.key.slice(-1)]}: ${f(s.from)} ← ${f(s.to)}</h3><p>${s.why}</p>${i===0?(can?`<button data-adj="${s.key}" data-to="${s.to}" data-from="${s.from}">طبّق التعديل ده</button>`:`<p class="small">${wait>0?'آخر تعديل كان من أقل من أسبوع: استنى '+f(wait)+' يوم.':''}</p>`):'<p class="small">بعد ما الأول يتجرب أسبوع.</p>'}</div>`});
+ R.notes.forEach(n=>{h+=`<div class="c" style="margin-top:10px"><p>${n}</p></div>`});
+ const A=EV.filter(e=>e.k==='adj').slice(-5).reverse();if(A.length)h+=`<h3>تعديلات اتعملت</h3><ul>${A.map(e=>`<li>${new Date(e.t).toLocaleDateString('ar-EG')}: ${esc(evText(e))}</li>`).join('')}</ul>`;
+ el.innerHTML=h}
+
+function showTab(k){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+k));document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===k?'page':'false'));scrollTo(0,0);if(k==='rep')repLoad();if(k==='set'&&!LEARN.res)learnRun()}
 function start(d){
  fillSettings();
  if(d&&d.v){st.meal=d.meal??null;st.rows=d.rows||[];$('hypo').checked=!!d.hypo;ids.forEach((i,j)=>$(i).value=d.v[j]??'')}
  if(!st.rows.length)st.rows=[{f:0,q:''}];
- lnInit();applyBody();drawEv();$('nsUrl').value=NS.url;drawRows();drawLog();drawCGM();drawSync();calc();
+ lnInit();bgConfig();applyBody();drawEv();$('nsUrl').value=NS.url;drawRows();drawLog();drawCGM();drawSync();calc();
  if(!window.__fzLoop){window.__fzLoop=1;sync();setInterval(sync,60000);setInterval(()=>{drawCGM();drawLive()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
  window.claude?.hot?.snapshot?.(getState);
 }
